@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Toán 10 – Cuối học kì 1</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#64748b;--bd:#e2e8f0;--pri:#2563eb;--ok:#059669;--bad:#dc2626;--okbg:#d1fae5;--badbg:#fee2e2;--hl:#eff6ff}
+html.dark{--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mut:#94a3b8;--bd:#334155;--okbg:#064e3b;--badbg:#7f1d1d;--hl:#1e3a5f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+#app{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.25rem}h3{font-size:1.05rem;margin:1em 0 .3em;color:var(--pri)}
+.mut{color:var(--mut);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.btn{border:0;background:var(--pri);color:#fff;padding:9px 16px;border-radius:8px;font-size:.95rem;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.btn.warn{background:#ea580c}
+.bar{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok)}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tabs button{flex:1;padding:9px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;cursor:pointer}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;font-size:1rem;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--hl)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.exp{margin-top:8px;padding:8px 12px;background:var(--hl);border-radius:8px;font-size:.95rem}
+label.opt{cursor:pointer}label.opt input{margin-right:8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--bd)}
+.timer{font-weight:700;font-size:1.2rem;color:var(--pri)}
+.dsrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--bd)}
+.dsrow .ch{white-space:nowrap}
+.dsrow .ch label{margin-left:10px;cursor:pointer}
+.res{text-align:center;padding:16px;border-radius:12px;background:var(--hl);margin:12px 0}
+.res b.big{font-size:2rem;color:var(--pri)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--pri);font-weight:600}
+input[type=text]{padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font-size:1rem;width:140px}
+table.t{border-collapse:collapse;margin:8px 0}table.t td,table.t th{border:1px solid var(--bd);padding:4px 10px;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+const T = String.raw;
+
+/* ============ 1. LƯU TRỮ AN TOÀN (Google Sites chặn localStorage) ============ */
+const STORAGE_KEY = 'toan10_hk1_v2';
+const mem = {};
+function safeGet(k){ try { return window.localStorage.getItem(k); } catch(e){ return mem[k] || null; } }
+function safeSet(k,v){ try { window.localStorage.setItem(k,v); } catch(e){ mem[k] = v; } }
+let progress = {};
+try { const raw = safeGet(STORAGE_KEY); progress = raw ? JSON.parse(raw) : {}; } catch(e){ progress = {}; }
+// progress = { [topicId]: { [questionId]: chỉ số đáp án đã chọn } }
+function saveProgress(){ safeSet(STORAGE_KEY, JSON.stringify(progress)); }
+
+/* ============ 2. CẤU HÌNH ĐỀ THI THỬ (sửa theo ma trận chính thức) ============ */
+const PLAN = { c1:2, c2:2, c3:3, c4:3, c5:2 };   // số câu TN mỗi chương, tổng 12
+const EXAM_MIN = 45;                              // thời gian làm bài (phút)
+const N_DS = 3, N_TLN = 2;                        // số câu Đúng/Sai, trả lời ngắn
+
+/* ============ 3. TIỆN ÍCH ============ */
+const $ = id => document.getElementById(id);
+let mathTimer = null;
+function renderMath(el, retries = 40){
+  el = el || $('app');
+  if (typeof window.renderMathInElement === 'function'){
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          {left:'$$', right:'$$', display:true},
+          {left:'$', right:'$', display:false}
+        ],
+        throwOnError:false
+      });
+    } catch(e){ console.warn(e); }
+  } else if (retries > 0){
+    clearTimeout(mathTimer);
+    mathTimer = setTimeout(() => renderMath(el, retries-1), 150);
+  }
+}
+function app(html){ $('app').innerHTML = html; renderMath(); window.scrollTo(0,0); }
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const Q = (id,q,o,a,e) => ({id,q,o,a,e});
+
+function initTheme(){
+  const s = safeGet('toan10_theme'); let dark = false;
+  try { dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; } catch(e){}
+  if (s === 'dark' || (!s && dark)) document.documentElement.classList.add('dark');
+}
+function toggleTheme(){
+  const h = document.documentElement; h.classList.toggle('dark');
+  safeSet('toan10_theme', h.classList.contains('dark') ? 'dark' : 'light');
+}
+
+/* ============ 4. NGÂN HÀNG KIẾN THỨC + TRẮC NGHIỆM ============ */
+const topics = [
+
+{ id:'c1', title:'Chương 1. Mệnh đề và tập hợp', icon:'∀',
+theory: T`
+<h3>1. Mệnh đề</h3>
+<ul>
+<li>Phủ định của $P$ là $\overline{P}$: $P$ đúng thì $\overline P$ sai và ngược lại.</li>
+<li>Kéo theo $P\Rightarrow Q$ chỉ <b>sai</b> khi $P$ đúng và $Q$ sai.</li>
+<li>Tương đương $P\Leftrightarrow Q$ đúng khi $P\Rightarrow Q$ và $Q\Rightarrow P$ cùng đúng.</li>
+<li>Phủ định mệnh đề chứa kí hiệu: $\overline{\forall x,\,P(x)}=\exists x,\,\overline{P(x)}$ và $\overline{\exists x,\,P(x)}=\forall x,\,\overline{P(x)}$ (đổi kí hiệu, phủ định phần sau).</li>
+</ul>
+<h3>2. Tập hợp</h3>
+<ul>
+<li>$A\cap B$: phần tử thuộc cả hai; $A\cup B$: thuộc ít nhất một tập; $A\setminus B$: thuộc $A$ nhưng không thuộc $B$.</li>
+<li>Phần bù: nếu $A\subset E$ thì $C_E A=E\setminus A$.</li>
+<li>Khoảng, đoạn, nửa khoảng: $(a;b)$, $[a;b]$, $[a;b)$, $(a;b]$, $(-\infty;a]$, $(a;+\infty)$.</li>
+<li><b>Mẹo:</b> khi tìm giao, hợp, hiệu của các khoảng, hãy vẽ trục số và để ý đầu mút lấy hay không.</li>
+</ul>`,
+questions:[
+Q('c1q1',T`Phủ định của mệnh đề "$\forall x\in\mathbb R,\ x^2+1>0$" là`,
+ [T`$\exists x\in\mathbb R,\ x^2+1>0$`,T`$\exists x\in\mathbb R,\ x^2+1\le 0$`,T`$\forall x\in\mathbb R,\ x^2+1\le 0$`,T`$\forall x\in\mathbb R,\ x^2+1<0$`],1,
+ T`Đổi $\forall$ thành $\exists$ và phủ định $x^2+1>0$ thành $x^2+1\le 0$.`),
+Q('c1q2',T`Cho $A=[-2;3)$, $B=(1;5]$. Tìm $A\cap B$.`,
+ [T`$(1;3)$`,T`$[-2;5]$`,T`$(1;3]$`,T`$[-2;1]$`],0,
+ T`Trên trục số, phần chung là từ $1$ đến $3$; $1\notin B$ và $3\notin A$ nên $A\cap B=(1;3)$.`),
+Q('c1q3',T`Cho $A=[-2;3)$, $B=(1;5]$. Tìm $A\setminus B$.`,
+ [T`$[-2;1)$`,T`$(3;5]$`,T`$[-2;1]$`,T`$[1;3)$`],2,
+ T`Bỏ khỏi $A$ các phần tử thuộc $B$ (tức $x>1$), còn lại $-2\le x\le 1$, nên $A\setminus B=[-2;1]$.`),
+Q('c1q4',T`Mệnh đề $P\Rightarrow Q$ sai khi`,
+ [T`$P$ sai, $Q$ đúng`,T`$P$ sai, $Q$ sai`,T`$P$ đúng, $Q$ đúng`,T`$P$ đúng, $Q$ sai`],3,
+ T`Kéo theo chỉ sai khi giả thiết đúng mà kết luận sai.`),
+Q('c1q5',T`Số phần tử của tập $A=\{x\in\mathbb Z\mid -2<x\le 3\}$ là`,
+ ['4','5','6','7'],1,
+ T`$A=\{-1;0;1;2;3\}$ có $5$ phần tử.`),
+Q('c1q6',T`Cho $A=(-\infty;2]$. Phần bù của $A$ trong $\mathbb R$ là`,
+ [T`$(2;+\infty)$`,T`$[2;+\infty)$`,T`$(-\infty;2)$`,T`$\varnothing$`],0,
+ T`$C_{\mathbb R}A=\mathbb R\setminus A=(2;+\infty)$ (không lấy $2$ vì $2\in A$).`)
+]},
+
+{ id:'c2', title:'Chương 2. Bất phương trình, hệ BPT bậc nhất hai ẩn', icon:'▱',
+theory: T`
+<h3>1. Miền nghiệm của bất phương trình $ax+by\le c$</h3>
+<ul>
+<li>Vẽ đường thẳng $d:\ ax+by=c$ (nét liền nếu có dấu "=", nét đứt nếu không).</li>
+<li>Lấy một điểm không thuộc $d$ (thường là $O(0;0)$) thay vào bất phương trình: đúng thì miền nghiệm là nửa mặt phẳng chứa điểm đó, sai thì là nửa còn lại.</li>
+</ul>
+<h3>2. Hệ bất phương trình</h3>
+<p>Miền nghiệm của hệ là <b>giao</b> các miền nghiệm của từng bất phương trình.</p>
+<h3>3. Bài toán tối ưu (quy hoạch tuyến tính)</h3>
+<ul>
+<li>Biểu thức $F=ax+by$ đạt GTLN, GTNN trên miền đa giác tại <b>một trong các đỉnh</b>.</li>
+<li>Các bước: (1) lập hệ ràng buộc; (2) xác định các đỉnh của miền; (3) tính $F$ tại từng đỉnh; (4) so sánh và kết luận.</li>
+<li>Đỉnh là giao của hai đường biên: giải hệ hai phương trình tương ứng, rồi kiểm tra có thỏa các ràng buộc còn lại.</li>
+</ul>`,
+questions:[
+Q('c2q1',T`Cặp số nào là nghiệm của bất phương trình $2x-y\le 3$?`,
+ [T`$(3;2)$`,T`$(2;0)$`,T`$(1;-1)$`,T`$(0;-4)$`],2,
+ T`Thay $(1;-1)$: $2+1=3\le 3$ (đúng). Các cặp còn lại cho $4>3$.`),
+Q('c2q2',T`Miền nghiệm của bất phương trình $x+y\le 2$ chứa điểm nào?`,
+ [T`$(2;2)$`,T`$(3;0)$`,T`$(1;2)$`,T`$O(0;0)$`],3,
+ T`Thay $O$: $0\le 2$ đúng. Các điểm còn lại cho $4$, $3$, $3$ đều lớn hơn $2$.`),
+Q('c2q3',T`Cho miền nghiệm của hệ $\begin{cases}x\ge0\\y\ge0\\x+y\le 4\end{cases}$. Giá trị lớn nhất của $F=x+2y$ trên miền đó là`,
+ ['4','8','0','12'],1,
+ T`Các đỉnh $(0;0),(4;0),(0;4)$ cho $F=0,4,8$. Vậy $\max F=8$.`),
+Q('c2q4',T`Giá trị nhỏ nhất của $F=3x+2y$ trên miền $\begin{cases}x\ge0\\y\ge0\\x+y\ge 2\end{cases}$ là`,
+ ['2','6','0','4'],3,
+ T`Miền có hai đỉnh $(2;0)$ và $(0;2)$ cho $F=6$ và $F=4$. Vậy $\min F=4$.`),
+Q('c2q5',T`Cặp số nào là nghiệm của hệ $\begin{cases}x+y\ge1\\x-y\le 2\end{cases}$?`,
+ [T`$(2;0)$`,T`$(0;0)$`,T`$(4;0)$`,T`$(1;-1)$`],0,
+ T`$(2;0)$: $2\ge1$ và $2\le2$ đều đúng. $(0;0)$ sai bất phương trình đầu; $(4;0)$ cho $4>2$; $(1;-1)$ cho $0<1$.`)
+]},
+
+{ id:'c3', title:'Chương 3. Hệ thức lượng trong tam giác', icon:'△',
+theory: T`
+<p>Kí hiệu $a=BC,\ b=CA,\ c=AB$; $R$ là bán kính đường tròn ngoại tiếp, $r$ là bán kính nội tiếp, $p=\dfrac{a+b+c}{2}$.</p>
+<ul>
+<li><b>Định lí cosin:</b> $a^2=b^2+c^2-2bc\cos A$, suy ra $\cos A=\dfrac{b^2+c^2-a^2}{2bc}$.</li>
+<li><b>Định lí sin:</b> $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$.</li>
+<li><b>Diện tích:</b> $S=\tfrac12 bc\sin A=\dfrac{abc}{4R}=pr=\sqrt{p(p-a)(p-b)(p-c)}$ (Heron).</li>
+<li><b>Trung tuyến:</b> $m_a^2=\dfrac{2b^2+2c^2-a^2}{4}$.</li>
+</ul>
+<p><b>Mẹo:</b> biết hai cạnh và góc xen giữa thì dùng cosin tìm cạnh còn lại; biết ba cạnh thì dùng cosin tìm góc hoặc dùng Heron tìm diện tích.</p>`,
+questions:[
+Q('c3q1',T`Tam giác $ABC$ có $b=3$, $c=5$, $A=60^\circ$. Cạnh $a$ bằng`,
+ [T`$\sqrt{34}$`,T`$\sqrt{19}$`,'4',T`$2\sqrt7$`],1,
+ T`$a^2=9+25-2\cdot3\cdot5\cdot\tfrac12=19$ nên $a=\sqrt{19}$.`),
+Q('c3q2',T`Tam giác có ba cạnh $13,\,14,\,15$ có diện tích bằng`,
+ ['42','105','84','168'],2,
+ T`$p=21$, $S=\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84$.`),
+Q('c3q3',T`Tam giác $ABC$ có $a=6$ và $A=30^\circ$. Bán kính đường tròn ngoại tiếp bằng`,
+ ['3','12',T`$6\sqrt3$`,'6'],3,
+ T`$R=\dfrac{a}{2\sin A}=\dfrac{6}{2\cdot\frac12}=6$.`),
+Q('c3q4',T`Tam giác $ABC$ có $a=7$, $b=8$, $c=5$. Số đo góc $A$ là`,
+ [T`$30^\circ$`,T`$45^\circ$`,T`$60^\circ$`,T`$90^\circ$`],2,
+ T`$\cos A=\dfrac{64+25-49}{2\cdot8\cdot5}=\dfrac12$ nên $A=60^\circ$.`),
+Q('c3q5',T`Tam giác $ABC$ có $a=10$, $b=6$, $c=8$. Độ dài trung tuyến $m_a$ bằng`,
+ ['5','6',T`$\sqrt{31}$`,'4'],0,
+ T`$m_a^2=\dfrac{2\cdot36+2\cdot64-100}{4}=25$ nên $m_a=5$ (tam giác vuông tại $A$, trung tuyến bằng nửa cạnh huyền).`)
+]},
+
+{ id:'c4', title:'Chương 4. Vectơ', icon:'→',
+theory: T`
+<h3>1. Phép toán vectơ</h3>
+<ul>
+<li>Quy tắc ba điểm: $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$; hiệu: $\overrightarrow{OA}-\overrightarrow{OB}=\overrightarrow{BA}$.</li>
+<li>Hình bình hành $ABCD$: $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$.</li>
+<li>$I$ là trung điểm $AB$: $\overrightarrow{MA}+\overrightarrow{MB}=2\overrightarrow{MI}$ với mọi $M$.</li>
+<li>$G$ là trọng tâm $\triangle ABC$: $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec0$.</li>
+</ul>
+<h3>2. Tích vô hướng</h3>
+<p>$\vec a\cdot\vec b=|\vec a||\vec b|\cos(\vec a,\vec b)$; $\ \vec a\perp\vec b\iff\vec a\cdot\vec b=0$.</p>
+<h3>3. Tọa độ trong $Oxy$</h3>
+<ul>
+<li>$\overrightarrow{AB}=(x_B-x_A;\,y_B-y_A)$; $\ |\vec a|=\sqrt{x^2+y^2}$.</li>
+<li>Trung điểm $I$ của $AB$: $\left(\frac{x_A+x_B}{2};\frac{y_A+y_B}{2}\right)$. Trọng tâm $G$: $\left(\frac{x_A+x_B+x_C}{3};\frac{y_A+y_B+y_C}{3}\right)$.</li>
+<li>$\vec a=(x;y)$, $\vec b=(x';y')$: $\vec a\cdot\vec b=xx'+yy'$; $\ \cos(\vec a,\vec b)=\dfrac{xx'+yy'}{|\vec a||\vec b|}$.</li>
+<li>Trực tâm $H$: giải $\overrightarrow{AH}\cdot\overrightarrow{BC}=0$ và $\overrightarrow{BH}\cdot\overrightarrow{AC}=0$. Tâm ngoại tiếp $I$: giải $IA^2=IB^2=IC^2$.</li>
+</ul>`,
+questions:[
+Q('c4q1',T`Cho $I$ là trung điểm $AB$, $M$ là điểm bất kì. Khẳng định đúng là`,
+ [T`$\overrightarrow{MA}+\overrightarrow{MB}=\overrightarrow{MI}$`,T`$\overrightarrow{MA}+\overrightarrow{MB}=2\overrightarrow{MI}$`,T`$\overrightarrow{MA}+\overrightarrow{MB}=2\overrightarrow{IM}$`,T`$\overrightarrow{MA}-\overrightarrow{MB}=2\overrightarrow{MI}$`],1,
+ T`Đây là hệ thức trung điểm: $\overrightarrow{MA}+\overrightarrow{MB}=2\overrightarrow{MI}$.`),
+Q('c4q2',T`Cho $A(1;2)$, $B(3;-4)$. Tọa độ $\overrightarrow{AB}$ là`,
+ [T`$(2;-6)$`,T`$(4;-2)$`,T`$(-2;6)$`,T`$(2;6)$`],0,
+ T`$\overrightarrow{AB}=(3-1;\,-4-2)=(2;-6)$.`),
+Q('c4q3',T`Cho $A(1;2)$, $B(3;-4)$, $C(5;5)$. Tọa độ trọng tâm $G$ của tam giác $ABC$ là`,
+ [T`$(3;1)$`,T`$(9;3)$`,T`$(3;3)$`,T`$(1;3)$`],0,
+ T`$x_G=\frac{1+3+5}{3}=3$, $y_G=\frac{2-4+5}{3}=1$.`),
+Q('c4q4',T`Cho $\vec a=(1;2)$, $\vec b=(3;-1)$. Tích vô hướng $\vec a\cdot\vec b$ bằng`,
+ ['5','-1','6','1'],3,
+ T`$1\cdot3+2\cdot(-1)=1$.`),
+Q('c4q5',T`Độ dài của vectơ $\vec a=(3;-4)$ bằng`,
+ ['1','7','5','25'],2,
+ T`$|\vec a|=\sqrt{9+16}=5$.`),
+Q('c4q6',T`Cho $\vec a=(2;m)$, $\vec b=(3;-1)$. Hai vectơ vuông góc khi $m$ bằng`,
+ ['6','-6','3','0'],0,
+ T`$\vec a\cdot\vec b=6-m=0\Rightarrow m=6$.`),
+Q('c4q7',T`Cho hình bình hành $ABCD$. Khẳng định đúng là`,
+ [T`$\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$`,T`$\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{BD}$`,T`$\overrightarrow{AB}-\overrightarrow{AD}=\overrightarrow{AC}$`,T`$\overrightarrow{AB}+\overrightarrow{AC}=\overrightarrow{AD}$`],0,
+ T`Quy tắc hình bình hành: tổng hai vectơ chung gốc $A$ là vectơ đường chéo $\overrightarrow{AC}$.`)
+]},
+
+{ id:'c5', title:'Chương 5. Số gần đúng và các số đặc trưng của mẫu số liệu', icon:'σ',
+theory: T`
+<h3>1. Số gần đúng, sai số</h3>
+<ul>
+<li>Số đúng $\overline a$, số gần đúng $a$: sai số tuyệt đối $\Delta_a=|\overline a-a|$. Nếu $\Delta_a\le d$ thì viết $\overline a=a\pm d$.</li>
+<li>Sai số tương đối: $\delta_a=\dfrac{\Delta_a}{|a|}\le\dfrac{d}{|a|}$ (thường viết dạng %).</li>
+<li>Quy tròn đến hàng nào thì nhìn chữ số ngay sau hàng đó: $\ge5$ thì tăng một đơn vị, $<5$ thì giữ nguyên.</li>
+</ul>
+<h3>2. Các số đặc trưng (mẫu $n$ số liệu đã sắp xếp)</h3>
+<ul>
+<li>Số trung bình $\bar x=\dfrac{x_1+\dots+x_n}{n}$; <b>trung vị</b> $Q_2$ là số ở giữa (hoặc trung bình hai số giữa); <b>mốt</b> là giá trị xuất hiện nhiều nhất.</li>
+<li>$Q_1$: trung vị nửa dưới; $Q_3$: trung vị nửa trên (nếu $n$ lẻ thì <b>không</b> tính trung vị vào hai nửa).</li>
+<li>Khoảng biến thiên $R=x_{\max}-x_{\min}$; khoảng tứ phân vị $\Delta_Q=Q_3-Q_1$.</li>
+<li>Phương sai $s^2=\dfrac1n\sum(x_i-\bar x)^2$; độ lệch chuẩn $s=\sqrt{s^2}$.</li>
+<li>Giá trị ngoại lệ: nhỏ hơn $Q_1-1{,}5\Delta_Q$ hoặc lớn hơn $Q_3+1{,}5\Delta_Q$.</li>
+</ul>`,
+questions:[
+Q('c5q1',T`Mẫu số liệu $2,\,4,\,6,\,8,\,10$ có phương sai bằng`,
+ ['6','10','8','40'],2,
+ T`$\bar x=6$; $s^2=\dfrac{16+4+0+4+16}{5}=8$.`),
+Q('c5q2',T`Trung vị của mẫu $3,\,5,\,7,\,9$ là`,
+ ['5','6','7','8'],1,
+ T`$n=4$ chẵn nên trung vị là $\dfrac{5+7}{2}=6$.`),
+Q('c5q3',T`Mẫu $1,2,3,4,5,6,7,8$ có khoảng tứ phân vị bằng`,
+ ['3','5','6','4'],3,
+ T`$Q_1=\dfrac{2+3}{2}=2{,}5$, $Q_3=\dfrac{6+7}{2}=6{,}5$ nên $\Delta_Q=4$.`),
+Q('c5q4',T`Quy tròn số $2{,}6537$ đến hàng phần trăm được`,
+ ['2,65','2,66','2,7','2,6'],0,
+ T`Chữ số sau hàng phần trăm là $3<5$ nên giữ nguyên: $2{,}65$.`),
+Q('c5q5',T`Chiều dài một vật đo được $12{,}5\pm0{,}1$ (cm). Sai số tương đối tối đa là`,
+ ['0,8%','1,25%','0,1%','8%'],0,
+ T`$\delta\le\dfrac{0{,}1}{12{,}5}=0{,}008=0{,}8\%$.`),
+Q('c5q6',T`Mốt của mẫu $2,\,3,\,3,\,5,\,3,\,7$ là`,
+ ['2','5','7','3'],3,
+ T`Giá trị $3$ xuất hiện nhiều nhất ($3$ lần).`)
+]}
+];
+
+/* ============ 5. NGÂN HÀNG ĐÚNG/SAI VÀ TRẢ LỜI NGẮN (cho đề thi thử) ============ */
+const dsBank = [
+{ id:'ds1', q:T`Cho tam giác $ABC$ có $a=13$, $b=14$, $c=15$. Xét tính đúng sai của các khẳng định:`,
+  items:[
+   {t:T`$\cos A=\dfrac35$`, a:true, e:T`$\cos A=\frac{196+225-169}{420}=\frac{252}{420}=\frac35$.`},
+   {t:T`Diện tích tam giác bằng $84$`, a:true, e:T`Công thức Heron với $p=21$ cho $S=84$.`},
+   {t:T`Bán kính đường tròn ngoại tiếp bằng $8$`, a:false, e:T`$R=\frac{abc}{4S}=\frac{2730}{336}=\frac{65}{8}\ne8$.`},
+   {t:T`Bán kính đường tròn nội tiếp bằng $4$`, a:true, e:T`$r=\frac Sp=\frac{84}{21}=4$.`}]},
+{ id:'ds2', q:T`Trong mặt phẳng $Oxy$ cho $A(1;1)$, $B(4;1)$, $C(1;5)$. Xét tính đúng sai:`,
+  items:[
+   {t:T`Tam giác $ABC$ vuông tại $A$`, a:true, e:T`$\overrightarrow{AB}=(3;0)$, $\overrightarrow{AC}=(0;4)$ nên $\overrightarrow{AB}\cdot\overrightarrow{AC}=0$.`},
+   {t:T`Chu vi tam giác $ABC$ bằng $11$`, a:false, e:T`$AB=3$, $AC=4$, $BC=5$ nên chu vi bằng $12$.`},
+   {t:T`Trọng tâm của tam giác là $G\left(2;\frac73\right)$`, a:true, e:T`$x_G=\frac{1+4+1}{3}=2$, $y_G=\frac{1+1+5}{3}=\frac73$.`},
+   {t:T`Tâm đường tròn ngoại tiếp tam giác là $\left(\frac52;3\right)$`, a:true, e:T`Tam giác vuông tại $A$ nên tâm là trung điểm cạnh huyền $BC$: $\left(\frac52;3\right)$.`}]},
+{ id:'ds3', q:T`Cho miền nghiệm $\mathcal D$ của hệ $\begin{cases}x\ge0,\ y\ge0\\x+y\le5\\2x+y\le8\end{cases}$ và $F=3x+2y$. Xét tính đúng sai:`,
+  items:[
+   {t:T`Điểm $(3;2)$ thuộc $\mathcal D$`, a:true, e:T`$3+2=5\le5$ và $6+2=8\le8$.`},
+   {t:T`Điểm $(4;1)$ thuộc $\mathcal D$`, a:false, e:T`$2\cdot4+1=9>8$.`},
+   {t:T`$\mathcal D$ là tứ giác có các đỉnh $(0;0),(4;0),(3;2),(0;5)$`, a:true, e:T`Đỉnh $(3;2)$ là giao của $x+y=5$ và $2x+y=8$.`},
+   {t:T`$F$ đạt giá trị lớn nhất bằng $12$ tại $(4;0)$`, a:false, e:T`Tại các đỉnh $F=0,12,13,10$. Giá trị lớn nhất là $13$ tại $(3;2)$.`}]},
+{ id:'ds4', q:T`Cho mẫu số liệu $4,\ 6,\ 8,\ 10,\ 12$. Xét tính đúng sai:`,
+  items:[
+   {t:T`Số trung bình bằng $8$`, a:true, e:T`$\frac{4+6+8+10+12}{5}=8$.`},
+   {t:T`Phương sai bằng $10$`, a:false, e:T`$s^2=\frac{16+4+0+4+16}{5}=8$.`},
+   {t:T`Khoảng biến thiên bằng $8$`, a:true, e:T`$R=12-4=8$.`},
+   {t:T`Độ lệch chuẩn xấp xỉ $2{,}83$`, a:true, e:T`$s=\sqrt8\approx2{,}83$.`}]}
+];
+
+const tlnBank = [
+{ id:'tl1', q:T`Tam giác $ABC$ có $a=7$, $b=8$, $c=5$. Tính diện tích tam giác (làm tròn đến hàng phần mười).`, a:17.3,
+  e:T`$p=10$, $S=\sqrt{10\cdot3\cdot2\cdot5}=\sqrt{300}=10\sqrt3\approx17{,}3$.`},
+{ id:'tl2', q:T`Cho $F=3x+2y$ với $x,y$ thỏa $x\ge0,\ y\ge0,\ x+y\le5,\ 2x+y\le8$. Tìm giá trị lớn nhất của $F$.`, a:13,
+  e:T`Các đỉnh $(0;0),(4;0),(3;2),(0;5)$ cho $F=0,12,13,10$ nên $\max F=13$.`},
+{ id:'tl3', q:T`Cho $\vec a=(m;2)$ và $\vec b=(4;-1)$. Tìm $m$ để $\vec a\perp\vec b$.`, a:0.5,
+  e:T`$\vec a\cdot\vec b=4m-2=0\Rightarrow m=0{,}5$.`},
+{ id:'tl4', q:T`Mẫu số liệu $1,3,4,6,7,9,10,12$ có khoảng tứ phân vị bằng bao nhiêu?`, a:6,
+  e:T`$Q_1=\frac{3+4}{2}=3{,}5$, $Q_3=\frac{9+10}{2}=9{,}5$ nên $\Delta_Q=6$.`}
+];
+
+/* ============ 6. TỰ LUẬN CÓ HƯỚNG DẪN ============ */
+const essays = [
+{ t:'Câu 18 – Hệ thức lượng trong tam giác',
+  q:T`Tam giác $ABC$ có $a=7$, $b=8$, $c=5$. Tính số đo góc $A$, diện tích $S$ và bán kính đường tròn ngoại tiếp $R$.`,
+  s:T`
+<p><b>Bước 1.</b> Tính góc $A$ bằng định lí cosin:
+$$\cos A=\frac{b^2+c^2-a^2}{2bc}=\frac{64+25-49}{80}=\frac12\ \Rightarrow\ A=60^\circ.$$</p>
+<p><b>Bước 2.</b> Diện tích: $S=\tfrac12bc\sin A=\tfrac12\cdot8\cdot5\cdot\dfrac{\sqrt3}{2}=10\sqrt3$.</p>
+<p><b>Bước 3.</b> Định lí sin: $R=\dfrac{a}{2\sin A}=\dfrac{7}{\sqrt3}=\dfrac{7\sqrt3}{3}$.</p>`},
+{ t:'Câu 19 – GTLN thực tế (quy hoạch tuyến tính)',
+  q:T`Một xưởng sản xuất hai loại sản phẩm $A$ và $B$. Mỗi kg $A$ cần $2$ kg nguyên liệu và $30$ giờ, lãi $40$ nghìn đồng; mỗi kg $B$ cần $4$ kg nguyên liệu và $15$ giờ, lãi $30$ nghìn đồng. Xưởng có $200$ kg nguyên liệu và $1200$ giờ. Hỏi nên sản xuất mỗi loại bao nhiêu kg để lãi lớn nhất?`,
+  s:T`
+<p><b>Bước 1. Lập ràng buộc.</b> Gọi $x,y$ là số kg $A$, $B$. Điều kiện: $x\ge0,\ y\ge0$;
+$2x+4y\le200\iff x+2y\le100$; $\ 30x+15y\le1200\iff 2x+y\le80$.</p>
+<p><b>Bước 2. Hàm mục tiêu:</b> $F=40x+30y$ (nghìn đồng).</p>
+<p><b>Bước 3. Tìm đỉnh của miền.</b> $(0;0)$; $(40;0)$; $(0;50)$; và giao của $x+2y=100$, $2x+y=80$ là $(20;40)$.</p>
+<table class="t"><tr><th>Đỉnh</th><th>$(0;0)$</th><th>$(40;0)$</th><th>$(20;40)$</th><th>$(0;50)$</th></tr>
+<tr><th>$F$</th><td>0</td><td>1600</td><td>2000</td><td>1500</td></tr></table>
+<p><b>Kết luận:</b> lãi lớn nhất là $2000$ nghìn đồng khi sản xuất $20$ kg $A$ và $40$ kg $B$.</p>`},
+{ t:'Câu 20 – Vectơ trong hệ tọa độ $Oxy$',
+  q:T`Cho $A(1;1)$, $B(5;1)$, $C(3;5)$. a) Tìm tọa độ trực tâm $H$. b) Tìm tọa độ tâm đường tròn ngoại tiếp $I$. c) Tìm $M\in Ox$ sao cho $MA+MB$ nhỏ nhất và tính giá trị nhỏ nhất đó.`,
+  s:T`
+<p><b>a) Trực tâm.</b> Đường cao kẻ từ $C$ vuông góc $AB$ (nằm ngang) nên là $x=3$. Đặt $H(3;y)$, $\overrightarrow{AH}=(2;y-1)$, $\overrightarrow{BC}=(-2;4)$.
+$\overrightarrow{AH}\cdot\overrightarrow{BC}=-4+4(y-1)=0\Rightarrow y=2$. Vậy $H(3;2)$.</p>
+<p><b>b) Tâm ngoại tiếp.</b> $IA=IB$ nên $I$ nằm trên $x=3$. Đặt $I(3;y)$ và dùng $IA^2=IC^2$:
+$4+(y-1)^2=(y-5)^2\Rightarrow 8y=20\Rightarrow y=\dfrac52$. Vậy $I\left(3;\dfrac52\right)$.</p>
+<p><b>c) Điểm $M$.</b> $A$ và $B$ nằm cùng phía so với $Ox$. Lấy $A'(1;-1)$ đối xứng $A$ qua $Ox$; khi đó $MA+MB=MA'+MB\ge A'B$, dấu "=" khi $M$ nằm trên đoạn $A'B$.
+Đường thẳng $A'B$ cắt $Ox$ tại $M(3;0)$ và $A'B=\sqrt{16+4}=2\sqrt5$.</p>
+<p><b>Kết luận:</b> $M(3;0)$ và $\min(MA+MB)=2\sqrt5$.</p>`}
+];
+
+/* ============ 7. MÀN HÌNH CHÍNH ============ */
+let ex = null, examTimer = null;
+function stopTimer(){ if (examTimer){ clearInterval(examTimer); examTimer = null; } }
+
+function topicStats(t){
+  const p = progress[t.id] || {};
+  const done = Object.keys(p).length;
+  const ok = t.questions.filter(q => p[q.id] === q.a).length;
+  return { done, ok, total: t.questions.length };
+}
+
+function renderHome(){
+  stopTimer();
+  const cards = topics.map(t => {
+    const s = topicStats(t);
+    return `<div class="card">
+      <h2>${t.icon} ${t.title}</h2>
+      <div class="bar"><i style="width:${Math.round(s.done/s.total*100)}%"></i></div>
+      <p class="mut">Đã làm ${s.done}/${s.total} câu · đúng ${s.ok}</p>
+      <button class="btn" onclick="openTopic('${t.id}','theory')">Vào ôn tập</button>
+    </div>`;
+  }).join('');
+  app(`
+    <div class="top"><h1>Ôn tập Toán 10 – Cuối học kì 1</h1>
+      <button class="btn ghost" onclick="toggleTheme()">🌓 Sáng / Tối</button></div>
+    <p class="mut">Học lý thuyết, làm trắc nghiệm theo chương, rồi thử sức với đề thi thử tổng hợp.</p>
+    <div class="grid">${cards}</div>
+    <div class="card">
+      <h2>📝 Thi thử tổng hợp</h2>
+      <p>${Object.values(PLAN).reduce((a,b)=>a+b,0)} câu trắc nghiệm + ${N_DS} câu Đúng/Sai + ${N_TLN} câu trả lời ngắn · ${EXAM_MIN} phút · thang 7 điểm.</p>
+      <button class="btn warn" onclick="startExam()">Bắt đầu thi thử</button>
+    </div>
+    <div class="card">
+      <h2>✍️ Tự luận có hướng dẫn</h2>
+      <p class="mut">Ba dạng tự luận thường gặp: hệ thức lượng, GTLN thực tế, vectơ tọa độ.</p>
+      <button class="btn ghost" onclick="renderEssays()">Xem các bài tự luận</button>
+    </div>`);
+}
+
+/* ============ 8. LÝ THUYẾT + TRẮC NGHIỆM THEO CHƯƠNG ============ */
+function qCard(q, tid, i){
+  const ans = (progress[tid] || {})[q.id];
+  const done = ans !== undefined;
+  const opts = q.o.map((o,k) => {
+    let c = 'opt';
+    if (done){ if (k === q.a) c += ' ok'; else if (k === ans) c += ' bad'; }
+    return `<button class="${c}" ${done?'disabled':''} onclick="pick('${tid}','${q.id}',${k})"><b>${'ABCD'[k]}.</b> ${o}</button>`;
+  }).join('');
+  const exp = done ? `<div class="exp"><b>${ans===q.a?'✅ Chính xác!':'❌ Chưa đúng.'}</b> ${q.e}</div>` : '';
+  return `<div class="card" id="card-${q.id}"><p><b>Câu ${i+1}.</b> ${q.q}</p>${opts}${exp}</div>`;
+}
+
+function openTopic(id, tab){
+  stopTimer();
+  const t = topics.find(x => x.id === id);
+  let body;
+  if (tab === 'theory'){
+    body = `<div class="card">${t.theory}</div>
+      <button class="btn" onclick="openTopic('${id}','quiz')">Làm trắc nghiệm chương này →</button>`;
+  } else {
+    const s = topicStats(t);
+    body = `<p class="mut" id="qhead">Đã làm ${s.done}/${s.total} câu · đúng ${s.ok}</p>` +
+      t.questions.map((q,i) => qCard(q, id, i)).join('') +
+      `<button class="btn ghost" onclick="resetTopic('${id}')">Làm lại chương này</button>`;
+  }
+  app(`
+    <button class="btn ghost" onclick="renderHome()">← Trang chủ</button>
+    <h2>${t.title}</h2>
+    <div class="tabs">
+      <button class="${tab==='theory'?'on':''}" onclick="openTopic('${id}','theory')">📖 Lý thuyết</button>
+      <button class="${tab==='quiz'?'on':''}" onclick="openTopic('${id}','quiz')">✏️ Trắc nghiệm</button>
+    </div>${body}`);
+}
+
+function pick(tid, qid, k){
+  const t = topics.find(x => x.id === tid);
+  const i = t.questions.findIndex(q => q.id === qid);
+  progress[tid] = progress[tid] || {};
+  if (progress[tid][qid] !== undefined) return;
+  progress[tid][qid] = k;
+  saveProgress();
+  const el = $('card-' + qid);
+  el.outerHTML = qCard(t.questions[i], tid, i);
+  renderMath($('card-' + qid));
+  const s = topicStats(t);
+  if ($('qhead')) $('qhead').textContent = `Đã làm ${s.done}/${s.total} câu · đúng ${s.ok}`;
+}
+
+function resetTopic(tid){
+  if (!confirm('Xóa kết quả của chương này và làm lại?')) return;
+  delete progress[tid]; saveProgress(); openTopic(tid, 'quiz');
+}
+
+/* ============ 9. THI THỬ TỔNG HỢP ============ */
+function startExam(){
+  stopTimer();
+  let tn = [];
+  topics.forEach(t => {
+    tn = tn.concat(shuffle(t.questions).slice(0, PLAN[t.id] || 0).map(q => ({...q})));
+  });
+  ex = {
+    tn: shuffle(tn),
+    ds: shuffle(dsBank).slice(0, N_DS),
+    tln: shuffle(tlnBank).slice(0, N_TLN),
+    ans: {}, sub: false,
+    end: Date.now() + EXAM_MIN * 60000
+  };
+  renderExam();
+  examTimer = setInterval(tick, 500);
+}
+
+function timeLeft(){ return Math.max(0, Math.round((ex.end - Date.now()) / 1000)); }
+function fmt(s){ return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+function tick(){
+  if (!ex || ex.sub) return stopTimer();
+  const left = timeLeft();
+  const el = $('timer'); if (el) el.textContent = '⏱ ' + fmt(left);
+  if (left <= 0) submitExam(true);
+}
+
+function setTn(id,k){ ex.ans[id] = k; updateCount(); }
+function setDs(id,j,v){ ex.ans[id] = ex.ans[id] || [null,null,null,null]; ex.ans[id][j] = v; updateCount(); }
+function setTln(id,v){ ex.ans[id] = v; updateCount(); }
+function countAnswered(){
+  let n = 0;
+  ex.tn.forEach(q => { if (ex.ans[q.id] !== undefined) n++; });
+  ex.ds.forEach(d => { (ex.ans[d.id] || []).forEach(x => { if (x !== null) n++; }); });
+  ex.tln.forEach(q => { if (String(ex.ans[q.id] || '').trim() !== '') n++; });
+  return n;
+}
+function updateCount(){
+  const el = $('cnt');
+  if (el) el.textContent = `Đã trả lời ${countAnswered()}/${ex.tn.length + ex.ds.length*4 + ex.tln.length}`;
+}
+
+function grade(){
+  let tn = 0, ds = 0, tl = 0;
+  ex.tn.forEach(q => { if (ex.ans[q.id] === q.a) tn += 0.25; });
+  ex.ds.forEach(d => {
+    const a = ex.ans[d.id] || [];
+    const c = d.items.filter((it,j) => a[j] === it.a).length;
+    ds += [0, 0.1, 0.25, 0.5, 1][c];
+  });
+  ex.tln.forEach(q => {
+    const v = parseFloat(String(ex.ans[q.id] || '').replace(',', '.'));
+    if (!isNaN(v) && Math.abs(v - q.a) < 1e-6) tl += 0.5;
+  });
+  return { tn, ds, tl, total: tn + ds + tl };
+}
+
+function renderExam(){
+  const sub = ex.sub, dis = sub ? 'disabled' : '';
+  let h = `<div class="sticky top">
+    <div><b>Thi thử tổng hợp</b> <span class="mut" id="cnt"></span></div>
+    <div class="timer" id="timer">⏱ ${fmt(timeLeft())}</div>
+    <div>${sub ? '<button class="btn" onclick="startExam()">Đề khác</button> <button class="btn ghost" onclick="renderHome()">Trang chủ</button>'
+               : '<button class="btn warn" onclick="submitExam(false)">Nộp bài</button>'}</div></div>`;
+
+  if (sub){
+    const g = grade();
+    h += `<div class="res"><div>Kết quả (phần trắc nghiệm, Đúng/Sai, trả lời ngắn)</div>
+      <b class="big">${g.total.toFixed(2).replace('.',',')} / 7</b>
+      <div class="mut">TN: ${g.tn.toFixed(2)}/3 · Đ/S: ${g.ds.toFixed(2)}/${N_DS} · TLN: ${g.tl.toFixed(2)}/${N_TLN*0.5}</div></div>`;
+  }
+
+  h += `<h3>Phần I. Trắc nghiệm nhiều phương án lựa chọn</h3>`;
+  ex.tn.forEach((q,i) => {
+    const a = ex.ans[q.id];
+    const opts = q.o.map((o,k) => {
+      let c = 'opt';
+      if (sub){ if (k === q.a) c += ' ok'; else if (k === a) c += ' bad'; }
+      return `<label class="${c}"><input type="radio" name="${q.id}" ${a===k?'checked':''} ${dis} onchange="setTn('${q.id}',${k})"><b>${'ABCD'[k]}.</b> ${o}</label>`;
+    }).join('');
+    const exp = sub ? `<div class="exp">${a===undefined?'⚠️ Chưa trả lời. ':''}${q.e}</div>` : '';
+    h += `<div class="card"><p><b>Câu ${i+1}.</b> ${q.q}</p>${opts}${exp}</div>`;
+  });
+
+  h += `<h3>Phần II. Đúng/Sai</h3>`;
+  ex.ds.forEach((d,i) => {
+    const a = ex.ans[d.id] || [null,null,null,null];
+    const rows = d.items.map((it,j) => {
+      const nm = `${d.id}_${j}`;
+      const mark = sub ? (a[j] === it.a ? ' ✅' : ' ❌') : '';
+      const exp = sub ? `<div class="exp">Đáp án: <b>${it.a?'Đúng':'Sai'}</b>. ${it.e}</div>` : '';
+      return `<div class="dsrow"><div>${'abcd'[j]}) ${it.t}${mark}</div>
+        <div class="ch"><label><input type="radio" name="${nm}" ${a[j]===true?'checked':''} ${dis} onchange="setDs('${d.id}',${j},true)"> Đúng</label>
+        <label><input type="radio" name="${nm}" ${a[j]===false?'checked':''} ${dis} onchange="setDs('${d.id}',${j},false)"> Sai</label></div></div>${exp}`;
+    }).join('');
+    h += `<div class="card"><p><b>Câu ${ex.tn.length+i+1}.</b> ${d.q}</p>${rows}</div>`;
+  });
+
+  h += `<h3>Phần III. Trả lời ngắn</h3>`;
+  ex.tln.forEach((q,i) => {
+    const v = ex.ans[q.id] || '';
+    const exp = sub ? `<div class="exp">Đáp án: <b>${String(q.a).replace('.',',')}</b>. ${q.e}</div>` : '';
+    h += `<div class="card"><p><b>Câu ${ex.tn.length+ex.ds.length+i+1}.</b> ${q.q}</p>
+      <input type="text" placeholder="Nhập đáp số" value="${v}" ${dis} oninput="setTln('${q.id}',this.value)">${exp}</div>`;
+  });
+
+  app(h);
+  updateCount();
+  if (sub) window.scrollTo(0,0);
+}
+
+function submitExam(auto){
+  if (!ex || ex.sub) return;
+  if (!auto && !confirm('Nộp bài ngay bây giờ?')) return;
+  stopTimer();
+  ex.sub = true;
+  renderExam();
+}
+
+/* ============ 10. TỰ LUẬN ============ */
+function renderEssays(){
+  stopTimer();
+  const list = essays.map(e => `<div class="card"><h2>${e.t}</h2><p>${e.q}</p>
+    <details><summary>Xem hướng dẫn giải</summary>${e.s}</details></div>`).join('');
+  app(`<button class="btn ghost" onclick="renderHome()">← Trang chủ</button>
+    <h1>Tự luận có hướng dẫn</h1>
+    <p class="mut">Hãy tự làm vào vở trước, rồi mới bấm xem hướng dẫn để đối chiếu.</p>${list}`);
+}
+
+/* ============ 11. KHỞI CHẠY ============ */
+initTheme();
+function boot(){ renderHome(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+window.addEventListener('load', () => renderMath());
+</script>
+</body>
+</html>
