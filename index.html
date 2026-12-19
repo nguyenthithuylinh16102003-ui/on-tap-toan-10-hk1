@@ -108,7 +108,7 @@ const EXAMS={
  part1:[
   mc('101-1','c1','Câu nào sau đây là một mệnh đề?',['$7$ là số nguyên tố.','$x+2>5$.','Hôm nay trời đẹp quá!','Bạn có đi học không?'],0,'"$7$ là số nguyên tố" là khẳng định có thể xác định đúng/sai.'),
   mc('101-2','c1','Cho $A=\\{x\\in\\mathbb{N}\\mid x<5\\}$. Khẳng định nào sau đây đúng?',['$0\\in A$','$5\\in A$','$\\{1;5\\}\\subset A$','$-1\\in A$'],0,'$A=\\{0;1;2;3;4\\}$ nên $0\\in A$.'),
-  mc('101-3','c1','Cho $A=[-3;4)$ và $B=(1;6]$. Tập $A\\cap B$ là:',['$(1;4)$','$[-3;6]$','$[1;4)$','$(1;4]$'],0,'Giao của hai tập là $(1;4)$.'),\
+  mc('101-3','c1','Cho $A=[-3;4)$ và $B=(1;6]$. Tập $A\\cap B$ là:',['$(1;4)$','$[-3;6]$','$[1;4)$','$(1;4]$'],0,'Giao của hai tập là $(1;4)$.'),
   mc('101-4','c2','Cặp số nào là nghiệm của bất phương trình $3x-y>4$?',['$(1;1)$','$(2;1)$','$(0;-2)$','$(1;-1)$'],1,'$(2;1)$: $6-1=5>4$ đúng.'),
   mc('101-5','c2','Điểm nào thuộc miền nghiệm của hệ $\\begin{cases}x+y\\le6\\\\x-y\\ge1\\\\y\\ge0\\end{cases}$?',['$(3;1)$','$(2;2)$','$(0;1)$','$(5;2)$'],0,'$(3;1)$: $4\\le6$, $2\\ge1$, $1\\ge0$ đều đúng. Các điểm còn lại vi phạm ít nhất một bất phương trình.'),
   mc('101-6','c3','Giá trị của $\\sin150^\\circ$ bằng:',['$\\frac12$','$-\\frac12$','$\\frac{\\sqrt3}2$','$-\\frac{\\sqrt3}2$'],0,'Hai góc bù nhau có sin bằng nhau: $\\sin150^\\circ=\\sin30^\\circ=\\frac12$.'),
@@ -306,7 +306,7 @@ const PRAC={
  c3:[mc('','c3','Cho $\\sin\\alpha=\\frac35$ với $90^\\circ<\\alpha<180^\\circ$. Tính $\\cos\\alpha$:',['$-\\frac45$','$\\frac45$','$-\\frac34$','$\\frac34$'],0,'$\\cos^2\\alpha=\\frac{16}{25}$, góc tù nên $\\cos\\alpha=-\\frac45$.'),
      mc('','c3','Tam giác $ABC$ có $a=7$, $b=5$, $c=8$. Số đo góc $A$ là:',['$60^\\circ$','$30^\\circ$','$120^\\circ$','$45^\\circ$'],0,'$\\cos A=\\frac{25+64-49}{80}=\\frac12$.'),
      mc('','c3','Tam giác $ABC$ có $AB=4$, $AC=6$, $\\widehat A=120^\\circ$. Diện tích là:',['$6\\sqrt3$','$12\\sqrt3$','$12$','$6$'],0,'$S=\\frac12\\cdot4\\cdot6\\cdot\\sin120^\\circ=6\\sqrt3$.')],
- c4:[mc('','c4','Cho $A(3;-2)$, $B(-1;4)$. Độ dài $AB$ là:',['$2\\sqrt{13}$','$\\sqrt{26}$','$10$','$2\\sqrt5$'],0,'$\\overrightarrow{AB}=(-4;6)\\Rightarrow AB=\\sqrt{52}$.'),\
+ c4:[mc('','c4','Cho $A(3;-2)$, $B(-1;4)$. Độ dài $AB$ là:',['$2\\sqrt{13}$','$\\sqrt{26}$','$10$','$2\\sqrt5$'],0,'$\\overrightarrow{AB}=(-4;6)\\Rightarrow AB=\\sqrt{52}$.'),
      mc('','c4','Cho $\\vec u=(2;5)$, $\\vec v=(-4;k)$. Hai vectơ cùng phương khi $k$ bằng:',['$-10$','$10$','$-\\frac85$','$\\frac85$'],0,'$\\frac{-4}{2}=\\frac k5\\Rightarrow k=-10$.')],
  c5:[mc('','c5','Phương sai của mẫu $2;4;6;8;10$ bằng:',['$8$','$2\\sqrt2$','$6$','$4$'],0,'$\\bar x=6$, $s^2=\\frac{40}{5}=8$.'),
      mc('','c5','Đại lượng nào ít bị ảnh hưởng bởi giá trị ngoại lệ?',['Số trung vị','Số trung bình','Khoảng biến thiên','Phương sai'],0,'Trung vị chỉ phụ thuộc vị trí giữa.')]};
@@ -332,7 +332,6 @@ const ESSAY=[
 /* ===== 7. TIỆN ÍCH ===== */
 const L=['A','B','C','D'],$=id=>document.getElementById(id);
 function typeset(){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(()=>{})}
-/* Cache shuffle theo phiên — chỉ random 1 lần/trang để tránh đáp án nhảy khi mở lại */
 const _shufCache={};
 function shuffleOpts(it,key){
  const k=key||it.id;
