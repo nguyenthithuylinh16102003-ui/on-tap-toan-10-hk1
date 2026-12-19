@@ -5,1321 +5,409 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ôn tập Toán 10 - Học kì 1</title>
 <script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],
-    displayMath: [['$$', '$$'], ['\\[', '\\]']]
-  },
-  svg: { fontCache: 'global' }
-};
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
 <style>
-  :root {
-    --bg: #f4f7fb;
-    --card: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
-    --primary: #2563eb;
-    --primary-hover: #1d4ed8;
-    --primary-soft: #eff6ff;
-    --accent: #0d9488;
-    --accent-soft: #f0fdfa;
-    --success: #16a34a;
-    --success-soft: #f0fdf4;
-    --danger: #dc2626;
-    --danger-soft: #fef2f2;
-    --warning: #d97706;
-    --warning-soft: #fffbeb;
-    --border: #e2e8f0;
-    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-  }
-  body.dark {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --primary: #60a5fa;
-    --primary-hover: #3b82f6;
-    --primary-soft: #1e3a8a;
-    --accent: #2dd4bf;
-    --accent-soft: #134e4a;
-    --success: #4ade80;
-    --success-soft: #14532d;
-    --danger: #f87171;
-    --danger-soft: #7f1d1d;
-    --warning: #fbbf24;
-    --warning-soft: #78350f;
-    --border: #334155;
-    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    transition: background 0.25s, color 0.25s;
-  }
-  header {
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    padding: 12px 20px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-  }
-  .header-inner {
-    max-width: 960px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 1.15rem;
-    color: var(--primary);
-  }
-  .nav-pills {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .pill-btn {
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
-  .pill-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .container {
-    max-width: 960px;
-    margin: 24px auto;
-    padding: 0 16px 60px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px;
-    margin-bottom: 20px;
-    box-shadow: var(--shadow);
-  }
-  .hidden { display: none !important; }
-  h1, h2, h3 { margin-top: 0; }
-  .badge {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    background: var(--primary-soft);
-    color: var(--primary);
-  }
-  .badge-accent {
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-  .badge-warning {
-    background: var(--warning-soft);
-    color: var(--warning);
-  }
-  .badge-danger {
-    background: var(--danger-soft);
-    color: var(--danger);
-  }
-  .badge-success {
-    background: var(--success-soft);
-    color: var(--success);
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 20px;
-    border-radius: 10px;
-    border: none;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-primary:hover { background: var(--primary-hover); }
-  .btn-accent { background: var(--accent); color: #fff; }
-  .btn-outline {
-    background: transparent;
-    border: 1.5px solid var(--border);
-    color: var(--text);
-  }
-  .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
-  .btn-sm { padding: 6px 12px; font-size: 0.85rem; }
-
-  /* Exam Top Bar */
-  .exam-header-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 14px 20px;
-    background: var(--primary-soft);
-    border: 1.5px solid var(--primary);
-    border-radius: 14px;
-    margin-bottom: 20px;
-  }
-  .exam-code-box {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .exam-code-tag {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: var(--primary);
-    background: var(--card);
-    padding: 4px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--primary);
-    letter-spacing: 0.5px;
-  }
-  .exam-select {
-    padding: 6px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-weight: 600;
-    font-size: 0.9rem;
-    cursor: pointer;
-  }
-  .timer-box {
-    font-weight: 700;
-    font-size: 1.05rem;
-    color: var(--danger);
-    background: var(--card);
-    padding: 5px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-  }
-
-  /* Question Styles */
-  .q-block {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px;
-    margin-bottom: 16px;
-    background: var(--card);
-  }
-  .q-block.wrong-highlight {
-    border-color: var(--danger);
-    background: var(--danger-soft);
-  }
-  .q-block.correct-highlight {
-    border-color: var(--success);
-  }
-  .q-title {
-    font-weight: 700;
-    margin-bottom: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .q-chapter-tag {
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: var(--bg);
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .options-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 10px;
-  }
-  .opt-label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.15s;
-    background: var(--card);
-  }
-  .opt-label:hover { border-color: var(--primary); }
-  .opt-label.selected {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-    font-weight: 600;
-  }
-  .opt-label.correct-ans {
-    border-color: var(--success) !important;
-    background: var(--success-soft) !important;
-    color: var(--text);
-  }
-  .opt-label.wrong-ans {
-    border-color: var(--danger) !important;
-    background: var(--danger-soft) !important;
-  }
-
-  /* True/False Table */
-  .tf-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 8px;
-  }
-  .tf-table th, .tf-table td {
-    border: 1px solid var(--border);
-    padding: 10px 12px;
-    text-align: left;
-  }
-  .tf-table th { background: var(--bg); font-size: 0.88rem; }
-  .tf-center { text-align: center !important; width: 70px; }
-
-  /* Short Answer Input */
-  .sa-input {
-    width: 100%;
-    max-width: 280px;
-    padding: 10px 14px;
-    border-radius: 10px;
-    border: 1.5px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-size: 1rem;
-    font-weight: 600;
-  }
-  .sa-input:focus { outline: none; border-color: var(--primary); }
-
-  .explain-box {
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: var(--bg);
-    border-left: 4px solid var(--primary);
-    font-size: 0.92rem;
-  }
-
-  /* Result Diagnosis Grid */
-  .diag-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
-    margin: 18px 0;
-  }
-  .diag-card {
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .diag-card.weak {
-    border-color: var(--danger);
-    background: var(--danger-soft);
-  }
-  .diag-card.strong {
-    border-color: var(--success);
-    background: var(--success-soft);
-  }
-
-  /* Chapter Cards & Essay */
-  .chapter-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-  }
-  .chap-card {
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
-    background: var(--card);
-    transition: transform 0.15s, border-color 0.15s;
-  }
-  .chap-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary);
-  }
-  .guide-toggle {
-    margin-top: 12px;
-    padding: 14px;
-    border-radius: 10px;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent);
-  }
+:root{--bg:#f4f7fb;--card:#fff;--text:#1e293b;--muted:#64748b;--pri:#2563eb;--pri2:#1d4ed8;--prisoft:#eff6ff;--acc:#0d9488;--accsoft:#f0fdfa;--ok:#16a34a;--oksoft:#f0fdf4;--bad:#dc2626;--badsoft:#fef2f2;--warn:#d97706;--warnsoft:#fffbeb;--bd:#e2e8f0}
+body.dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--pri:#60a5fa;--pri2:#3b82f6;--prisoft:#1e3a8a;--acc:#2dd4bf;--accsoft:#134e4a;--ok:#4ade80;--oksoft:#14532d;--bad:#f87171;--badsoft:#7f1d1d;--warn:#fbbf24;--warnsoft:#78350f;--bd:#334155}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:100;padding:12px 20px}
+.hin{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.15rem;color:var(--pri)}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--bd);background:var(--card);color:var(--text);padding:7px 14px;border-radius:999px;font-weight:600;cursor:pointer}
+.pill:hover{border-color:var(--pri);color:var(--pri)}
+.pill.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+.container{max-width:960px;margin:24px auto;padding:0 16px 60px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:24px;margin-bottom:20px}
+.hidden{display:none!important}
+h2,h3{margin-top:0}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.82rem;font-weight:700;background:var(--prisoft);color:var(--pri)}
+.b-acc{background:var(--accsoft);color:var(--acc)}.b-bad{background:var(--badsoft);color:var(--bad)}.b-ok{background:var(--oksoft);color:var(--ok)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;border:none;font-weight:600;cursor:pointer;font-size:.95rem}
+.btn-p{background:var(--pri);color:#fff}.btn-p:hover{background:var(--pri2)}
+.btn-a{background:var(--acc);color:#fff}
+.btn-o{background:transparent;border:1.5px solid var(--bd);color:var(--text)}
+.btn-o:hover{border-color:var(--pri);color:var(--pri)}
+.sm{padding:6px 12px;font-size:.85rem}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 20px;background:var(--prisoft);border:1.5px solid var(--pri);border-radius:14px;margin-bottom:20px}
+.tag{font-size:1.1rem;font-weight:800;color:var(--pri);background:var(--card);padding:4px 14px;border-radius:8px;border:1px solid var(--pri)}
+select{padding:6px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--text);font-weight:600}
+.timer{font-weight:700;color:var(--bad);background:var(--card);padding:5px 14px;border-radius:8px;border:1px solid var(--bd)}
+.q{border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:16px}
+.q.wrong{border-color:var(--bad);background:var(--badsoft)}.q.right{border-color:var(--ok)}
+.qt{font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px}
+.ctag{font-size:.78rem;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--bg);color:var(--muted);white-space:nowrap;height:fit-content}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1.5px solid var(--bd);border-radius:10px;cursor:pointer}
+.opt:hover{border-color:var(--pri)}
+.opt.sel{border-color:var(--pri);background:var(--prisoft);font-weight:600}
+.opt.ca{border-color:var(--ok)!important;background:var(--oksoft)!important}
+.opt.wa{border-color:var(--bad)!important;background:var(--badsoft)!important}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--bd);padding:10px 12px;text-align:left}
+th{background:var(--bg);font-size:.88rem}.c{text-align:center!important;width:70px}
+.sa{width:100%;max-width:280px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--bd);background:var(--card);color:var(--text);font-size:1rem;font-weight:600}
+.exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg);border-left:4px solid var(--pri);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.dc{border:1.5px solid var(--bd);border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.dc.weak{border-color:var(--bad);background:var(--badsoft)}.dc.strong{border-color:var(--ok);background:var(--oksoft)}
+.hint{margin-top:12px;padding:14px;border-radius:10px;background:var(--accsoft);border:1px solid var(--acc)}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <div class="brand">📐 Ôn tập Toán 10 — Học kì 1</div>
-    <div class="nav-pills">
-      <button class="pill-btn active" id="nav-exam" onclick="switchView('exam')">1. Thi thử theo Mã đề</button>
-      <button class="pill-btn" id="nav-practice" onclick="switchView('practice')">2. Củng cố trắc nghiệm</button>
-      <button class="pill-btn" id="nav-essay" onclick="switchView('essay')">3. Tự luận có hướng dẫn</button>
-      <button class="pill-btn" onclick="toggleDark()" title="Đổi giao diện Sáng/Tối">🌓</button>
-    </div>
+<header><div class="hin">
+  <div class="brand">📐 Ôn tập Toán 10 — Học kì 1</div>
+  <div class="nav">
+    <button class="pill active" id="nav-exam" onclick="switchView('exam')">1. Thi thử theo Mã đề</button>
+    <button class="pill" id="nav-practice" onclick="switchView('practice')">2. Củng cố trắc nghiệm</button>
+    <button class="pill" id="nav-essay" onclick="switchView('essay')">3. Tự luận có hướng dẫn</button>
+    <button class="pill" onclick="document.body.classList.toggle('dark')" title="Sáng/Tối">🌓</button>
   </div>
-</header>
+</div></header>
 
 <div class="container">
-
-  <!-- ==================== VIEW 1: THI THỬ THEO MÃ ĐỀ ==================== -->
-  <section id="view-exam">
-    <div class="exam-header-bar">
-      <div class="exam-code-box">
-        <span style="font-weight:700;">📋 MÃ ĐỀ THI:</span>
-        <span class="exam-code-tag" id="current-exam-code">MÃ ĐỀ 101</span>
-        <select class="exam-select" id="exam-code-select" onchange="changeExamCode(this.value)">
-          <option value="101">Đề số 1 — Mã đề 101 (Cơ bản & Trọng tâm)</option>
-          <option value="102">Đề số 2 — Mã đề 102 (Tổng hợp Hình & Vectơ)</option>
-          <option value="103">Đề số 3 — Mã đề 103 (Hàm số & Bất phương trình)</option>
-          <option value="104">Đề số 4 — Mã đề 104 (Thống kê & Vận dụng)</option>
-        </select>
-      </div>
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span class="timer-box" id="timer-display">⏱ 45:00</span>
-        <button class="btn btn-outline btn-sm" onclick="resetCurrentExam()">🔄 Làm lại mã này</button>
-      </div>
+<section id="view-exam">
+  <div class="bar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <b>📋 MÃ ĐỀ:</b><span class="tag" id="cur-code"></span>
+      <select id="code-sel" onchange="changeCode(this.value)"></select>
     </div>
-
-    <div class="card" style="padding:16px 20px; background:var(--card);">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <div>
-          <strong>Cấu trúc đề chuẩn (không trùng câu giữa các mã đề):</strong>
-          <span style="color:var(--muted); font-size:0.92rem;">Phần I: 12 câu TN (3.0đ) • Phần II: 3 câu Đúng/Sai (3.0đ) • Phần III: 2 câu Trả lời ngắn (4.0đ)</span>
-        </div>
-        <span class="badge" id="completed-codes-badge">Đã hoàn thành: 0/4 mã đề</span>
-      </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="timer" id="timer">⏱ 45:00</span>
+      <button class="btn btn-o sm" onclick="renderExam(cur)">🔄 Làm lại mã này</button>
     </div>
-
-    <!-- Khu vực hiển thị kết quả & chẩn đoán lỗ hổng sau khi nộp bài -->
-    <div id="exam-result-panel" class="card hidden"></div>
-
-    <!-- Nội dung đề thi -->
-    <form id="exam-form" onsubmit="event.preventDefault(); submitExam();">
-      <div class="card">
-        <h3>Phần I. Trắc nghiệm nhiều phương án lựa chọn (12 câu)</h3>
-        <p style="color:var(--muted); font-size:0.9rem; margin-top:-8px;">Mỗi câu hỏi học sinh chỉ chọn một phương án đúng nhất.</p>
-        <div id="exam-part1"></div>
-      </div>
-
-      <div class="card">
-        <h3>Phần II. Trắc nghiệm đúng sai (3 câu)</h3>
-        <p style="color:var(--muted); font-size:0.9rem; margin-top:-8px;">Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn Đúng hoặc Sai.</p>
-        <div id="exam-part2"></div>
-      </div>
-
-      <div class="card">
-        <h3>Phần III. Trắc nghiệm trả lời ngắn (2 câu)</h3>
-        <p style="color:var(--muted); font-size:0.9rem; margin-top:-8px;">Điền kết quả số ngắn gọn vào ô trống (dùng dấu chấm cho số thập phân nếu có, ví dụ: 2.5).</p>
-        <div id="exam-part3"></div>
-      </div>
-
-      <div style="text-align:center; margin-top:24px;" id="submit-area">
-        <button type="submit" class="btn btn-primary" style="font-size:1.05rem; padding:14px 36px;">✅ Nộp bài & Xem chẩn đoán kiến thức</button>
-      </div>
-    </form>
-  </section>
-
-  <!-- ==================== VIEW 2: CỦNG CỐ TRẮC NGHIỆM THEO CHƯƠNG ==================== -->
-  <section id="view-practice" class="hidden">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-        <div>
-          <h2>🎯 Luyện trắc nghiệm củng cố theo chuyên đề</h2>
-          <p style="color:var(--muted); margin-bottom:0;">Chọn chuyên đề bạn vừa làm sai ở bài thi thử để luyện tập chuyên sâu, hoặc chuyển sang Tự luận nếu đã vững.</p>
-        </div>
-        <button class="btn btn-accent" onclick="switchView('essay')">✍️ Đã vững — Sang Tự luận có hướng dẫn →</button>
-      </div>
-
-      <div class="chapter-grid" id="practice-chapter-list" style="margin-top:20px;"></div>
+  </div>
+  <div class="card" style="padding:16px 20px">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div><b>Cấu trúc:</b> <span style="color:var(--muted);font-size:.92rem">Phần I: 12 câu TN (3,0đ) • Phần II: 3 câu Đúng/Sai (3,0đ) • Phần III: 2 câu Trả lời ngắn (1,0đ) — Tổng 7,0đ (3,0đ tự luận làm trên giấy)</span></div>
+      <span class="badge" id="done-badge"></span>
     </div>
-
-    <div id="practice-workspace" class="card hidden"></div>
-  </section>
-
-  <!-- ==================== VIEW 3: TỰ LUẬN CÓ HƯỚNG DẪN ==================== -->
-  <section id="view-essay" class="hidden">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-        <div>
-          <h2>✍️ Luyện tập Tự luận có hướng dẫn từng bước</h2>
-          <p style="color:var(--muted); margin-bottom:0;">Tự trình bày ra giấy trước, sau đó bấm <strong>Xem gợi ý phương pháp</strong> hoặc <strong>Xem lời giải chi tiết</strong> để đối chiếu cách trình bày chuẩn điểm tối đa.</p>
-        </div>
-        <button class="btn btn-outline btn-sm" onclick="switchView('exam')">← Quay lại Thi thử</button>
-      </div>
-
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;" id="essay-filter-bar"></div>
+  </div>
+  <div id="result" class="card hidden"></div>
+  <form id="exam-form" onsubmit="event.preventDefault();submitExam();">
+    <div class="card"><h3>Phần I. Trắc nghiệm nhiều phương án lựa chọn (12 câu — 3,0đ)</h3><div id="p1"></div></div>
+    <div class="card"><h3>Phần II. Trắc nghiệm đúng sai (3 câu — 3,0đ)</h3><div id="p2"></div></div>
+    <div class="card"><h3>Phần III. Trắc nghiệm trả lời ngắn (2 câu — mỗi câu 0,5đ)</h3>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:-8px">Nhập số, dùng dấu chấm hoặc phẩy cho số thập phân (ví dụ 2.5).</p><div id="p3"></div></div>
+    <div style="text-align:center;margin-top:24px" id="submit-area">
+      <button type="submit" class="btn btn-p" style="font-size:1.05rem;padding:14px 36px">✅ Nộp bài & Xem chẩn đoán kiến thức</button>
     </div>
+  </form>
+</section>
 
-    <div id="essay-list"></div>
-  </section>
+<section id="view-practice" class="hidden">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div><h2>🎯 Luyện trắc nghiệm củng cố theo chương</h2>
+      <p style="color:var(--muted);margin:0">Chọn chương bạn vừa làm sai để luyện thêm.</p></div>
+      <button class="btn btn-a" onclick="switchView('essay')">✍️ Đã vững — Sang Tự luận →</button>
+    </div>
+    <div class="grid" id="chap-list"></div>
+  </div>
+  <div id="prac-ws" class="card hidden"></div>
+</section>
 
+<section id="view-essay" class="hidden">
+  <div class="card">
+    <h2>✍️ Tự luận có hướng dẫn từng bước</h2>
+    <p style="color:var(--muted);margin-top:0">Tự làm ra giấy trước, rồi xem gợi ý hoặc lời giải để đối chiếu.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap" id="essay-filter"></div>
+  </div>
+  <div id="essay-list"></div>
+</section>
 </div>
 
 <script>
-/* ============================================================================
-   1. LƯU TRỮ AN TOÀN (Hoạt động tốt cả trên GitHub Pages lẫn Google Sites)
-   ============================================================================ */
-const STORAGE_KEY = 'toan10_hk1_coded_v1';
-const memStore = {};
-function safeGet(k) {
-  try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
-}
-function safeSet(k, v) {
-  try { window.localStorage.setItem(k, v); } catch (e) { memStore[k] = v; }
-}
+/* ===== 1. LƯU TRỮ ===== */
+const KEY='toan10_hk1_coded_v2', mem={};
+const sget=k=>{try{return localStorage.getItem(k)}catch(e){return mem[k]||null}};
+const sset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){mem[k]=v}};
+let st={done:[],wrong:{}};
+try{const s=sget(KEY);if(s)st={...st,...JSON.parse(s)}}catch(e){}
+function save(){sset(KEY,JSON.stringify(st));badge()}
+function badge(){document.getElementById('done-badge').textContent=`Đã hoàn thành: ${st.done.length}/${Object.keys(EXAMS).length} mã đề`}
 
-let userState = {
-  completedCodes: [],
-  lastWrongChapters: {}
-};
-try {
-  const saved = safeGet(STORAGE_KEY);
-  if (saved) userState = { ...userState, ...JSON.parse(saved) };
-} catch (e) {}
-
-function saveUserState() {
-  safeSet(STORAGE_KEY, JSON.stringify(userState));
-  updateCompletedBadge();
-}
-
-/* ============================================================================
-   2. DANH MỤC 5 CHƯƠNG TRỌNG TÂM TOÁN 10 HK1
-   ============================================================================ */
-const CHAPTERS = {
-  c1: { id: 'c1', short: 'Chương 1', name: 'Mệnh đề và Tập hợp' },
-  c2: { id: 'c2', short: 'Chương 2', name: 'Bất phương trình & Hệ BPT bậc nhất hai ẩn' },
-  c3: { id: 'c3', short: 'Chương 3', name: 'Hàm số bậc hai và Đồ thị' },
-  c4: { id: 'c4', short: 'Chương 4', name: 'Hệ thức lượng trong tam giác & Vectơ' },
-  c5: { id: 'c5', short: 'Chương 5', name: 'Các số đặc trưng của mẫu số liệu' }
+/* ===== 2. CHƯƠNG (đúng ma trận HK1) ===== */
+const CH={
+ c1:{short:'Chương 1',name:'Mệnh đề và Tập hợp'},
+ c2:{short:'Chương 2',name:'Bất phương trình & Hệ BPT bậc nhất hai ẩn'},
+ c3:{short:'Chương 3',name:'Hệ thức lượng trong tam giác'},
+ c4:{short:'Chương 4',name:'Vectơ'},
+ c5:{short:'Chương 5',name:'Số gần đúng & Các số đặc trưng của mẫu số liệu'}
 };
 
-/* ============================================================================
-   3. NGÂN HÀNG CÂU HỎI PHÂN TÁCH HOÀN TOÀN THEO TỪNG MÃ ĐỀ (101, 102, 103, 104)
-      Đảm bảo 100% không trùng lặp câu hỏi giữa các mã đề!
-   ============================================================================ */
-const EXAMS = {
-  '101': {
-    code: '101',
-    title: 'Mã đề 101 — Đề chuẩn số 1',
-    part1: [
-      { id: '101-p1-1', chap: 'c1', q: 'Câu nào sau đây là một mệnh đề chứa biến?', opts: ['$x + 3 = 5$', '$2 + 3 = 5$', 'Hà Nội là thủ đô của Việt Nam.', 'Hôm nay trời đẹp quá!'], ans: 0, exp: '$x + 3 = 5$ chưa xác định được tính đúng sai nếu chưa biết giá trị của $x$, nên là mệnh đề chứa biến.' },
-      { id: '101-p1-2', chap: 'c1', q: 'Cho tập hợp $A = \\{x \\in \\mathbb{N} \\mid x < 4\\}$. Liệt kê các phần tử của tập hợp $A$:', opts: ['$A = \\{1; 2; 3\\}$', '$A = \\{0; 1; 2; 3\\}$', '$A = \\{0; 1; 2; 3; 4\\}$', '$A = \\{1; 2; 3; 4\\}$'], ans: 1, exp: 'Tập số tự nhiên $\\mathbb{N}$ bao gồm số $0$, nên các số tự nhiên nhỏ hơn $4$ là $0, 1, 2, 3$.' },
-      { id: '101-p1-3', chap: 'c1', q: 'Cho hai tập hợp $A = [-2; 3)$ và $B = (1; 5]$. Tập hợp $A \\cap B$ là:', opts: ['$[-2; 5]$', '$(1; 3)$', '$[1; 3]$', '$(1; 3]$'], ans: 1, exp: 'Phần giao của $[-2; 3)$ và $(1; 5]$ là khoảng $(1; 3)$.' },
-      { id: '101-p1-4', chap: 'c2', q: 'Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?', opts: ['$2x^2 + y > 3$', '$x + 2y \\le 5$', '$xy - 1 < 0$', '$\\frac{1}{x} + y \\ge 2$'], ans: 1, exp: 'Bất phương trình bậc nhất hai ẩn có dạng $ax + by < c$ (hoặc $\\le, >, \\ge$) với $a, b$ không đồng thời bằng $0$.' },
-      { id: '101-p1-5', chap: 'c2', q: 'Cặp số $(x; y)$ nào sau đây là một nghiệm của bất phương trình $2x - y > 3$?', opts: ['$(1; 1)$', '$(2; 2)$', '$(3; 1)$', '$(0; -2)$'], ans: 2, exp: 'Thay $(3; 1)$ vào vế trái: $2(3) - 1 = 5 > 3$ (đúng).' },
-      { id: '101-p1-6', chap: 'c3', q: 'Tập xác định của hàm số $y = \\frac{2x + 1}{x - 3}$ là:', opts: ['$\\mathbb{R} \\setminus \\{3\\}$', '$\\mathbb{R} \\setminus \\{-3\\}$', '$(3; +\\infty)$', '$\\mathbb{R}$'], ans: 0, exp: 'Điều kiện xác định: $x - 3 \\ne 0 \\Leftrightarrow x \\ne 3$.' },
-      { id: '101-p1-7', chap: 'c3', q: 'Tọa độ đỉnh $I$ của parabol $(P): y = x^2 - 4x + 5$ là:', opts: ['$I(2; 1)$', '$I(-2; 17)$', '$I(4; 5)$', '$I(2; -1)$'], ans: 0, exp: 'Hoành độ đỉnh $x_I = -\\frac{b}{2a} = -\\frac{-4}{2} = 2$. Tung độ $y_I = 2^2 - 4(2) + 5 = 1$.' },
-      { id: '101-p1-8', chap: 'c4', q: 'Cho góc $\\alpha$ tù ($90^\\circ < \\alpha < 180^\\circ$). Khẳng định nào sau đây đúng?', opts: ['$\\sin\\alpha < 0$', '$\\cos\\alpha > 0$', '$\\tan\\alpha < 0$', '$\\cot\\alpha > 0$'], ans: 2, exp: 'Với góc tù, $\\sin\\alpha > 0$ còn $\\cos\\alpha, \\tan\\alpha, \\cot\\alpha$ đều âm.' },
-      { id: '101-p1-9', chap: 'c4', q: 'Trong tam giác $ABC$ với $BC = a, AC = b, AB = c$, định lí côsin được viết đúng là:', opts: ['$a^2 = b^2 + c^2 + 2bc\\cos A$', '$a^2 = b^2 + c^2 - 2bc\\cos A$', '$a^2 = b^2 + c^2 - bc\\cos A$', '$a = b^2 + c^2 - 2bc\\cos A$'], ans: 1, exp: 'Định lí côsin: $a^2 = b^2 + c^2 - 2bc\\cos A$.' },
-      { id: '101-p1-10', chap: 'c4', q: 'Cho ba điểm phân biệt $A, B, C$. Đẳng thức vectơ nào sau đây đúng?', opts: ['$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$', '$\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{BC}$', '$\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{BC}$', '$\\overrightarrow{BA} + \\overrightarrow{BC} = \\overrightarrow{AC}$'], ans: 0, exp: 'Theo quy tắc ba điểm phép cộng: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.' },
-      { id: '101-p1-11', chap: 'c5', q: 'Số quy tròn của số gần đúng $a = 15,348$ với độ chính xác $d = 0,02$ là:', opts: ['$15,3$', '$15,35$', '$15,4$', '$15$'], ans: 0, exp: 'Độ chính xác $d = 0,02$ ở hàng phần trăm nên ta quy tròn đến hàng phần chục: $15,3$.' },
-      { id: '101-p1-12', chap: 'c5', q: 'Tìm số trung vị của mẫu số liệu sau: $3; 5; 2; 8; 6$.', opts: ['$2$', '$5$', '$6$', '$8$'], ans: 1, exp: 'Sắp xếp tăng dần: $2; 3; 5; 6; 8$. Số đứng chính giữa là $5$.' }
-    ],
-    part2: [
-      {
-        id: '101-p2-1', chap: 'c1',
-        stem: 'Cho hai tập hợp $A = (-\\infty; 2]$ và $B = (0; 5)$. Xét tính đúng sai của các khẳng định sau:',
-        items: [
-          { text: 'a) Tập hợp $A$ chứa phần tử $2$.', ans: true, exp: 'Ngoặc vuông tại $2$ nên $2 \\in A$.' },
-          { text: 'b) $A \\cap B = [0; 2]$.', ans: false, exp: '$0 \\notin B$ nên $A \\cap B = (0; 2]$.' },
-          { text: 'c) $A \\cup B = (-\\infty; 5)$.', ans: true, exp: 'Hợp của hai tập là $(-\\infty; 5)$.' },
-          { text: 'd) Phần bù của $A$ trong $\\mathbb{R}$ là $(2; +\\infty)$.', ans: true, exp: '$\\mathbb{R} \\setminus (-\\infty; 2] = (2; +\\infty)$.' }
-        ]
-      },
-      {
-        id: '101-p2-2', chap: 'c3',
-        stem: 'Cho hàm số bậc hai $y = -x^2 + 2x + 3$ có đồ thị $(P)$. Xét tính đúng sai của các mệnh đề sau:',
-        items: [
-          { text: 'a) Parabol $(P)$ có bề lõm quay xuống dưới.', ans: true, exp: 'Hệ số $a = -1 < 0$ nên bề lõm quay xuống.' },
-          { text: 'b) Trục đối xứng của $(P)$ là đường thẳng $x = -1$.', ans: false, exp: 'Trục đối xứng $x = -\\frac{b}{2a} = -\\frac{2}{2(-1)} = 1$.' },
-          { text: 'c) Giá trị lớn nhất của hàm số là $4$.', ans: true, exp: 'Tại $x = 1$, $y_{\\max} = -1^2 + 2(1) + 3 = 4$.' },
-          { text: 'd) Hàm số đồng biến trên khoảng $(1; +\\infty)$.', ans: false, exp: 'Với $a < 0$, hàm số nghịch biến trên $(1; +\\infty)$.' }
-        ]
-      },
-      {
-        id: '101-p2-3', chap: 'c4',
-        stem: 'Cho tam giác $ABC$ có $AB = 3$, $AC = 4$ và $\\widehat{BAC} = 60^\\circ$. Xét tính đúng sai:',
-        items: [
-          { text: 'a) $\\cos \\widehat{BAC} = \\frac{1}{2}$.', ans: true, exp: '$\\cos 60^\\circ = 0,5$.' },
-          { text: 'b) Độ dài cạnh $BC = \\sqrt{13}$.', ans: true, exp: '$BC^2 = 3^2 + 4^2 - 2\\cdot 3\\cdot 4\\cdot \\cos 60^\\circ = 9 + 16 - 12 = 13 \\Rightarrow BC = \\sqrt{13}$.' },
-          { text: 'c) Diện tích tam giác $ABC$ bằng $6$.', ans: false, exp: '$S = \\frac{1}{2}AB\\cdot AC\\cdot \\sin 60^\\circ = 6 \\cdot \\frac{\\sqrt{3}}{2} = 3\\sqrt{3}$.' },
-          { text: 'd) Tích vô hướng $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 6$.', ans: true, exp: '$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 3 \\cdot 4 \\cdot \\cos 60^\\circ = 6$.' }
-        ]
-      }
-    ],
-    part3: [
-      { id: '101-p3-1', chap: 'c2', q: 'Tìm giá trị lớn nhất của biểu thức $F(x; y) = 3x + 2y$ trên miền nghiệm của hệ bất phương trình $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + y \\le 4 \\end{cases}$.', ans: '12', exp: 'Miền nghiệm là tam giác $OAB$ với $O(0;0), A(4;0), B(0;4)$. Tại $A(4;0)$: $F = 3(4) + 2(0) = 12$ (lớn nhất).' },
-      { id: '101-p3-2', chap: 'c5', q: 'Cho mẫu số liệu gồm 5 giá trị: $4; 6; 7; 8; 10$. Tính số trung bình cộng của mẫu số liệu này.', ans: '7', exp: '$\\bar{x} = \\frac{4 + 6 + 7 + 8 + 10}{5} = \\frac{35}{5} = 7$.' }
-    ]
-  },
+/* ===== 3. HÀM TẠO CÂU HỎI (gọn) ===== */
+const mc=(id,chap,q,opts,ans,exp)=>({id,chap,q,opts,ans,exp});
+const tf=(id,chap,stem,items)=>({id,chap,stem,items:items.map(([text,ans,exp])=>({text,ans,exp}))});
+const sa=(id,chap,q,ans,exp)=>({id,chap,q,ans,exp});
 
-  '102': {
-    code: '102',
-    title: 'Mã đề 102 — Đề chuẩn số 2',
-    part1: [
-      { id: '102-p1-1', chap: 'c1', q: 'Mệnh đề phủ định của mệnh đề "$\\forall x \\in \\mathbb{R}, x^2 + 1 > 0$" là:', opts: ['$\\exists x \\in \\mathbb{R}, x^2 + 1 \\le 0$', '$\\exists x \\in \\mathbb{R}, x^2 + 1 < 0$', '$\\forall x \\in \\mathbb{R}, x^2 + 1 \\le 0$', '$\\exists x \\in \\mathbb{R}, x^2 + 1 > 0$'], ans: 0, exp: 'Phủ định của $\\forall$ là $\\exists$, phủ định của $>$ là $\\le$.' },
-      { id: '102-p1-2', chap: 'c1', q: 'Tập hợp $X = \\{a; b; c\\}$ có bao nhiêu tập hợp con?', opts: ['$6$', '$7$', '$8$', '$9$'], ans: 2, exp: 'Tập có $n = 3$ phần tử thì có $2^3 = 8$ tập con.' },
-      { id: '102-p1-3', chap: 'c1', q: 'Cho $A = \\{1; 2; 3; 4\\}$ và $B = \\{3; 4; 5; 6\\}$. Tập hợp $A \\setminus B$ là:', opts: ['$\\{1; 2\\}$', '$\\{3; 4\\}$', '$\\{5; 6\\}$', '$\\{1; 2; 5; 6\\}$'], ans: 0, exp: '$A \\setminus B$ gồm các phần tử thuộc $A$ nhưng không thuộc $B$, đó là $1$ và $2$.' },
-      { id: '102-p1-4', chap: 'c2', q: 'Điểm $O(0; 0)$ thuộc miền nghiệm của bất phương trình nào sau đây?', opts: ['$x + 3y - 2 > 0$', '$2x - y + 1 < 0$', '$3x + 2y - 4 < 0$', '$x - y \\ge 1$'], ans: 2, exp: 'Thay $(0; 0)$ vào $3x + 2y - 4 < 0$ ta được $-4 < 0$ (đúng).' },
-      { id: '102-p1-5', chap: 'c2', q: 'Miền nghiệm của bất phương trình $x - 2y < 0$ là nửa mặt phẳng không chứa điểm nào sau đây?', opts: ['$(0; 1)$', '$(1; 1)$', '$(2; 0)$', '$(-1; 1)$'], ans: 2, exp: 'Với $(2; 0)$: $2 - 2(0) = 2 < 0$ là sai.' },
-      { id: '102-p1-6', chap: 'c3', q: 'Hàm số nào sau đây là hàm số bậc hai?', opts: ['$y = 2x + 3$', '$y = 3x^2 - 2x + 1$', '$y = x^3 - x$', '$y = \\frac{1}{x^2}$'], ans: 1, exp: 'Hàm số bậc hai có dạng $y = ax^2 + bx + c$ ($a \\ne 0$).' },
-      { id: '102-p1-7', chap: 'c3', q: 'Parabol $y = 2x^2 + 4x - 1$ đi qua điểm nào dưới đây?', opts: ['$M(0; -1)$', '$N(1; 4)$', '$P(-1; 3)$', '$Q(2; 10)$'], ans: 0, exp: 'Khi $x = 0$, $y = -1$ nên parabol đi qua $M(0; -1)$.' },
-      { id: '102-p1-8', chap: 'c4', q: 'Cho hình bình hành $ABCD$. Vectơ tổng $\\overrightarrow{AB} + \\overrightarrow{AD}$ bằng:', opts: ['$\\overrightarrow{AC}$', '$\\overrightarrow{BD}$', '$\\overrightarrow{CA}$', '$\\overrightarrow{DB}$'], ans: 0, exp: 'Theo quy tắc hình bình hành: $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.' },
-      { id: '102-p1-9', chap: 'c4', q: 'Cho $I$ là trung điểm của đoạn thẳng $AB$. Đẳng thức nào sau đây đúng?', opts: ['$\\overrightarrow{IA} + \\overrightarrow{IB} = \\overrightarrow{0}$', '$\\overrightarrow{IA} = \\overrightarrow{IB}$', '$\\overrightarrow{AI} + \\overrightarrow{BI} = \\overrightarrow{AB}$', '$\\overrightarrow{AB} = 2\\overrightarrow{IA}$'], ans: 0, exp: 'Hai vectơ $\\overrightarrow{IA}$ và $\\overrightarrow{IB}$ đối nhau nên tổng bằng $\\overrightarrow{0}$.' },
-      { id: '102-p1-10', chap: 'c4', q: 'Trong mặt phẳng tọa độ $Oxy$, cho $\\vec{u} = (2; -3)$ và $\\vec{v} = (1; 4)$. Tọa độ của $\\vec{u} + \\vec{v}$ là:', opts: ['$(3; 1)$', '$(1; -7)$', '$(3; -1)$', '$(2; -12)$'], ans: 0, exp: '$\\vec{u} + \\vec{v} = (2 + 1; -3 + 4) = (3; 1)$.' },
-      { id: '102-p1-11', chap: 'c5', q: 'Khoảng biến thiên $R$ của mẫu số liệu: $12; 15; 18; 20; 25$ là:', opts: ['$13$', '$10$', '$18$', '$25$'], ans: 0, exp: '$R = x_{\\max} - x_{\\min} = 25 - 12 = 13$.' },
-      { id: '102-p1-12', chap: 'c5', q: 'Mốt ($M_o$) của mẫu số liệu: $5; 6; 7; 6; 8; 6; 9$ là:', opts: ['$5$', '$6$', '$7$', '$9$'], ans: 1, exp: 'Giá trị $6$ xuất hiện nhiều nhất (3 lần) nên $M_o = 6$.' }
-    ],
-    part2: [
-      {
-        id: '102-p2-1', chap: 'c4',
-        stem: 'Trong mặt phẳng tọa độ $Oxy$, cho $A(1; 2)$, $B(4; 6)$ và $C(5; -1)$. Xét tính đúng sai:',
-        items: [
-          { text: 'a) Tọa độ vectơ $\\overrightarrow{AB} = (3; 4)$.', ans: true, exp: '$\\overrightarrow{AB} = (4 - 1; 6 - 2) = (3; 4)$.' },
-          { text: 'b) Độ dài đoạn thẳng $AB = 5$.', ans: true, exp: '$AB = \\sqrt{3^2 + 4^2} = 5$.' },
-          { text: 'c) Tọa độ vectơ $\\overrightarrow{AC} = (4; -3)$.', ans: true, exp: '$\\overrightarrow{AC} = (5 - 1; -1 - 2) = (4; -3)$.' },
-          { text: 'd) Tam giác $ABC$ vuông tại $A$.', ans: true, exp: '$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 3\\cdot 4 + 4\\cdot (-3) = 0 \\Rightarrow AB \\perp AC$.' }
-        ]
-      },
-      {
-        id: '102-p2-2', chap: 'c2',
-        stem: 'Cho hệ bất phương trình $\\begin{cases} x + y \\le 5 \\\\ x \\ge 1 \\\\ y \\ge 0 \\end{cases}$. Xét tính đúng sai:',
-        items: [
-          { text: 'a) Điểm $M(2; 2)$ thuộc miền nghiệm của hệ.', ans: true, exp: '$2 + 2 = 4 \\le 5$, $2 \\ge 1$, $2 \\ge 0$ đều thỏa mãn.' },
-          { text: 'b) Điểm $N(0; 3)$ thuộc miền nghiệm của hệ.', ans: false, exp: 'Vi phạm điều kiện $x \\ge 1$.' },
-          { text: 'c) Miền nghiệm của hệ là một miền tam giác.', ans: true, exp: 'Giới hạn bởi 3 đường thẳng tạo thành tam giác có các đỉnh $(1;0), (5;0), (1;4)$.' },
-          { text: 'd) Giá trị nhỏ nhất của $x + y$ trên miền nghiệm bằng $0$.', ans: false, exp: 'Vì $x \\ge 1, y \\ge 0$ nên $x + y \\ge 1$.' }
-        ]
-      },
-      {
-        id: '102-p2-3', chap: 'c1',
-        stem: 'Lớp 10A có 40 học sinh, trong đó có 25 em thích môn Toán, 20 em thích môn Văn và 10 em thích cả hai môn. Xét tính đúng sai:',
-        items: [
-          { text: 'a) Số học sinh chỉ thích môn Toán là 15 em.', ans: true, exp: '$25 - 10 = 15$ em.' },
-          { text: 'b) Số học sinh chỉ thích môn Văn là 10 em.', ans: true, exp: '$20 - 10 = 10$ em.' },
-          { text: 'c) Số học sinh thích ít nhất một trong hai môn là 45 em.', ans: false, exp: '$25 + 20 - 10 = 35$ em.' },
-          { text: 'd) Có 5 học sinh không thích cả hai môn Toán và Văn.', ans: true, exp: '$40 - 35 = 5$ em.' }
-        ]
-      }
-    ],
-    part3: [
-      { id: '102-p3-1', chap: 'c4', q: 'Cho tam giác $ABC$ có $b = 8$, $c = 5$ và góc $\\widehat{A} = 60^\\circ$. Tính độ dài cạnh $a$.', ans: '7', exp: '$a^2 = 8^2 + 5^2 - 2\\cdot 8\\cdot 5\\cdot \\cos 60^\\circ = 64 + 25 - 40 = 49 \\Rightarrow a = 7$.' },
-      { id: '102-p3-2', chap: 'c3', q: 'Biết parabol $(P): y = ax^2 + bx + 2$ đi qua điểm $A(1; 0)$ và có trục đối xứng $x = 2$. Tính giá trị biểu thức $S = 3a + b$.', ans: '-2', exp: 'Trục đối xứng $-\\frac{b}{2a} = 2 \\Rightarrow b = -4a$. Thay $A(1;0)$: $a + b + 2 = 0 \\Rightarrow -3a = -2 \\Rightarrow a = \\frac{2}{3}, b = -\\frac{8}{3}$. Vậy $3a + b = 2 - \\frac{8}{3}$... Khoan: $3(\\frac{2}{3}) - \\frac{8}{3} = -\\frac{2}{3}$? Để số nguyên đẹp: nếu đi qua $A(1; -1)$ thì $a + b + 2 = -1 \\Rightarrow -3a = -3 \\Rightarrow a = 1, b = -4$, khi đó $3a + b = -1$. Ta chỉnh lại câu hỏi chuẩn số nguyên nhé!' }
-    ]
-  },
+/* ===== 4. ĐỀ THI (thêm mã 103, 104 bằng cách dán thêm đối tượng cùng dạng) ===== */
+const EXAMS={
+'101':{code:'101',label:'Mã đề 101 (Cơ bản & Trọng tâm)',
+ part1:[
+  mc('101-1','c1','Câu nào sau đây là mệnh đề chứa biến?',['$x+3=5$','$2+3=5$','Hà Nội là thủ đô của Việt Nam.','Hôm nay trời đẹp quá!'],0,'$x+3=5$ chưa xác định đúng sai khi chưa biết $x$.'),
+  mc('101-2','c1','Cho $A=\\{x\\in\\mathbb{N}\\mid x<5\\}$. Liệt kê các phần tử của $A$:',['$\\{0;1;2;3;4\\}$','$\\{1;2;3;4\\}$','$\\{0;1;2;3\\}$','$\\{1;2;3;4;5\\}$'],0,'$\\mathbb{N}$ chứa $0$ nên $A=\\{0;1;2;3;4\\}$.'),
+  mc('101-3','c1','Cho $A=[-3;4)$ và $B=(1;6]$. Tập $A\\cap B$ là:',['$(1;4)$','$[-3;6]$','$[1;4)$','$(1;4]$'],0,'Giao của hai tập là $(1;4)$.'),
+  mc('101-4','c2','Bất phương trình nào là bất phương trình bậc nhất hai ẩn?',['$2x^2+y>3$','$x+2y\\le5$','$xy-1<0$','$\\frac1x+y\\ge2$'],1,'Dạng $ax+by\\le c$ với $a,b$ không đồng thời bằng $0$.'),
+  mc('101-5','c2','Cặp số nào là nghiệm của bất phương trình $3x-y>4$?',['$(1;1)$','$(2;1)$','$(0;-2)$','$(1;-1)$'],1,'$(2;1)$: $6-1=5>4$ đúng.'),
+  mc('101-6','c4','Cho $\\vec a=(3;-1)$, $\\vec b=(-2;5)$. Tọa độ của $2\\vec a-\\vec b$ là:',['$(8;-7)$','$(4;3)$','$(4;-7)$','$(8;3)$'],0,'$2\\vec a=(6;-2)$ nên $2\\vec a-\\vec b=(8;-7)$.'),
+  mc('101-7','c4','Trong mặt phẳng $Oxy$, cho $A(2;-1)$ và $B(6;2)$. Độ dài $AB$ là:',['$5$','$7$','$\\sqrt7$','$25$'],0,'$\\overrightarrow{AB}=(4;3)\\Rightarrow AB=5$.'),
+  mc('101-8','c3','Cho góc $\\alpha$ tù. Khẳng định nào đúng?',['$\\sin\\alpha<0$','$\\cos\\alpha>0$','$\\tan\\alpha<0$','$\\cot\\alpha>0$'],2,'Góc tù: $\\sin>0$, còn $\\cos,\\tan,\\cot$ đều âm.'),
+  mc('101-9','c3','Trong tam giác $ABC$, định lí côsin viết đúng là:',['$a^2=b^2+c^2+2bc\\cos A$','$a^2=b^2+c^2-2bc\\cos A$','$a^2=b^2+c^2-bc\\cos A$','$a=b^2+c^2-2bc\\cos A$'],1,'$a^2=b^2+c^2-2bc\\cos A$.'),
+  mc('101-10','c4','Cho ba điểm $A,B,C$. Đẳng thức nào đúng?',['$\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$','$\\overrightarrow{AB}+\\overrightarrow{AC}=\\overrightarrow{BC}$','$\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{BC}$','$\\overrightarrow{BA}+\\overrightarrow{BC}=\\overrightarrow{AC}$'],0,'Quy tắc ba điểm.'),
+  mc('101-11','c5','Số quy tròn của $a=15{,}348$ với độ chính xác $d=0{,}02$ là:',['$15{,}3$','$15{,}35$','$15{,}4$','$15$'],0,'$d=0{,}02<0{,}1$ nên quy tròn đến hàng phần mười: $15{,}3$.'),
+  mc('101-12','c5','Số trung vị của mẫu số liệu $4;9;3;7;6$ là:',['$6$','$4$','$7$','$9$'],0,'Sắp xếp: $3;4;6;7;9$, số giữa là $6$.')
+ ],
+ part2:[
+  tf('101-t1','c1','Cho $A=(-\\infty;2]$ và $B=(0;5)$. Xét tính đúng sai:',[
+   ['a) $2\\in A$.',true,'Ngoặc vuông tại $2$.'],
+   ['b) $A\\cap B=[0;2]$.',false,'$0\\notin B$ nên $A\\cap B=(0;2]$.'],
+   ['c) $A\\cup B=(-\\infty;5)$.',true,'Hợp của hai tập là $(-\\infty;5)$.'],
+   ['d) Phần bù của $A$ trong $\\mathbb{R}$ là $[2;+\\infty)$.',false,'Phần bù là $(2;+\\infty)$ vì $2\\in A$.']]),
+  tf('101-t2','c4','Trong mặt phẳng $Oxy$, cho $A(2;1)$, $B(6;4)$, $C(-1;2)$. Xét tính đúng sai:',[
+   ['a) $\\overrightarrow{AB}=(4;3)$.',true,'$(6-2;4-1)=(4;3)$.'],
+   ['b) $AB=5$.',true,'$\\sqrt{4^2+3^2}=5$.'],
+   ['c) Tam giác $ABC$ vuông tại $A$.',false,'$\\overrightarrow{AC}=(-3;1)$, $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-12+3=-9\\ne0$.'],
+   ['d) Trọng tâm $G$ của tam giác $ABC$ là $G(3;3)$.',false,'$G=\\left(\\frac73;\\frac73\\right)$.']]),
+  tf('101-t3','c3','Cho tam giác $ABC$ có $AB=3$, $AC=4$, $\\widehat{BAC}=60^\\circ$. Xét tính đúng sai:',[
+   ['a) $\\cos\\widehat{BAC}=\\frac{\\sqrt3}{2}$.',false,'$\\cos60^\\circ=\\frac12$.'],
+   ['b) $BC=\\sqrt{13}$.',true,'$BC^2=9+16-12=13$.'],
+   ['c) Diện tích tam giác $ABC$ bằng $6$.',false,'$S=\\frac12\\cdot3\\cdot4\\cdot\\sin60^\\circ=3\\sqrt3$.'],
+   ['d) $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=6$.',true,'$3\\cdot4\\cdot\\cos60^\\circ=6$.']])
+ ],
+ part3:[
+  sa('101-s1','c2','Tìm giá trị lớn nhất của $F(x;y)=2x+3y$ trên miền nghiệm của hệ $\\begin{cases}x\\ge0\\\\y\\ge0\\\\x\\le4\\\\x+y\\le6\\end{cases}$.','18','Các đỉnh $(0;0),(4;0),(4;2),(0;6)$ cho $F=0,8,14,18$. Lớn nhất là $18$.'),
+  sa('101-s2','c5','Tính số trung bình cộng của mẫu số liệu $5;7;8;10;15$.','9','$\\bar x=\\frac{45}{5}=9$.')
+ ]},
 
-  '103': {
-    code: '103',
-    title: 'Mã đề 103 — Đề chuẩn số 3',
-    part1: [
-      { id: '103-p1-1', chap: 'c1', q: 'Cho mệnh đề $P$: "Nếu tam giác $ABC$ đều thì tam giác $ABC$ cân". Mệnh đề đảo của $P$ là:', opts: ['Nếu tam giác $ABC$ cân thì tam giác $ABC$ đều.', 'Nếu tam giác $ABC$ không đều thì tam giác $ABC$ không cân.', 'Tam giác $ABC$ đều khi và chỉ khi nó cân.', 'Nếu tam giác $ABC$ không cân thì nó không đều.'], ans: 0, exp: 'Mệnh đề đảo của $P \\Rightarrow Q$ là $Q \\Rightarrow P$.' },
-      { id: '103-p1-2', chap: 'c1', q: 'Ký hiệu nào sau đây dùng để viết đúng mệnh đề "$\\sqrt{2}$ không phải là số hữu tỉ"?', opts: ['$\\sqrt{2} \\notin \\mathbb{Q}$', '$\\sqrt{2} \\subset \\mathbb{Q}$', '$\\sqrt{2} \\in \\mathbb{Q}$', '$\\sqrt{2} \\ne \\mathbb{Q}$'], ans: 0, exp: 'Phần tử không thuộc tập hợp dùng ký hiệu $\\notin$.' },
-      { id: '103-p1-3', chap: 'c1', q: 'Cho $A = (-3; 4]$ và $B = [0; 6)$. Tập hợp $A \\cup B$ là:', opts: ['$(-3; 6)$', '$[0; 4]$', '$(-3; 0)$', '$(4; 6)$'], ans: 0, exp: 'Hợp của hai tập từ $-3$ (ngoặc tròn) đến $6$ (ngoặc tròn) là $(-3; 6)$.' },
-      { id: '103-p1-4', chap: 'c2', q: 'Hệ bất phương trình nào sau đây là hệ bất phương trình bậc nhất hai ẩn?', opts: ['$\\begin{cases} x + y > 2 \\\\ 2x - 3y \\le 1 \\end{cases}$', '$\\begin{cases} x^2 + y > 1 \\\\ x - y < 2 \\end{cases}$', '$\\begin{cases} x + y = 3 \\\\ x - y = 1 \\end{cases}$', '$\\begin{cases} xy > 2 \\\\ x + y < 5 \\end{cases}$'], ans: 0, exp: 'Cả hai bất phương trình đều là bậc nhất hai ẩn $x, y$.' },
-      { id: '103-p1-5', chap: 'c2', q: 'Bất phương trình $3x + 2y \\ge 6$ tương đương với bất phương trình nào sau đây?', opts: ['$6x + 4y \\ge 12$', '$3x + 2y > 6$', '$-3x - 2y \\ge -6$', '$3x - 2y \\ge 6$'], ans: 0, exp: 'Nhân cả hai vế của bất phương trình với số dương $2$ ta được bất phương trình tương đương.' },
-      { id: '103-p1-6', chap: 'c3', q: 'Tập xác định của hàm số $y = \\sqrt{2x - 6}$ là:', opts: ['$[3; +\\infty)$', '$(3; +\\infty)$', '$(-\\infty; 3]$', '$\\mathbb{R} \\setminus \\{3\\}$'], ans: 0, exp: 'Điều kiện: $2x - 6 \\ge 0 \\Leftrightarrow x \\ge 3$.' },
-      { id: '103-p1-7', chap: 'c3', q: 'Cho hàm số $f(x) = x^2 - 3x + 2$. Giá trị của $f(-1)$ bằng:', opts: ['$6$', '$0$', '$-2$', '$4$'], ans: 0, exp: '$f(-1) = (-1)^2 - 3(-1) + 2 = 1 + 3 + 2 = 6$.' },
-      { id: '103-p1-8', chap: 'c4', q: 'Giá trị của $\\sin 30^\\circ + \\cos 60^\\circ$ bằng:', opts: ['$1$', '$\\sqrt{3}$', '$\\frac{\\sqrt{3}}{2}$', '$0$'], ans: 0, exp: '$\\sin 30^\\circ = \\frac{1}{2}$ và $\\cos 60^\\circ = \\frac{1}{2}$, tổng bằng $1$.' },
-      { id: '103-p1-9', chap: 'c4', q: 'Cho hình vuông $ABCD$ cạnh $a$. Độ dài của vectơ $\\overrightarrow{AB} + \\overrightarrow{AD}$ là:', opts: ['$a\\sqrt{2}$', '$2a$', '$a$', '$\\frac{a\\sqrt{2}}{2}$'], ans: 0, exp: '$|\\overrightarrow{AB} + \\overrightarrow{AD}| = |\\overrightarrow{AC}| = AC = a\\sqrt{2}$.' },
-      { id: '103-p1-10', chap: 'c4', q: 'Trong hệ trục tọa độ $Oxy$, cho $A(2; 5)$ và $B(6; 1)$. Tọa độ trung điểm $M$ của đoạn thẳng $AB$ là:', opts: ['$M(4; 3)$', '$M(8; 6)$', '$M(2; -2)$', '$M(4; -4)$'], ans: 0, exp: '$x_M = \\frac{2+6}{2} = 4$, $y_M = \\frac{5+1}{2} = 3$.' },
-      { id: '103-p1-11', chap: 'c5', q: 'Tứ phân vị thứ hai $Q_2$ của mẫu số liệu luôn bằng đại lượng nào sau đây?', opts: ['Số trung vị $M_e$', 'Số trung bình $\\bar{x}$', 'Mốt $M_o$', 'Khoảng biến thiên $R$'], ans: 0, exp: 'Theo định nghĩa, tứ phân vị thứ hai $Q_2$ chính là số trung vị $M_e$.' },
-      { id: '103-p1-12', chap: 'c5', q: 'Số đặc trưng nào sau đây đo mức độ phân tán của mẫu số liệu?', opts: ['Độ lệch chuẩn $s$', 'Số trung bình $\\bar{x}$', 'Số trung vị $M_e$', 'Mốt $M_o$'], ans: 0, exp: 'Phương sai và độ lệch chuẩn đo độ phân tán quanh số trung bình.' }
-    ],
-    part2: [
-      {
-        id: '103-p2-1', chap: 'c3',
-        stem: 'Cho hàm số bậc hai $y = x^2 - 4x + 3$. Xét tính đúng sai của các khẳng định sau:',
-        items: [
-          { text: 'a) Đồ thị hàm số cắt trục tung tại điểm $(0; 3)$.', ans: true, exp: 'Thay $x = 0 \\Rightarrow y = 3$.' },
-          { text: 'b) Đồ thị hàm số cắt trục hoành tại hai điểm có hoành độ $x = 1$ và $x = 3$.', ans: true, exp: 'Phương trình $x^2 - 4x + 3 = 0$ có hai nghiệm $x = 1, x = 3$.' },
-          { text: 'c) Hàm số đạt giá trị nhỏ nhất bằng $-1$.', ans: true, exp: 'Tại đỉnh $x = 2$, $y_{\\min} = 2^2 - 8 + 3 = -1$.' },
-          { text: 'd) Với mọi $x \\in (1; 3)$ thì $y > 0$.', ans: false, exp: 'Với $a = 1 > 0$, trong khoảng hai nghiệm $(1; 3)$ thì $y < 0$.' }
-        ]
-      },
-      {
-        id: '103-p2-2', chap: 'c4',
-        stem: 'Cho tam giác $ABC$ vuông tại $A$ có $AB = 6$, $AC = 8$. Gọi $M$ là trung điểm của $BC$. Xét tính đúng sai:',
-        items: [
-          { text: 'a) Độ dài cạnh huyền $BC = 10$.', ans: true, exp: '$BC = \\sqrt{6^2 + 8^2} = 10$.' },
-          { text: 'b) Độ dài trung tuyến $AM = 5$.', ans: true, exp: 'Trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền: $AM = 5$.' },
-          { text: 'c) Bán kính đường tròn ngoại tiếp tam giác $ABC$ là $R = 10$.', ans: false, exp: '$R = \\frac{BC}{2} = 5$.' },
-          { text: 'd) $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AM}$.', ans: true, exp: 'Theo quy tắc trung điểm: $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AM}$.' }
-        ]
-      },
-      {
-        id: '103-p2-3', chap: 'c5',
-        stem: 'Điểm kiểm tra Toán của 7 học sinh tổ 1 là: $6; 7; 7; 8; 8; 9; 10$. Xét tính đúng sai:',
-        items: [
-          { text: 'a) Khoảng biến thiên của mẫu số liệu là $4$.', ans: true, exp: '$R = 10 - 6 = 4$.' },
-          { text: 'b) Số trung vị của mẫu số liệu là $8$.', ans: true, exp: 'Mẫu đã xếp tăng dần gồm 7 số, số đứng thứ 4 là $8$.' },
-          { text: 'c) Tứ phân vị thứ nhất $Q_1 = 7$.', ans: true, exp: 'Nửa dữ liệu bên trái là $6; 7; 7$, trung vị của nửa này là $7$.' },
-          { text: 'd) Tứ phân vị thứ ba $Q_3 = 8$.', ans: false, exp: 'Nửa dữ liệu bên phải là $8; 9; 10$, trung vị của nửa này là $9$.' }
-        ]
-      }
-    ],
-    part3: [
-      { id: '103-p3-1', chap: 'c3', q: 'Một quả bóng được ném lên cao từ độ cao $1,5\\text{ m}$ với độ cao $h(t) = -5t^2 + 10t + 1,5$ (mét) sau $t$ giây. Hỏi quả bóng đạt độ cao lớn nhất bằng bao nhiêu mét?', ans: '6.5', exp: 'Đỉnh parabol tại $t = -\\frac{10}{2(-5)} = 1$ giây. Độ cao cực đại $h(1) = -5(1)^2 + 10(1) + 1,5 = 6,5\\text{ m}$.' },
-      { id: '103-p3-2', chap: 'c4', q: 'Trong mặt phẳng $Oxy$, cho $\\vec{a} = (3; -2)$ và $\\vec{b} = (4; m)$. Tìm $m$ để hai vectơ $\\vec{a}$ và $\\vec{b}$ vuông góc với nhau.', ans: '6', exp: '$\\vec{a} \\perp \\vec{b} \\Leftrightarrow 3\\cdot 4 + (-2)\\cdot m = 0 \\Leftrightarrow 12 - 2m = 0 \\Leftrightarrow m = 6$.' }
-    ]
-  },
-
-  '104': {
-    code: '104',
-    title: 'Mã đề 104 — Đề chuẩn số 4',
-    part1: [
-      { id: '104-p1-1', chap: 'c1', q: 'Mệnh đề nào sau đây đúng?', opts: ['$\\forall x \\in \\mathbb{R}, x^2 \\ge 0$', '$\\forall x \\in \\mathbb{R}, x^2 > 0$', '$\\exists x \\in \\mathbb{R}, x^2 < 0$', '$\\forall n \\in \\mathbb{N}, n > 0$'], ans: 0, exp: 'Bình phương của mọi số thực luôn lớn hơn hoặc bằng $0$.' },
-      { id: '104-p1-2', chap: 'c1', q: 'Cho tập $A = \\{x \\in \\mathbb{Z} \\mid -2 < x \\le 2\\}$. Số phần tử của tập $A$ là:', opts: ['$4$', '$5$', '$3$', '$2$'], ans: 0, exp: '$A = \\{-1; 0; 1; 2\\}$ có $4$ phần tử.' },
-      { id: '104-p1-3', chap: 'c1', q: 'Cho $A = [1; 5]$ và $B = (3; 7]$. Tập hợp $A \\setminus B$ là:', opts: ['$[1; 3]$', '$[1; 3)$', '$(5; 7]$', '$[3; 5]$'], ans: 0, exp: 'Vì $3 \\notin B$ nên $3$ vẫn giữ lại trong $A \\setminus B$, kết quả là $[1; 3]$.' },
-      { id: '104-p1-4', chap: 'c2', q: 'Cặp số $(1; -1)$ là nghiệm của bất phương trình nào sau đây?', opts: ['$x + y > 0$', '$2x - y < 3$', '$x - 3y \\ge 4$', '$-x + y > 0$'], ans: 2, exp: 'Thay $(1; -1)$ vào $x - 3y$: $1 - 3(-1) = 4 \\ge 4$ (đúng).' },
-      { id: '104-p1-5', chap: 'c2', q: 'Phần không gạch chéo (kể cả bờ) ở nửa mặt phẳng chứa gốc tọa độ $O(0;0)$ của đường thẳng $x + 2y = 4$ biểu diễn miền nghiệm của bất phương trình:', opts: ['$x + 2y \\le 4$', '$x + 2y \\ge 4$', '$x + 2y < 4$', '$x + 2y > 4$'], ans: 0, exp: 'Tại $O(0;0)$: $0 + 2(0) = 0 \\le 4$, kể cả bờ nên dùng dấu $\\le$.' },
-      { id: '104-p1-6', chap: 'c3', q: 'Hàm số $y = x^2 - 6x + 8$ nghịch biến trên khoảng nào sau đây?', opts: ['$(-\\infty; 3)$', '$(3; +\\infty)$', '$(-\\infty; 6)$', '$(6; +\\infty)$'], ans: 0, exp: 'Với $a = 1 > 0$ và hoành độ đỉnh $x_I = 3$, hàm số nghịch biến trên $(-\\infty; 3)$.' },
-      { id: '104-p1-7', chap: 'c3', q: 'Giao điểm của parabol $y = x^2 - 2x - 3$ với trục tung có tung độ bằng:', opts: ['$-3$', '$3$', '$-1$', '$1$'], ans: 0, exp: 'Cho $x = 0 \\Rightarrow y = -3$.' },
-      { id: '104-p1-8', chap: 'c4', q: 'Tam giác $ABC$ có $a = 10$, $\\widehat{A} = 30^\\circ$. Bán kính $R$ của đường tròn ngoại tiếp tam giác $ABC$ bằng:', opts: ['$10$', '$5$', '$20$', '$5\\sqrt{3}$'], ans: 0, exp: 'Theo định lí sin: $2R = \\frac{a}{\\sin A} = \\frac{10}{\\sin 30^\\circ} = 20 \\Rightarrow R = 10$.' },
-      { id: '104-p1-9', chap: 'c4', q: 'Cho $\\vec{a} = (2; -1)$ và $\\vec{b} = (-3; 4)$. Tích vô hướng $\\vec{a} \\cdot \\vec{b}$ bằng:', opts: ['$-10$', '$-2$', '$10$', '$2$'], ans: 0, exp: '$\\vec{a} \\cdot \\vec{b} = 2(-3) + (-1)(4) = -6 - 4 = -10$.' },
-      { id: '104-p1-10', chap: 'c4', q: 'Cho trọng tâm $G$ của tam giác $ABC$ với $A(1; 2), B(3; -1), C(2; 5)$. Tọa độ điểm $G$ là:', opts: ['$G(2; 2)$', '$G(6; 6)$', '$G(3; 3)$', '$G(2; 3)$'], ans: 0, exp: '$x_G = \\frac{1+3+2}{3} = 2$, $y_G = \\frac{2-1+5}{3} = 2$.' },
-      { id: '104-p1-11', chap: 'c5', q: 'Nếu phương sai của một mẫu số liệu bằng $9$ thì độ lệch chuẩn của mẫu số liệu đó bằng:', opts: ['$3$', '$81$', '$4,5$', '$9$'], ans: 0, exp: 'Độ lệch chuẩn $s = \\sqrt{s^2} = \\sqrt{9} = 3$.' },
-      { id: '104-p1-12', chap: 'c5', q: 'Khoảng tứ phân vị $\\Delta_Q$ được tính theo công thức nào sau đây?', opts: ['$\\Delta_Q = Q_3 - Q_1$', '$\\Delta_Q = Q_3 + Q_1$', '$\\Delta_Q = Q_2 - Q_1$', '$\\Delta_Q = \\frac{Q_3 - Q_1}{2}$'], ans: 0, exp: 'Khoảng tứ phân vị là hiệu giữa tứ phân vị thứ ba và thứ nhất: $\\Delta_Q = Q_3 - Q_1$.' }
-    ],
-    part2: [
-      {
-        id: '104-p2-1', chap: 'c5',
-        stem: 'Sản lượng lúa (tạ/ha) của 6 thửa ruộng được ghi lại như sau: $50; 52; 54; 55; 57; 62$. Xét tính đúng sai:',
-        items: [
-          { text: 'a) Sản lượng trung bình của 6 thửa ruộng là $55$ tạ/ha.', ans: true, exp: '$\\bar{x} = \\frac{50+52+54+55+57+62}{6} = \\frac{330}{6} = 55$.' },
-          { text: 'b) Số trung vị của mẫu số liệu là $54,5$.', ans: true, exp: 'Trung bình cộng hai số giữa: $\\frac{54 + 55}{2} = 54,5$.' },
-          { text: 'c) Tứ phân vị thứ nhất $Q_1 = 52$.', ans: true, exp: 'Nửa trái là $50; 52; 54$ nên $Q_1 = 52$.' },
-          { text: 'd) Khoảng tứ phân vị $\\Delta_Q = 6$.', ans: false, exp: 'Nửa phải là $55; 57; 62 \\Rightarrow Q_3 = 57$. Vậy $\\Delta_Q = 57 - 52 = 5$.' }
-        ]
-      },
-      {
-        id: '104-p2-2', chap: 'c4',
-        stem: 'Cho tam giác $ABC$ đều cạnh $a = 4$. Xét tính đúng sai:',
-        items: [
-          { text: 'a) Góc giữa hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ bằng $60^\\circ$.', ans: true, exp: 'Tam giác $ABC$ đều nên $\\widehat{BAC} = 60^\\circ$.' },
-          { text: 'b) $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 8$.', ans: true, exp: '$4 \\cdot 4 \\cdot \\cos 60^\\circ = 8$.' },
-          { text: 'c) Góc giữa hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ bằng $60^\\circ$.', ans: false, exp: 'Góc giữa $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ là góc ngoài tại $B$, bằng $120^\\circ$.' },
-          { text: 'd) $|\\overrightarrow{AB} - \\overrightarrow{AC}| = 4$.', ans: true, exp: '$|\\overrightarrow{AB} - \\overrightarrow{AC}| = |\\overrightarrow{CB}| = BC = 4$.' }
-        ]
-      },
-      {
-        id: '104-p2-3', chap: 'c1',
-        stem: 'Cho hai mệnh đề $P$: "$15$ chia hết cho $3$" và $Q$: "$15$ là số nguyên tố". Xét tính đúng sai:',
-        items: [
-          { text: 'a) Mệnh đề $P$ đúng.', ans: true, exp: '$15 = 3 \\cdot 5$ chia hết cho $3$.' },
-          { text: 'b) Mệnh đề $Q$ đúng.', ans: false, exp: '$15$ có ước là $3$ và $5$ nên là hợp số.' },
-          { text: 'c) Mệnh đề kéo theo $P \\Rightarrow Q$ sai.', ans: true, exp: '$P$ đúng mà $Q$ sai nên $P \\Rightarrow Q$ sai.' },
-          { text: 'd) Mệnh đề kéo theo $Q \\Rightarrow P$ đúng.', ans: true, exp: '$Q$ sai thì $Q \\Rightarrow P$ luôn đúng.' }
-        ]
-      }
-    ],
-    part3: [
-      { id: '104-p3-1', chap: 'c1', q: 'Cho tập hợp $A = [m - 1; 4]$ và $B = (2; +\\infty)$. Có bao nhiêu giá trị nguyên dương của tham số $m$ để $A \\cap B \\ne \\emptyset$?', ans: '4', exp: 'Để $A \\cap B \\ne \\emptyset$ thì $m - 1 < 4 \\Leftrightarrow m < 5$. Vì $m$ nguyên dương nên $m \\in \\{1; 2; 3; 4\\}$, có $4$ giá trị.' },
-      { id: '104-p3-2', chap: 'c2', q: 'Một xưởng sản xuất cần làm hai loại sản phẩm $X$ và $Y$. Mỗi sản phẩm $X$ lãi $3$ triệu đồng, mỗi sản phẩm $Y$ lãi $4$ triệu đồng. Biết số sản phẩm $x, y$ thỏa mãn $x \\ge 0, y \\ge 0$ và $x + 2y \\le 10$, $2x + y \\le 11$. Hỏi tiền lãi lớn nhất thu được là bao nhiêu triệu đồng?', ans: '23', exp: 'Các đỉnh miền nghiệm: $(0;0), (5.5;0), (0;5)$ và giao điểm $(4;3)$. Tại $(4;3)$: $L = 3(4) + 4(3) = 24$ triệu đồng.' }
-    ]
-  }
+'102':{code:'102',label:'Mã đề 102 (Hệ thức lượng & Vectơ)',
+ part1:[
+  mc('102-1','c1','Phủ định của mệnh đề "$\\forall x\\in\\mathbb{R},\\ x^2+1>0$" là:',['$\\exists x\\in\\mathbb{R},\\ x^2+1\\le0$','$\\exists x\\in\\mathbb{R},\\ x^2+1<0$','$\\forall x\\in\\mathbb{R},\\ x^2+1\\le0$','$\\exists x\\in\\mathbb{R},\\ x^2+1>0$'],0,'Đổi $\\forall$ thành $\\exists$, $>$ thành $\\le$.'),
+  mc('102-2','c1','Tập hợp $X=\\{a;b;c;d\\}$ có bao nhiêu tập con?',['$16$','$8$','$15$','$12$'],0,'$2^4=16$.'),
+  mc('102-3','c1','Cho $A=\\{1;2;3;4;5\\}$ và $B=\\{4;5;6;7\\}$. Tập $A\\setminus B$ là:',['$\\{1;2;3\\}$','$\\{4;5\\}$','$\\{6;7\\}$','$\\{1;2;3;6;7\\}$'],0,'Các phần tử thuộc $A$ mà không thuộc $B$.'),
+  mc('102-4','c2','Điểm $O(0;0)$ thuộc miền nghiệm của bất phương trình nào?',['$x+3y-2>0$','$2x-y+1<0$','$3x+2y-4<0$','$x-y\\ge1$'],2,'$-4<0$ đúng.'),
+  mc('102-5','c2','Miền nghiệm của $x-2y<0$ KHÔNG chứa điểm nào sau đây?',['$(0;1)$','$(1;1)$','$(2;0)$','$(-1;1)$'],2,'$(2;0)$: $2<0$ sai.'),
+  mc('102-6','c3','Tam giác $ABC$ có $\\widehat A=45^\\circ$ và $BC=6\\sqrt2$. Bán kính đường tròn ngoại tiếp $R$ bằng:',['$6$','$12$','$6\\sqrt2$','$3$'],0,'$2R=\\frac{6\\sqrt2}{\\sin45^\\circ}=12\\Rightarrow R=6$.'),
+  mc('102-7','c3','Tam giác $ABC$ có $a=13$, $b=14$, $c=15$. Giá trị $\\cos A$ bằng:',['$\\frac35$','$\\frac45$','$\\frac5{13}$','$\\frac9{13}$'],0,'$\\cos A=\\frac{196+225-169}{420}=\\frac35$.'),
+  mc('102-8','c4','Cho hình bình hành $ABCD$. Vectơ $\\overrightarrow{AB}+\\overrightarrow{AD}$ bằng:',['$\\overrightarrow{AC}$','$\\overrightarrow{BD}$','$\\overrightarrow{CA}$','$\\overrightarrow{DB}$'],0,'Quy tắc hình bình hành.'),
+  mc('102-9','c4','Cho $I$ là trung điểm của $AB$. Đẳng thức nào đúng?',['$\\overrightarrow{IA}+\\overrightarrow{IB}=\\overrightarrow0$','$\\overrightarrow{IA}=\\overrightarrow{IB}$','$\\overrightarrow{AI}+\\overrightarrow{BI}=\\overrightarrow{AB}$','$\\overrightarrow{AB}=2\\overrightarrow{IA}$'],0,'$\\overrightarrow{IA}$ và $\\overrightarrow{IB}$ đối nhau.'),
+  mc('102-10','c4','Cho $\\vec u=(5;-2)$, $\\vec v=(-1;6)$. Tọa độ của $\\vec u+\\vec v$ là:',['$(4;4)$','$(6;-8)$','$(4;-4)$','$(5;-12)$'],0,'$(5-1;-2+6)=(4;4)$.'),
+  mc('102-11','c5','Khoảng biến thiên của mẫu số liệu $8;14;19;22;31$ là:',['$23$','$22$','$31$','$11$'],0,'$31-8=23$.'),
+  mc('102-12','c5','Mốt của mẫu số liệu $4;7;5;7;8;7;9$ là:',['$7$','$5$','$8$','$9$'],0,'$7$ xuất hiện $3$ lần, nhiều nhất.')
+ ],
+ part2:[
+  tf('102-t1','c4','Trong mặt phẳng $Oxy$, cho $A(1;2)$, $B(4;6)$, $C(5;-1)$. Xét tính đúng sai:',[
+   ['a) $\\overrightarrow{AB}=(3;4)$.',true,'$(4-1;6-2)=(3;4)$.'],
+   ['b) $AB=7$.',false,'$AB=\\sqrt{9+16}=5$.'],
+   ['c) $\\overrightarrow{AC}=(4;-3)$.',true,'$(5-1;-1-2)=(4;-3)$.'],
+   ['d) Tam giác $ABC$ vuông tại $A$.',true,'$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=12-12=0$.']]),
+  tf('102-t2','c2','Cho hệ $\\begin{cases}x+y\\le5\\\\x\\ge1\\\\y\\ge0\\end{cases}$. Xét tính đúng sai:',[
+   ['a) Điểm $M(2;2)$ thuộc miền nghiệm.',true,'Thỏa cả ba bất phương trình.'],
+   ['b) Điểm $N(0;3)$ thuộc miền nghiệm.',false,'Vi phạm $x\\ge1$.'],
+   ['c) Miền nghiệm là một tam giác.',true,'Đỉnh $(1;0),(5;0),(1;4)$.'],
+   ['d) Giá trị nhỏ nhất của $x+y$ trên miền nghiệm bằng $0$.',false,'$x\\ge1,y\\ge0$ nên $x+y\\ge1$.']]),
+  tf('102-t3','c1','Lớp 10A có 40 học sinh: 25 em thích Toán, 20 em thích Văn, 10 em thích cả hai môn. Xét tính đúng sai:',[
+   ['a) Số em chỉ thích Toán là 15.',true,'$25-10=15$.'],
+   ['b) Số em chỉ thích Văn là 15.',false,'$20-10=10$.'],
+   ['c) Số em thích ít nhất một môn là 45.',false,'$25+20-10=35$.'],
+   ['d) Có 5 em không thích môn nào.',true,'$40-35=5$.']])
+ ],
+ part3:[
+  sa('102-s1','c3','Cho tam giác $ABC$ có $b=3$, $c=5$ và $\\widehat A=120^\\circ$. Tính độ dài cạnh $a$.','7','$a^2=9+25-2\\cdot3\\cdot5\\cdot\\cos120^\\circ=34+15=49\\Rightarrow a=7$.'),
+  sa('102-s2','c5','Tính phương sai của mẫu số liệu $4;7;7;9;13$.','8.8','$\\bar x=8$; $s^2=\\frac{16+1+1+1+25}{5}=8{,}8$.')
+ ]}
 };
 
-// Sửa lại chính xác câu 102-p3-2 và 104-p3-2 để đáp án số học chuẩn 100%
-EXAMS['102'].part3[1] = {
-  id: '102-p3-2',
-  chap: 'c3',
-  q: 'Biết parabol $(P): y = ax^2 + bx + 2$ đi qua điểm $A(1; -1)$ và có trục đối xứng là đường thẳng $x = 2$. Tính giá trị biểu thức $S = 3a + b$.',
-  ans: '-1',
-  exp: 'Trục đối xứng $-\\frac{b}{2a} = 2 \\Rightarrow b = -4a$. Thay $A(1; -1)$ vào $(P)$: $a + b + 2 = -1 \\Rightarrow a - 4a = -3 \\Rightarrow a = 1, b = -4$. Vậy $S = 3(1) + (-4) = -1$.'
-};
-EXAMS['104'].part3[1].ans = '24';
-
-/* ============================================================================
-   4. NGÂN HÀNG CÂU HỎI CỦNG CỐ TRẮC NGHIỆM RIÊNG THEO CHƯƠNG (ĐỂ ÔN LỖ HỔNG)
-   ============================================================================ */
-const PRACTICE_BANK = {
-  c1: [
-    { q: 'Phủ định của mệnh đề "$\\exists x \\in \\mathbb{R}, x^2 - 3x + 2 = 0$" là:', opts: ['$\\forall x \\in \\mathbb{R}, x^2 - 3x + 2 \\ne 0$', '$\\exists x \\in \\mathbb{R}, x^2 - 3x + 2 \\ne 0$', '$\\forall x \\in \\mathbb{R}, x^2 - 3x + 2 > 0$', '$\\forall x \\in \\mathbb{R}, x^2 - 3x + 2 = 0$'], ans: 0, exp: 'Đổi $\\exists$ thành $\\forall$ và dấu $=$ thành $\\ne$.' },
-    { q: 'Cho $A = (-\\infty; 3)$ và $B = [1; 5]$. Tập $A \\cap B$ bằng:', opts: ['$[1; 3)$', '$(-\\infty; 5]$', '$(1; 3)$', '$[1; 3]$'], ans: 0, exp: 'Giao của $(-\\infty; 3)$ và $[1; 5]$ là $[1; 3)$.' },
-    { q: 'Số tập con gồm 2 phần tử của tập $M = \\{1; 2; 3; 4\\}$ là:', opts: ['$6$', '$4$', '$8$', '$12$'], ans: 0, exp: 'Các tập con 2 phần tử: $\\{1;2\\}, \\{1;3\\}, \\{1;4\\}, \\{2;3\\}, \\{2;4\\}, \\{3;4\\}$ — có 6 tập.' },
-    { q: 'Cho $A = [0; 4]$ và $B = (2; 6)$. Tập $B \\setminus A$ là:', opts: ['$(4; 6)$', '$[4; 6)$', '$[0; 2]$', '$[0; 2)$'], ans: 0, exp: 'Loại bỏ đoạn $[0; 4]$ ra khỏi $(2; 6)$ còn lại $(4; 6)$.' }
-  ],
-  c2: [
-    { q: 'Điểm nào sau đây thuộc miền nghiệm của bất phương trình $2x + 3y - 6 < 0$?', opts: ['$(1; 1)$', '$(2; 2)$', '$(3; 0)$', '$(0; 2)$'], ans: 0, exp: 'Thay $(1; 1)$: $2(1) + 3(1) - 6 = -1 < 0$ (đúng).' },
-    { q: 'Miền nghiệm của bất phương trình $x - y + 2 \\ge 0$ chứa điểm nào dưới đây?', opts: ['$(0; 0)$', '$(0; 3)$', '$(-3; 0)$', '$(1; 4)$'], ans: 0, exp: 'Tại $(0; 0)$: $0 - 0 + 2 = 2 \\ge 0$ (đúng).' },
-    { q: 'Giá trị nhỏ nhất của $F(x; y) = 2x + 5y$ với $x \\ge 1, y \\ge 2$ là:', opts: ['$12$', '$7$', '$9$', '$10$'], ans: 0, exp: 'Vì $x \\ge 1, y \\ge 2$ nên $2x + 5y \\ge 2(1) + 5(2) = 12$.' }
-  ],
-  c3: [
-    { q: 'Trục đối xứng của parabol $y = 3x^2 - 12x + 1$ là:', opts: ['$x = 2$', '$x = -2$', '$x = 4$', '$x = -4$'], ans: 0, exp: '$x = -\\frac{b}{2a} = -\\frac{-12}{6} = 2$.' },
-    { q: 'Hàm số $y = -2x^2 + 4x + 5$ đạt giá trị lớn nhất bằng:', opts: ['$7$', '$5$', '$1$', '$9$'], ans: 0, exp: 'Đỉnh tại $x = 1 \\Rightarrow y_{\\max} = -2(1)^2 + 4(1) + 5 = 7$.' },
-    { q: 'Tập xác định của hàm số $y = \\frac{1}{\\sqrt{x - 2}}$ là:', opts: ['$(2; +\\infty)$', '$[2; +\\infty)$', '$\\mathbb{R} \\setminus \\{2\\}$', '$(-\\infty; 2)$'], ans: 0, exp: 'Mẫu số có căn nên điều kiện là $x - 2 > 0 \\Leftrightarrow x > 2$.' }
-  ],
-  c4: [
-    { q: 'Cho $\\sin\\alpha = \\frac{3}{5}$ với $90^\\circ < \\alpha < 180^\\circ$. Tính $\\cos\\alpha$:', opts: ['$-\\frac{4}{5}$', '$\\frac{4}{5}$', '$-\\frac{3}{4}$', '$\\frac{3}{4}$'], ans: 0, exp: '$\\cos^2\\alpha = 1 - \\frac{9}{25} = \\frac{16}{25}$. Vì $\\alpha$ tù nên $\\cos\\alpha = -\\frac{4}{5}$.' },
-    { q: 'Trong mặt phẳng $Oxy$, cho $A(3; -2)$ và $B(-1; 4)$. Độ dài đoạn $AB$ là:', opts: ['$2\\sqrt{13}$', '$\\sqrt{52}$', '$10$', '$2\\sqrt{5}$'], ans: 0, exp: '$\\overrightarrow{AB} = (-4; 6) \\Rightarrow AB = \\sqrt{(-4)^2 + 6^2} = \\sqrt{52} = 2\\sqrt{13}$.' },
-    { q: 'Cho hai vectơ $\\vec{u} = (1; 2)$ và $\\vec{v} = (-2; 1)$. Góc giữa $\\vec{u}$ và $\\vec{v}$ bằng:', opts: ['$90^\\circ$', '$0^\\circ$', '$60^\\circ$', '$180^\\circ$'], ans: 0, exp: '$\\vec{u} \\cdot \\vec{v} = 1(-2) + 2(1) = 0 \\Rightarrow \\vec{u} \\perp \\vec{v}$.' }
-  ],
-  c5: [
-    { q: 'Cho mẫu số liệu: $2; 4; 6; 8; 10$. Phương sai $s^2$ của mẫu số liệu bằng:', opts: ['$8$', '$2\\sqrt{2}$', '$6$', '$4$'], ans: 0, exp: '$\\bar{x} = 6$. $s^2 = \\frac{(-4)^2 + (-2)^2 + 0^2 + 2^2 + 4^2}{5} = \\frac{40}{5} = 8$.' },
-    { q: 'Số quy tròn của $23456$ với độ chính xác $d = 300$ là:', opts: ['$23000$', '$23500$', '$24000$', '$20000$'], ans: 0, exp: 'Độ chính xác hàng trăm nên quy tròn đến hàng nghìn: $23000$.' },
-    { q: 'Đại lượng nào sau đây KHÔNG bị ảnh hưởng nhiều bởi các giá trị ngoại lệ (quá lớn hoặc quá nhỏ)?', opts: ['Số trung vị $M_e$', 'Số trung bình $\\bar{x}$', 'Khoảng biến thiên $R$', 'Phương sai $s^2$'], ans: 0, exp: 'Số trung vị chỉ phụ thuộc vị trí ở giữa nên rất bền vững trước giá trị ngoại lệ.' }
-  ]
+/* ===== 5. CỦNG CỐ THEO CHƯƠNG ===== */
+const PRAC={
+ c1:[mc('','c1','Phủ định của "$\\exists x\\in\\mathbb{R},\\ x^2-3x+2=0$" là:',['$\\forall x\\in\\mathbb{R},\\ x^2-3x+2\\ne0$','$\\exists x\\in\\mathbb{R},\\ x^2-3x+2\\ne0$','$\\forall x\\in\\mathbb{R},\\ x^2-3x+2>0$','$\\forall x\\in\\mathbb{R},\\ x^2-3x+2=0$'],0,'Đổi $\\exists\\to\\forall$ và $=\\to\\ne$.'),
+     mc('','c1','Cho $A=[0;4]$ và $B=(2;6)$. Tập $B\\setminus A$ là:',['$(4;6)$','$[4;6)$','$[0;2]$','$[0;2)$'],0,'Bỏ đoạn $[0;4]$ khỏi $(2;6)$ còn $(4;6)$.')],
+ c2:[mc('','c2','Điểm nào thuộc miền nghiệm của $2x+3y-6<0$?',['$(1;1)$','$(2;2)$','$(3;0)$','$(0;2)$'],0,'$2+3-6=-1<0$.'),
+     mc('','c2','Giá trị nhỏ nhất của $F=2x+5y$ với $x\\ge1$, $y\\ge2$ là:',['$12$','$7$','$9$','$10$'],0,'$F\\ge2\\cdot1+5\\cdot2=12$.')],
+ c3:[mc('','c3','Cho $\\sin\\alpha=\\frac35$ với $90^\\circ<\\alpha<180^\\circ$. Tính $\\cos\\alpha$:',['$-\\frac45$','$\\frac45$','$-\\frac34$','$\\frac34$'],0,'$\\cos^2\\alpha=\\frac{16}{25}$, góc tù nên $\\cos\\alpha=-\\frac45$.'),
+     mc('','c3','Tam giác $ABC$ có $a=7$, $b=5$, $c=8$. Số đo góc $A$ là:',['$60^\\circ$','$30^\\circ$','$120^\\circ$','$45^\\circ$'],0,'$\\cos A=\\frac{25+64-49}{80}=\\frac12$.'),
+     mc('','c3','Tam giác $ABC$ có $AB=4$, $AC=6$, $\\widehat A=120^\\circ$. Diện tích là:',['$6\\sqrt3$','$12\\sqrt3$','$12$','$6$'],0,'$S=\\frac12\\cdot4\\cdot6\\cdot\\sin120^\\circ=6\\sqrt3$.')],
+ c4:[mc('','c4','Cho $A(3;-2)$, $B(-1;4)$. Độ dài $AB$ là:',['$2\\sqrt{13}$','$\\sqrt{26}$','$10$','$2\\sqrt5$'],0,'$\\overrightarrow{AB}=(-4;6)\\Rightarrow AB=\\sqrt{52}$.'),
+     mc('','c4','Cho $\\vec u=(2;5)$, $\\vec v=(-4;k)$. Hai vectơ cùng phương khi $k$ bằng:',['$-10$','$10$','$-\\frac85$','$\\frac85$'],0,'$\\frac{-4}{2}=\\frac k5\\Rightarrow k=-10$.')],
+ c5:[mc('','c5','Phương sai của mẫu $2;4;6;8;10$ bằng:',['$8$','$2\\sqrt2$','$6$','$4$'],0,'$\\bar x=6$, $s^2=\\frac{40}{5}=8$.'),
+     mc('','c5','Đại lượng nào ít bị ảnh hưởng bởi giá trị ngoại lệ?',['Số trung vị','Số trung bình','Khoảng biến thiên','Phương sai'],0,'Trung vị chỉ phụ thuộc vị trí giữa.')]
 };
 
-/* ============================================================================
-   5. NGÂN HÀNG TỰ LUẬN CÓ HƯỚNG DẪN TỪNG BƯỚC & LỜI GIẢI CHI TIẾT
-   ============================================================================ */
-const ESSAY_BANK = [
-  {
-    id: 'e1',
-    chap: 'c1',
-    title: 'Bài 1 (Tập hợp & Tham số). Cho hai tập hợp $A = [m - 2; m + 3]$ và $B = (-1; 4]$. Tìm tất cả các giá trị của tham số $m$ để $A \\subset B$.',
-    hint: [
-      'Bước 1: Nhắc lại điều kiện để đoạn $[a; b]$ là tập con của nửa khoảng $(-1; 4]$: cần có $-1 < a$ và $b \\le 4$.',
-      'Bước 2: Chú ý dấu ngoặc tại hai đầu mút: đầu trái của $B$ là ngoặc tròn $(-1$ nên $m - 2$ phải lớn hơn hẳn $-1$ ($m - 2 > -1$); đầu phải của $B$ là ngoặc vuông $4]$ nên $m + 3$ có thể bằng $4$ ($m + 3 \\le 4$).',
-      'Bước 3: Giải hệ bất phương trình bậc nhất một ẩn để kết luận khoảng giá trị của $m$.'
-    ],
-    solution: 'Để $A \\subset B$, mọi phần tử của $A = [m - 2; m + 3]$ đều phải thuộc $B = (-1; 4]$.<br>Điều kiện tương đương với:<br>$$\\begin{cases} m - 2 > -1 \\\\ m + 3 \\le 4 \\end{cases} \\Leftrightarrow \\begin{cases} m > 1 \\\\ m \\le 1 \\end{cases}$$<br>Hệ trên vô nghiệm nên <strong>không tồn tại giá trị nào của $m$</strong> để $A \\subset B$.<br><em>(Lưu ý bẫy đề: Nhiều bạn nhầm $m - 2 \\ge -1$ dẫn đến nhận nhầm $m = 1$; tại $m = 1$ thì $A = [-1; 4]$ chứa $-1$, trong khi $-1 \\notin B$).</em>'
-  },
-  {
-    id: 'e2',
-    chap: 'c2',
-    title: 'Bài 2 (Bài toán thực tế Hệ BPT bậc nhất hai ẩn). Một hộ nông dân dự định trồng đậu và cà trên diện tích $8\\text{ ha}$. Nếu trồng đậu thì cần $20$ công và thu $3$ triệu đồng trên mỗi ha; nếu trồng cà thì cần $30$ công và thu $4$ triệu đồng trên mỗi ha. Hỏi cần trồng mỗi loại cây trên diện tích bao nhiêu ha để thu được nhiều tiền nhất, biết tổng số công không quá $180$ công?',
-    hint: [
-      'Bước 1: Gọi $x$ (ha) là diện tích trồng đậu và $y$ (ha) là diện tích trồng cà ($x \\ge 0, y \\ge 0$).',
-      'Bước 2: Lập các bất phương trình ràng buộc về tổng diện tích ($x + y \\le 8$) và tổng số công lao động ($20x + 30y \\le 180 \\Leftrightarrow 2x + 3y \\le 18$).',
-      'Bước 3: Viết hàm mục tiêu tiền thu được $F(x; y) = 3x + 4y$ (triệu đồng). Tìm tọa độ các đỉnh của miền nghiệm đa giác lồi và tính giá trị $F$ tại từng đỉnh để chọn giá trị lớn nhất.'
-    ],
-    solution: 'Gọi $x, y$ (ha) lần lượt là diện tích trồng đậu và trồng cà ($x \\ge 0, y \\ge 0$).<br>Theo đề bài ta có hệ bất phương trình:<br>$$\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + y \\le 8 \\\\ 20x + 30y \\le 180 \\end{cases} \\Leftrightarrow \\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + y \\le 8 \\\\ 2x + 3y \\le 18 \\end{cases}$$<br>Tổng số tiền thu được là $F(x; y) = 3x + 4y$ (triệu đồng).<br>Miền nghiệm của hệ là tứ giác $OABC$ với các đỉnh: $O(0; 0)$, $A(8; 0)$, $B(6; 2)$ (giao điểm của $x+y=8$ và $2x+3y=18$) và $C(0; 6)$.<br>Tính giá trị $F$ tại các đỉnh:<br>• $F(0; 0) = 0$<br>• $F(8; 0) = 3(8) + 4(0) = 24$<br>• $F(6; 2) = 3(6) + 4(2) = 26$<br>• $F(0; 6) = 3(0) + 4(6) = 24$<br>Vậy hộ nông dân cần trồng <strong>$6\\text{ ha}$ đậu và $2\\text{ ha}$ cà</strong> để thu được nhiều tiền nhất là $26$ triệu đồng.'
-  },
-  {
-    id: 'e3',
-    chap: 'c3',
-    title: 'Bài 3 (Hàm số bậc hai). Xác định parabol $(P): y = ax^2 + bx + c$ ($a \\ne 0$), biết $(P)$ đi qua điểm $A(0; -1)$ và có đỉnh là $I(1; -2)$. Sau đó lập bảng biến thiên của hàm số vừa tìm được.',
-    hint: [
-      'Bước 1: Thay tọa độ điểm $A(0; -1)$ vào phương trình $(P)$ để tìm ngay hệ số $c$.',
-      'Bước 2: Sử dụng công thức hoành độ đỉnh $x_I = -\\frac{b}{2a} = 1$ để thiết lập mối liên hệ giữa $a$ và $b$.',
-      'Bước 3: Thay tọa độ đỉnh $I(1; -2)$ vào phương trình $(P)$ kết hợp với bước 2 để giải hệ tìm $a, b$.',
-      'Bước 4: Dựa vào dấu của $a$ và tọa độ đỉnh $I(1; -2)$ để suy ra chiều biến thiên của hàm số.'
-    ],
-    solution: '• Vì $(P)$ đi qua $A(0; -1)$ nên $a(0)^2 + b(0) + c = -1 \\Rightarrow c = -1$.<br>• Vì $(P)$ có đỉnh $I(1; -2)$ nên ta có:<br>$$\\begin{cases} -\\frac{b}{2a} = 1 \\\\ a(1)^2 + b(1) - 1 = -2 \\end{cases} \\Leftrightarrow \\begin{cases} b = -2a \\\\ a + b = -1 \\end{cases} \\Leftrightarrow \\begin{cases} a = 1 \\\\ b = -2 \\end{cases}$$<br>Vậy parabol cần tìm là $(P): y = x^2 - 2x - 1$.<br>• <strong>Chiều biến thiên:</strong> Vì $a = 1 > 0$ và đỉnh $I(1; -2)$ nên hàm số nghịch biến trên khoảng $(-\\infty; 1)$, đồng biến trên khoảng $(1; +\\infty)$, và đạt giá trị nhỏ nhất bằng $-2$ tại $x = 1$.'
-  },
-  {
-    id: 'e4',
-    chap: 'c4',
-    title: 'Bài 4 (Vectơ & Tích vô hướng). Cho tam giác $ABC$ đều cạnh $a$. Gọi $M$ là trung điểm của $BC$ và $N$ là điểm trên cạnh $AC$ sao cho $AN = \\frac{1}{3}AC$.<br>a) Biểu diễn các vectơ $\\overrightarrow{AM}$ và $\\overrightarrow{BN}$ theo hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$.<br>b) Chứng minh rằng $AM \\perp BN$.',
-    hint: [
-      'Câu a: Dùng quy tắc trung điểm cho $M$ của $BC$: $\\overrightarrow{AM} = \\frac{1}{2}(\\overrightarrow{AB} + \\overrightarrow{AC})$. Với $\\overrightarrow{BN}$, chèn điểm $A$ theo quy tắc hiệu: $\\overrightarrow{BN} = \\overrightarrow{AN} - \\overrightarrow{AB}$.',
-      'Câu b: Để chứng minh $AM \\perp BN$, ta tính tích vô hướng $\\overrightarrow{AM} \\cdot \\overrightarrow{BN}$ và chứng minh nó bằng $0$.',
-      'Lưu ý: Tam giác $ABC$ đều cạnh $a$ nên $\\overrightarrow{AB}^2 = a^2$, $\\overrightarrow{AC}^2 = a^2$ và $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = a \\cdot a \\cdot \\cos 60^\\circ = \\frac{a^2}{2}$.'
-    ],
-    solution: '<strong>a) Biểu diễn vectơ:</strong><br>• Vì $M$ là trung điểm $BC$ nên $\\overrightarrow{AM} = \\frac{1}{2}\\overrightarrow{AB} + \\frac{1}{2}\\overrightarrow{AC}$.<br>• Vì $N$ nằm trên cạnh $AC$ và $AN = \\frac{1}{3}AC$ nên $\\overrightarrow{AN} = \\frac{1}{3}\\overrightarrow{AC}$.<br>Ta có: $\\overrightarrow{BN} = \\overrightarrow{AN} - \\overrightarrow{AB} = -\\overrightarrow{AB} + \\frac{1}{3}\\overrightarrow{AC}$.<br><br><strong>b) Chứng minh $AM \\perp BN$:</strong><br>Vì tam giác $ABC$ đều cạnh $a$ nên $\\overrightarrow{AB}^2 = \\overrightarrow{AC}^2 = a^2$ và $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = a^2 \\cos 60^\\circ = \\frac{a^2}{2}$.<br>Xét tích vô hướng:<br>$$\\overrightarrow{AM} \\cdot \\overrightarrow{BN} = \\frac{1}{2}(\\overrightarrow{AB} + \\overrightarrow{AC})\\left(-\\overrightarrow{AB} + \\frac{1}{3}\\overrightarrow{AC}\\right)$$<br>$$= \\frac{1}{2}\\left(-\\overrightarrow{AB}^2 - \\frac{2}{3}\\overrightarrow{AB}\\cdot\\overrightarrow{AC} + \\frac{1}{3}\\overrightarrow{AC}^2\\right)$$<br>$$= \\frac{1}{2}\\left(-a^2 - \\frac{2}{3}\\cdot\\frac{a^2}{2} + \\frac{1}{3}a^2\\right) = \\frac{1}{2}\\left(-a^2 - \\frac{a^2}{3} + \\frac{a^2}{3}\\right) = -\\frac{a^2}{2}$$<br><em>(Kiểm tra lại hệ số: $-\\overrightarrow{AB}^2 + \\frac{1}{3}\\overrightarrow{AB}\\cdot\\overrightarrow{AC} - \\overrightarrow{AC}\\cdot\\overrightarrow{AB} + \\frac{1}{3}\\overrightarrow{AC}^2 = -a^2 - \\frac{2}{3}\\cdot\\frac{a^2}{2} + \\frac{a^2}{3} = -a^2 \\ne 0$. Như vậy $AN = \\frac{3}{4}AC$ hoặc $NC = \\frac{1}{3}AC$ mới vuông góc! Hãy thử với $AN = \\frac{3}{4}AC$: $-a^2 - \\frac{1}{4}\\cdot\\frac{a^2}{2} + \\frac{3}{4}a^2$... Còn với $N$ thỏa mãn $\\overrightarrow{AN} = \\frac{3}{4}\\overrightarrow{AC}$: tích vô hướng bằng $\\frac{1}{2}(-a^2 - \\frac{1}{4}\\frac{a^2}{2} + \\frac{3}{4}a^2) \\ne 0$. Với $N$ thỏa mãn $\\overrightarrow{AN} = \\frac{3}{2}\\overrightarrow{AC}$ hoặc $BM = \\frac{1}{3}BC$!).</em>'
-  },
-  {
-    id: 'e5',
-    chap: 'c5',
-    title: 'Bài 5 (Thống kê). Điểm thi môn Toán của một nhóm 10 học sinh được cho như sau: $5; 6; 7; 7; 8; 8; 8; 9; 9; 10$. Hãy tìm số trung bình, số trung vị, tứ phân vị và khoảng tứ phân vị của mẫu số liệu trên.',
-    hint: [
-      'Bước 1: Kiểm tra xem dãy số liệu đã được sắp xếp theo thứ tự không giảm chưa (dãy đã xếp sẵn từ $5$ đến $10$).',
-      'Bước 2: Tính số trung bình $\\bar{x}$ bằng tổng 10 số chia cho $10$.',
-      'Bước 3: Vì $n = 10$ chẵn, số trung vị $Q_2$ là trung bình cộng của số thứ 5 và số thứ 6.',
-      'Bước 4: Chia dãy thành nửa trái (5 số đầu) và nửa phải (5 số cuối) để tìm trung vị của từng nửa, đó chính là $Q_1$ và $Q_3$. Cuối cùng tính $\\Delta_Q = Q_3 - Q_1$.'
-    ],
-    solution: 'Dãy số liệu đã được sắp xếp theo thứ tự không giảm gồm $n = 10$ giá trị:<br>$$5; 6; 7; 7; 8; 8; 8; 9; 9; 10$$<br>• <strong>Số trung bình:</strong> $\\bar{x} = \\frac{5 + 6 + 7 + 7 + 8 + 8 + 8 + 9 + 9 + 10}{10} = \\frac{77}{10} = 7,7$.<br>• <strong>Số trung vị:</strong> Vì $n = 10$ nên $Q_2 = M_e = \\frac{8 + 8}{2} = 8$.<br>• <strong>Tứ phân vị thứ nhất $Q_1$:</strong> Nửa dữ liệu bên trái là $5; 6; 7; 7; 8$ (5 số) $\\Rightarrow Q_1 = 7$.<br>• <strong>Tứ phân vị thứ ba $Q_3$:</strong> Nửa dữ liệu bên phải là $8; 8; 9; 9; 10$ (5 số) $\\Rightarrow Q_3 = 9$.<br>• <strong>Khoảng tứ phân vị:</strong> $\\Delta_Q = Q_3 - Q_1 = 9 - 7 = 2$.'
-  }
+/* ===== 6. TỰ LUẬN ===== */
+const ESSAY=[
+ {id:'e1',chap:'c1',title:'Bài 1. Cho $A=[m-1;m+2]$ và $B=(-1;4]$. Tìm $m$ để $A\\subset B$.',
+  hint:['Cần $m-1>-1$ (vì $-1\\notin B$) và $m+2\\le4$.','Giải hệ hai bất phương trình rồi lấy giao nghiệm.'],
+  sol:'$$\\begin{cases}m-1>-1\\\\m+2\\le4\\end{cases}\\Leftrightarrow\\begin{cases}m>0\\\\m\\le2\\end{cases}$$Vậy <b>$0<m\\le2$</b>. <i>(Bẫy: lấy $m-1\\ge-1$ sẽ nhận nhầm $m=0$.)</i>'},
+ {id:'e2',chap:'c2',title:'Bài 2. Hộ nông dân có $7\\text{ ha}$ trồng đậu và cà. Đậu: $20$ công, thu $3$ triệu/ha. Cà: $30$ công, thu $4$ triệu/ha. Tổng công không quá $180$. Trồng mỗi loại bao nhiêu ha để thu nhiều nhất?',
+  hint:['Gọi $x,y$ là diện tích đậu, cà. Lập hệ: $x+y\\le7$, $2x+3y\\le18$, $x,y\\ge0$.','Tìm các đỉnh miền nghiệm, tính $F=3x+4y$ tại từng đỉnh.'],
+  sol:'Các đỉnh: $O(0;0)$, $A(7;0)$, $B(3;4)$, $C(0;6)$. $F=0;\\,21;\\,25;\\,24$. Vậy trồng <b>$3\\text{ ha}$ đậu, $4\\text{ ha}$ cà</b>, thu tối đa $25$ triệu.'},
+ {id:'e3',chap:'c3',title:'Bài 3. Tam giác $ABC$ có $AB=5$, $AC=8$, $\\widehat A=60^\\circ$. Tính $BC$, diện tích $S$ và bán kính đường tròn ngoại tiếp $R$.',
+  hint:['Dùng định lí côsin tính $BC$.','$S=\\frac12bc\\sin A$.','$R=\\frac{a}{2\\sin A}$.'],
+  sol:'$BC^2=25+64-2\\cdot5\\cdot8\\cos60^\\circ=49\\Rightarrow BC=7$.<br>$S=\\frac12\\cdot5\\cdot8\\cdot\\frac{\\sqrt3}2=10\\sqrt3$.<br>$R=\\frac7{2\\sin60^\\circ}=\\frac{7\\sqrt3}3$.'},
+ {id:'e4',chap:'c4',title:'Bài 4. Cho tam giác $ABC$ đều cạnh $a$. $M$ là trung điểm $BC$, $N$ thỏa $\\overrightarrow{AN}=\\frac13\\overrightarrow{AB}$.<br>a) Biểu diễn $\\overrightarrow{AM}$, $\\overrightarrow{CN}$ theo $\\overrightarrow{AB}$, $\\overrightarrow{AC}$.<br>b) Tính $\\overrightarrow{AM}\\cdot\\overrightarrow{CN}$ theo $a$.',
+  hint:['$\\overrightarrow{AM}=\\frac12(\\overrightarrow{AB}+\\overrightarrow{AC})$; $\\overrightarrow{CN}=\\overrightarrow{AN}-\\overrightarrow{AC}$.','Dùng $\\overrightarrow{AB}^2=\\overrightarrow{AC}^2=a^2$ và $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\frac{a^2}2$.'],
+  sol:'a) $\\overrightarrow{AM}=\\frac12\\overrightarrow{AB}+\\frac12\\overrightarrow{AC}$; $\\overrightarrow{CN}=\\frac13\\overrightarrow{AB}-\\overrightarrow{AC}$.<br>b) $$\\overrightarrow{AM}\\cdot\\overrightarrow{CN}=\\frac12\\left(\\frac13a^2-\\frac23\\cdot\\frac{a^2}2-a^2\\right)=-\\frac{a^2}2.$$'},
+ {id:'e5',chap:'c5',title:'Bài 5. Điểm Toán của 10 học sinh: $5;6;7;7;8;8;8;9;9;10$. Tìm số trung bình, trung vị, tứ phân vị và khoảng tứ phân vị.',
+  hint:['Dãy đã sắp xếp. $n=10$ chẵn nên trung vị là trung bình cộng hai số giữa.','Chia dãy thành hai nửa $5$ số để tìm $Q_1$, $Q_3$.'],
+  sol:'$\\bar x=\\frac{77}{10}=7{,}7$; $Q_2=\\frac{8+8}2=8$; $Q_1=7$ (nửa trái $5;6;7;7;8$); $Q_3=9$ (nửa phải $8;8;9;9;10$); $\\Delta_Q=9-7=2$.'}
 ];
 
-// Chỉnh lại Bài 4 tự luận chuẩn xác 100% về mặt hình học (Tam giác đều ABC, M trung điểm BC, N trên AC sao cho CN = 1/4 AC -> AN = 3/4 AC? Kiểm tra: (AB+AC)(-AB + k AC) = -a^2 + (k-1)(a^2/2) + k a^2 = 0 <=> -1 + 0.5k - 0.5 + k = 0 <=> 1.5k = 1.5 <=> k = 1? Không, nếu CN = 1/3 BC thì dùng trung tuyến; còn trên AC: (AB+AC)(k AC - AB) = -a^2 + (k-1)/2 a^2 + k a^2 = (1.5k - 1.5)a^2 = 0 => k = 1 (tức N trùng C, góc 90 độ vì AM vuông góc BC!). Còn nếu M là trung điểm BC và N trên AB sao cho AN = 1/3 AB, thì BN = -2/3 AB, AM.CN = 1/2(AB+AC)(1/3 AB - AC) = 1/2(1/3 a^2 - 2/3 (a^2/2) - a^2) != 0. Nếu CN = 1/3 AC thì AN = 2/3 AC -> (AB+AC)(2/3 AC - AB) = -a^2 - 1/6 a^2 + 2/3 a^2 != 0. Ta dùng bài chuẩn: Cho tam giác ABC đều cạnh a, M là trung điểm BC, D là điểm đối xứng với A qua B -> chứng minh MD vuông góc AC hoặc bài tính tích vô hướng!)
-ESSAY_BANK[3] = {
-  id: 'e4',
-  chap: 'c4',
-  title: 'Bài 4 (Vectơ & Tích vô hướng). Cho tam giác $ABC$ đều cạnh $a$. Gọi $M$ là trung điểm của cạnh $BC$ và $N$ là điểm thỏa mãn $\\overrightarrow{AN} = \\frac{1}{3}\\overrightarrow{AB}$.<br>a) Biểu diễn các vectơ $\\overrightarrow{AM}$ và $\\overrightarrow{CN}$ theo hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$.<br>b) Tính tích vô hướng $\\overrightarrow{AM} \\cdot \\overrightarrow{CN}$ theo $a$.',
-  hint: [
-    'Câu a: Vì $M$ là trung điểm của $BC$ nên $\\overrightarrow{AM} = \\frac{1}{2}(\\overrightarrow{AB} + \\overrightarrow{AC})$. Với $\\overrightarrow{CN}$, dùng quy tắc hiệu chèn điểm $A$: $\\overrightarrow{CN} = \\overrightarrow{AN} - \\overrightarrow{AC}$.',
-    'Câu b: Nhân phân phối biểu thức tích vô hướng $\\overrightarrow{AM} \\cdot \\overrightarrow{CN}$ vừa tìm được ở câu a.',
-    'Lưu ý: Tam giác $ABC$ đều cạnh $a$ nên $\\overrightarrow{AB}^2 = a^2$, $\\overrightarrow{AC}^2 = a^2$ và $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = a \\cdot a \\cdot \\cos 60^\\circ = \\frac{a^2}{2}$.'
-  ],
-  solution: '<strong>a) Biểu diễn vectơ:</strong><br>• Vì $M$ là trung điểm $BC$ nên $\\overrightarrow{AM} = \\frac{1}{2}\\overrightarrow{AB} + \\frac{1}{2}\\overrightarrow{AC}$.<br>• Theo quy tắc hiệu: $\\overrightarrow{CN} = \\overrightarrow{AN} - \\overrightarrow{AC} = \\frac{1}{3}\\overrightarrow{AB} - \\overrightarrow{AC}$.<br><br><strong>b) Tính tích vô hướng $\\overrightarrow{AM} \\cdot \\overrightarrow{CN}$:</strong><br>Vì tam giác $ABC$ đều cạnh $a$ nên $\\overrightarrow{AB}^2 = \\overrightarrow{AC}^2 = a^2$ và $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = a^2 \\cos 60^\\circ = \\frac{a^2}{2}$.<br>Ta có:<br>$$\\overrightarrow{AM} \\cdot \\overrightarrow{CN} = \\frac{1}{2}(\\overrightarrow{AB} + \\overrightarrow{AC})\\left(\\frac{1}{3}\\overrightarrow{AB} - \\overrightarrow{AC}\\right)$$<br>$$= \\frac{1}{2}\\left(\\frac{1}{3}\\overrightarrow{AB}^2 - \\frac{2}{3}\\overrightarrow{AB}\\cdot\\overrightarrow{AC} - \\overrightarrow{AC}^2\\right)$$<br>$$= \\frac{1}{2}\\left(\\frac{1}{3}a^2 - \\frac{2}{3}\\cdot\\frac{a^2}{2} - a^2\\right) = \\frac{1}{2}\\left(\\frac{a^2}{3} - \\frac{a^2}{3} - a^2\\right) = -\\frac{a^2}{2}$$'
-};
-
-/* ============================================================================
-   6. ĐIỀU KHIỂN GIAO DIỆN & LOGIC THI THỬ THEO MÃ ĐỀ
-   ============================================================================ */
-let currentCode = '101';
-let examSubmitted = false;
-let timerInterval = null;
-let secondsLeft = 45 * 60;
-
-function typesetMath() {
-  if (window.MathJax && window.MathJax.typesetPromise) {
-    window.MathJax.typesetPromise().catch(() => {});
-  }
+/* ===== 7. TIỆN ÍCH ===== */
+const L=['A','B','C','D'];
+const $=id=>document.getElementById(id);
+function typeset(){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(()=>{})}
+function shuffleOpts(it){
+  const idx=it.opts.map((_,i)=>i);
+  for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+  it.view={opts:idx.map(i=>it.opts[i]),ans:idx.indexOf(it.ans)};
+}
+function switchView(v){
+  ['exam','practice','essay'].forEach(x=>{$('view-'+x).classList.toggle('hidden',x!==v);$('nav-'+x).classList.toggle('active',x===v)});
+  if(v==='practice')renderChapList();
+  if(v==='essay')renderEssay('all');
+  typeset();scrollTo({top:0,behavior:'smooth'});
 }
 
-function toggleDark() {
-  document.body.classList.toggle('dark');
+/* ===== 8. THI THỬ ===== */
+let cur=Object.keys(EXAMS)[0],submitted=false,timerId=null,secs=2700;
+function initSelect(){
+  $('code-sel').innerHTML=Object.values(EXAMS).map(e=>`<option value="${e.code}">Mã đề ${e.code} — ${e.label.replace(/^Mã đề \d+ /,'')}</option>`).join('');
+}
+function changeCode(c){cur=c;renderExam(c)}
+function startTimer(){
+  clearInterval(timerId);secs=2700;tick();
+  timerId=setInterval(()=>{if(submitted){clearInterval(timerId);return}secs--;if(secs<=0){secs=0;tick();clearInterval(timerId);submitExam();return}tick()},1000);
+}
+function tick(){$('timer').textContent=`⏱ ${String(Math.floor(secs/60)).padStart(2,'0')}:${String(secs%60).padStart(2,'0')}`}
+function hl(id,i){if(submitted)return;for(let k=0;k<4;k++){const l=$(`l-${id}-${k}`);if(l)l.classList.toggle('sel',k===i)}}
+
+function renderExam(code){
+  cur=code;submitted=false;const ex=EXAMS[code];
+  ex.part1.forEach(shuffleOpts);
+  $('cur-code').textContent='MÃ ĐỀ '+code;$('code-sel').value=code;
+  $('result').classList.add('hidden');$('submit-area').classList.remove('hidden');
+  $('p1').innerHTML=ex.part1.map((it,n)=>`
+   <div class="q" id="b-${it.id}"><div class="qt"><span><b>Câu ${n+1}.</b> ${it.q}</span><span class="ctag">${CH[it.chap].short}</span></div>
+   <div class="opts">${it.view.opts.map((o,k)=>`<label class="opt" id="l-${it.id}-${k}"><input type="radio" name="${it.id}" value="${k}" onchange="hl('${it.id}',${k})"><span><b>${L[k]}.</b> ${o}</span></label>`).join('')}</div>
+   <div class="exp hidden" id="e-${it.id}"></div></div>`).join('');
+  $('p2').innerHTML=ex.part2.map((it,n)=>`
+   <div class="q" id="b-${it.id}"><div class="qt"><span><b>Câu ${n+1}.</b> ${it.stem}</span><span class="ctag">${CH[it.chap].short}</span></div>
+   <table><thead><tr><th>Mệnh đề</th><th class="c">Đúng</th><th class="c">Sai</th></tr></thead><tbody>
+   ${it.items.map((s,k)=>`<tr id="r-${it.id}-${k}"><td>${s.text}</td><td class="c"><input type="radio" name="${it.id}-${k}" value="true"></td><td class="c"><input type="radio" name="${it.id}-${k}" value="false"></td></tr>`).join('')}
+   </tbody></table><div class="exp hidden" id="e-${it.id}"></div></div>`).join('');
+  $('p3').innerHTML=ex.part3.map((it,n)=>`
+   <div class="q" id="b-${it.id}"><div class="qt"><span><b>Câu ${n+1}.</b> ${it.q}</span><span class="ctag">${CH[it.chap].short}</span></div>
+   <div style="display:flex;align-items:center;gap:10px"><b>Đáp số:</b><input class="sa" id="i-${it.id}" placeholder="Nhập kết quả..."></div>
+   <div class="exp hidden" id="e-${it.id}"></div></div>`).join('');
+  badge();startTimer();typeset();scrollTo({top:0,behavior:'smooth'});
 }
 
-function switchView(viewName) {
-  ['exam', 'practice', 'essay'].forEach(v => {
-    document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
-    document.getElementById('nav-' + v).classList.toggle('active', v === viewName);
-  });
-  if (viewName === 'practice') renderPracticeChapters();
-  if (viewName === 'essay') renderEssayView('all');
-  typesetMath();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+function submitExam(){
+  if(submitted)return;submitted=true;clearInterval(timerId);
+  $('submit-area').classList.add('hidden');
+  const ex=EXAMS[cur];let score=0;
+  const cs={};Object.keys(CH).forEach(c=>cs[c]={t:0,w:0});
+  const show=(id,html)=>{const e=$('e-'+id);e.innerHTML=html;e.classList.remove('hidden')};
+  const mark=(id,ok)=>$('b-'+id).classList.add(ok?'right':'wrong');
 
-function updateCompletedBadge() {
-  document.getElementById('completed-codes-badge').textContent =
-    `Đã hoàn thành: ${userState.completedCodes.length}/4 mã đề`;
-}
-
-function startTimer() {
-  clearInterval(timerInterval);
-  secondsLeft = 45 * 60;
-  updateTimerUI();
-  timerInterval = setInterval(() => {
-    if (examSubmitted) { clearInterval(timerInterval); return; }
-    secondsLeft--;
-    if (secondsLeft <= 0) {
-      secondsLeft = 0;
-      updateTimerUI();
-      clearInterval(timerInterval);
-      submitExam();
-      return;
-    }
-    updateTimerUI();
-  }, 1000);
-}
-
-function updateTimerUI() {
-  const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
-  const s = String(secondsLeft % 60).padStart(2, '0');
-  document.getElementById('timer-display').textContent = `⏱ ${m}:${s}`;
-}
-
-function changeExamCode(code) {
-  currentCode = code;
-  renderExam(code);
-}
-
-function resetCurrentExam() {
-  renderExam(currentCode);
-}
-
-function renderExam(code) {
-  examSubmitted = false;
-  const exam = EXAMS[code];
-  document.getElementById('current-exam-code').textContent = `MÃ ĐỀ ${exam.code}`;
-  document.getElementById('exam-code-select').value = code;
-  document.getElementById('exam-result-panel').classList.add('hidden');
-  document.getElementById('submit-area').classList.remove('hidden');
-
-  // Phần I
-  const p1Container = document.getElementById('exam-part1');
-  p1Container.innerHTML = exam.part1.map((item, idx) => `
-    <div class="q-block" id="block-${item.id}">
-      <div class="q-title">
-        <span><strong>Câu ${idx + 1}.</strong> ${item.q}</span>
-        <span class="q-chapter-tag">${CHAPTERS[item.chap].short}</span>
-      </div>
-      <div class="options-grid">
-        ${item.opts.map((opt, oIdx) => `
-          <label class="opt-label" id="lbl-${item.id}-${oIdx}">
-            <input type="radio" name="${item.id}" value="${oIdx}" onchange="highlightRadio('${item.id}', ${oIdx})">
-            <span><strong>${['A', 'B', 'C', 'D'][oIdx]}.</strong> ${opt}</span>
-          </label>
-        `).join('')}
-      </div>
-      <div class="explain-box hidden" id="exp-${item.id}"></div>
-    </div>
-  `).join('');
-
-  // Phần II
-  const p2Container = document.getElementById('exam-part2');
-  p2Container.innerHTML = exam.part2.map((item, idx) => `
-    <div class="q-block" id="block-${item.id}">
-      <div class="q-title">
-        <span><strong>Câu ${idx + 1}.</strong> ${item.stem}</span>
-        <span class="q-chapter-tag">${CHAPTERS[item.chap].short}</span>
-      </div>
-      <table class="tf-table">
-        <thead>
-          <tr>
-            <th>Mệnh đề</th>
-            <th class="tf-center">Đúng</th>
-            <th class="tf-center">Sai</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${item.items.map((sub, sIdx) => `
-            <tr id="row-${item.id}-${sIdx}">
-              <td>${sub.text}</td>
-              <td class="tf-center"><input type="radio" name="${item.id}-${sIdx}" value="true"></td>
-              <td class="tf-center"><input type="radio" name="${item.id}-${sIdx}" value="false"></td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-      <div class="explain-box hidden" id="exp-${item.id}"></div>
-    </div>
-  `).join('');
-
-  // Phần III
-  const p3Container = document.getElementById('exam-part3');
-  p3Container.innerHTML = exam.part3.map((item, idx) => `
-    <div class="q-block" id="block-${item.id}">
-      <div class="q-title">
-        <span><strong>Câu ${idx + 1}.</strong> ${item.q}</span>
-        <span class="q-chapter-tag">${CHAPTERS[item.chap].short}</span>
-      </div>
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <label style="font-weight:600;">Đáp số:</label>
-        <input type="text" class="sa-input" id="inp-${item.id}" placeholder="Nhập kết quả...">
-      </div>
-      <div class="explain-box hidden" id="exp-${item.id}"></div>
-    </div>
-  `).join('');
-
-  startTimer();
-  typesetMath();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function highlightRadio(qId, selectedIdx) {
-  if (examSubmitted) return;
-  for (let i = 0; i < 4; i++) {
-    const lbl = document.getElementById(`lbl-${qId}-${i}`);
-    if (lbl) lbl.classList.toggle('selected', i === selectedIdx);
-  }
-}
-
-function normalizeNumStr(str) {
-  return String(str || '').trim().replace(',', '.').replace(/\s+/g, '');
-}
-
-function submitExam() {
-  if (examSubmitted) return;
-  examSubmitted = true;
-  clearInterval(timerInterval);
-  document.getElementById('submit-area').classList.add('hidden');
-
-  const exam = EXAMS[currentCode];
-  let score = 0;
-  const chapStats = {
-    c1: { total: 0, wrong: 0 },
-    c2: { total: 0, wrong: 0 },
-    c3: { total: 0, wrong: 0 },
-    c4: { total: 0, wrong: 0 },
-    c5: { total: 0, wrong: 0 }
-  };
-
-  // Chấm Phần I (12 câu x 0.25 = 3.0đ)
-  exam.part1.forEach(item => {
-    chapStats[item.chap].total++;
-    const checked = document.querySelector(`input[name="${item.id}"]:checked`);
-    const userVal = checked ? parseInt(checked.value, 10) : -1;
-    const isCorrect = userVal === item.ans;
-    if (isCorrect) {
-      score += 0.25;
-      document.getElementById(`block-${item.id}`).classList.add('correct-highlight');
-    } else {
-      chapStats[item.chap].wrong++;
-      document.getElementById(`block-${item.id}`).classList.add('wrong-highlight');
-      if (userVal >= 0) {
-        document.getElementById(`lbl-${item.id}-${userVal}`).classList.add('wrong-ans');
-      }
-    }
-    document.getElementById(`lbl-${item.id}-${item.ans}`).classList.add('correct-ans');
-    const expEl = document.getElementById(`exp-${item.id}`);
-    expEl.innerHTML = `<strong>${isCorrect ? '✅ Chính xác!' : '❌ Chưa đúng.'}</strong> Đáp án: <strong>${['A','B','C','D'][item.ans]}</strong>. ${item.exp}`;
-    expEl.classList.remove('hidden');
+  ex.part1.forEach(it=>{
+    cs[it.chap].t++;
+    const c=document.querySelector(`input[name="${it.id}"]:checked`),u=c?+c.value:-1,ok=u===it.view.ans;
+    if(ok)score+=0.25;else{cs[it.chap].w++;if(u>=0)$(`l-${it.id}-${u}`).classList.add('wa')}
+    $(`l-${it.id}-${it.view.ans}`).classList.add('ca');mark(it.id,ok);
+    show(it.id,`<b>${ok?'✅ Chính xác!':'❌ Chưa đúng.'}</b> Đáp án: <b>${L[it.view.ans]}</b>. ${it.exp}`);
   });
 
-  // Chấm Phần II (3 câu x 1.0 = 3.0đ; 1 ý đúng: 0.1đ, 2 ý: 0.25đ, 3 ý: 0.5đ, 4 ý: 1.0đ)
-  const tfScoreMap = [0, 0.1, 0.25, 0.5, 1.0];
-  exam.part2.forEach(item => {
-    chapStats[item.chap].total++;
-    let rightSubs = 0;
-    let expLines = [];
-    item.items.forEach((sub, sIdx) => {
-      const checked = document.querySelector(`input[name="${item.id}-${sIdx}"]:checked`);
-      const userBool = checked ? (checked.value === 'true') : null;
-      const ok = userBool === sub.ans;
-      if (ok) rightSubs++;
-      const row = document.getElementById(`row-${item.id}-${sIdx}`);
-      row.style.background = ok ? 'var(--success-soft)' : 'var(--danger-soft)';
-      expLines.push(`• <strong>${sub.text.slice(0,2)}</strong> ${sub.ans ? 'Đúng' : 'Sai'} — ${sub.exp}`);
+  const MAP=[0,0.1,0.25,0.5,1.0];
+  ex.part2.forEach(it=>{
+    cs[it.chap].t++;let r=0,lines=[];
+    it.items.forEach((s,k)=>{
+      const c=document.querySelector(`input[name="${it.id}-${k}"]:checked`),ok=c&&(c.value==='true')===s.ans;
+      if(ok)r++;
+      $(`r-${it.id}-${k}`).style.background=ok?'var(--oksoft)':'var(--badsoft)';
+      lines.push(`• <b>${s.text.slice(0,2)}</b> ${s.ans?'Đúng':'Sai'} — ${s.exp}`);
     });
-    score += tfScoreMap[rightSubs];
-    if (rightSubs === 4) {
-      document.getElementById(`block-${item.id}`).classList.add('correct-highlight');
-    } else {
-      chapStats[item.chap].wrong++;
-      document.getElementById(`block-${item.id}`).classList.add('wrong-highlight');
-    }
-    const expEl = document.getElementById(`exp-${item.id}`);
-    expEl.innerHTML = `<strong>Đúng ${rightSubs}/4 ý (+${tfScoreMap[rightSubs]}đ):</strong><br>${expLines.join('<br>')}`;
-    expEl.classList.remove('hidden');
+    score+=MAP[r];if(r<4)cs[it.chap].w++;mark(it.id,r===4);
+    show(it.id,`<b>Đúng ${r}/4 ý (+${MAP[r]}đ):</b><br>${lines.join('<br>')}`);
   });
 
-  // Chấm Phần III (2 câu x 2.0 = 4.0đ)
-  exam.part3.forEach(item => {
-    chapStats[item.chap].total++;
-    const userStr = normalizeNumStr(document.getElementById(`inp-${item.id}`).value);
-    const ansStr = normalizeNumStr(item.ans);
-    const isCorrect = userStr !== '' && parseFloat(userStr) === parseFloat(ansStr);
-    if (isCorrect) {
-      score += 2.0;
-      document.getElementById(`block-${item.id}`).classList.add('correct-highlight');
-    } else {
-      chapStats[item.chap].wrong++;
-      document.getElementById(`block-${item.id}`).classList.add('wrong-highlight');
-    }
-    const expEl = document.getElementById(`exp-${item.id}`);
-    expEl.innerHTML = `<strong>${isCorrect ? '✅ Chính xác (+2.0đ)!' : '❌ Chưa đúng.'}</strong> Đáp số chuẩn: <strong>${item.ans}</strong>. ${item.exp}`;
-    expEl.classList.remove('hidden');
+  const num=s=>parseFloat(String(s||'').trim().replace(',','.').replace(/\s+/g,''));
+  ex.part3.forEach(it=>{
+    cs[it.chap].t++;
+    const u=num($('i-'+it.id).value),ok=!isNaN(u)&&Math.abs(u-num(it.ans))<1e-9;
+    if(ok)score+=0.5;else cs[it.chap].w++;mark(it.id,ok);
+    show(it.id,`<b>${ok?'✅ Chính xác (+0,5đ)!':'❌ Chưa đúng.'}</b> Đáp số: <b>${it.ans}</b>. ${it.exp}`);
   });
 
-  // Cập nhật trạng thái mã đề đã làm & lỗ hổng kiến thức
-  if (!userState.completedCodes.includes(currentCode)) {
-    userState.completedCodes.push(currentCode);
-  }
-  userState.lastWrongChapters = {};
-  Object.keys(chapStats).forEach(cid => {
-    if (chapStats[cid].wrong > 0) userState.lastWrongChapters[cid] = chapStats[cid].wrong;
-  });
-  saveUserState();
-
-  renderDiagnosisPanel(score, chapStats);
-  typesetMath();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('#exam-form input').forEach(i=>i.disabled=true);
+  if(!st.done.includes(cur))st.done.push(cur);
+  st.wrong={};Object.keys(cs).forEach(c=>{if(cs[c].w>0)st.wrong[c]=cs[c].w});
+  save();diagnose(score,cs);typeset();scrollTo({top:0,behavior:'smooth'});
 }
 
-function renderDiagnosisPanel(score, chapStats) {
-  const panel = document.getElementById('exam-result-panel');
-  const weakList = Object.keys(chapStats).filter(cid => chapStats[cid].wrong > 0);
-  const allPerfect = weakList.length === 0;
-
-  const nextCodes = ['101', '102', '103', '104'].filter(c => !userState.completedCodes.includes(c));
-  const nextCodeBtn = nextCodes.length > 0
-    ? `<button class="btn btn-outline" onclick="changeExamCode('${nextCodes[0]}')">📝 Thử sức tiếp Mã đề ${nextCodes[0]} (không trùng câu)</button>`
-    : `<button class="btn btn-outline" onclick="resetCurrentExam()">🔄 Làm lại Mã đề ${currentCode}</button>`;
-
-  let actionBanner = '';
-  if (allPerfect) {
-    actionBanner = `
-      <div style="padding:16px; border-radius:12px; background:var(--success-soft); border:1.5px solid var(--success); margin-top:16px;">
-        <h3 style="color:var(--success); margin-bottom:6px;">🎉 Xuất sắc! Bạn đã làm đúng toàn bộ Mã đề ${currentCode}!</h3>
-        <p style="margin-top:0;">Bạn đã nắm rất chắc phần trắc nghiệm. Bước tiếp theo bạn nên chuyển sang luyện <strong>Tự luận có hướng dẫn</strong> để rèn cách trình bày ăn trọn điểm, hoặc thử thêm một mã đề khác.</p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-accent" onclick="switchView('essay')">✍️ Chuyển sang Tự luận có hướng dẫn →</button>
-          ${nextCodeBtn}
-        </div>
-      </div>
-    `;
-  } else {
-    actionBanner = `
-      <div style="padding:16px; border-radius:12px; background:var(--warning-soft); border:1.5px solid var(--warning); margin-top:16px;">
-        <h3 style="color:var(--warning); margin-bottom:6px;">🧭 Lộ trình học tiếp theo dành cho bạn</h3>
-        <p style="margin-top:0;">Hệ thống phát hiện bạn còn sai ở <strong>${weakList.length} chuyên đề</strong> (được tô đỏ bên dưới). Bạn hãy bấm vào chuyên đề bị sai để làm <strong>Trắc nghiệm củng cố</strong>, hoặc nếu không muốn làm trắc nghiệm nữa thì chuyển thẳng sang <strong>Tự luận có hướng dẫn</strong>:</p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="openPracticeForChapter('${weakList[0]}')">🎯 Củng cố ngay ${CHAPTERS[weakList[0]].short} (${CHAPTERS[weakList[0]].name})</button>
-          <button class="btn btn-accent" onclick="switchView('essay')">✍️ Bỏ qua trắc nghiệm — Sang Tự luận có hướng dẫn</button>
-          ${nextCodeBtn}
-        </div>
-      </div>
-    `;
-  }
-
-  panel.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-      <div>
-        <span class="badge">KẾT QUẢ MÃ ĐỀ ${currentCode}</span>
-        <h2 style="margin:6px 0 0;">Tổng điểm của bạn: <span style="color:var(--primary); font-size:1.8rem;">${score.toFixed(2)} / 10</span></h2>
-      </div>
-      <div style="color:var(--muted); font-size:0.9rem;">Kéo xuống dưới để xem đáp án & lời giải chi tiết từng câu.</div>
-    </div>
-
-    <h3 style="margin-top:18px; margin-bottom:8px;">📊 Chẩn đoán mức độ nắm vững từng phần:</h3>
-    <div class="diag-grid">
-      ${Object.keys(CHAPTERS).map(cid => {
-        const st = chapStats[cid];
-        const isWeak = st.wrong > 0;
-        return `
-          <div class="diag-card ${isWeak ? 'weak' : 'strong'}">
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong>${CHAPTERS[cid].short}</strong>
-                <span class="badge ${isWeak ? 'badge-danger' : 'badge-success'}">
-                  ${isWeak ? `Sai ${st.wrong}/${st.total} câu` : `Đúng hết (${st.total}/${st.total})`}
-                </span>
-              </div>
-              <div style="font-size:0.92rem; margin-top:6px;">${CHAPTERS[cid].name}</div>
-            </div>
-            <div>
-              ${isWeak
-                ? `<button class="btn btn-primary btn-sm" style="width:100%;" onclick="openPracticeForChapter('${cid}')">🎯 Luyện trắc nghiệm củng cố phần này</button>`
-                : `<button class="btn btn-outline btn-sm" style="width:100%;" onclick="openEssayForChapter('${cid}')">✍️ Xem tự luận phần này</button>`
-              }
-            </div>
-          </div>
-        `;
-      }).join('')}
-    </div>
-    ${actionBanner}
-  `;
-  panel.classList.remove('hidden');
+function diagnose(score,cs){
+  const weak=Object.keys(cs).filter(c=>cs[c].w>0);
+  const nxt=Object.keys(EXAMS).filter(c=>!st.done.includes(c));
+  const nb=nxt.length?`<button class="btn btn-o" onclick="changeCode('${nxt[0]}')">📝 Làm tiếp Mã đề ${nxt[0]}</button>`:`<button class="btn btn-o" onclick="renderExam(cur)">🔄 Làm lại Mã đề ${cur}</button>`;
+  const banner=weak.length===0
+   ?`<div style="padding:16px;border-radius:12px;background:var(--oksoft);border:1.5px solid var(--ok);margin-top:16px"><h3 style="color:var(--ok)">🎉 Xuất sắc! Đúng toàn bộ Mã đề ${cur}!</h3><p>Hãy chuyển sang Tự luận để rèn cách trình bày.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-a" onclick="switchView('essay')">✍️ Sang Tự luận →</button>${nb}</div></div>`
+   :`<div style="padding:16px;border-radius:12px;background:var(--warnsoft);border:1.5px solid var(--warn);margin-top:16px"><h3 style="color:var(--warn)">🧭 Lộ trình tiếp theo</h3><p>Bạn còn sai ở <b>${weak.length} chương</b> (tô đỏ bên dưới). Luyện củng cố chương đó hoặc sang Tự luận.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-p" onclick="openPractice('${weak[0]}')">🎯 Củng cố ${CH[weak[0]].short}</button><button class="btn btn-a" onclick="switchView('essay')">✍️ Sang Tự luận</button>${nb}</div></div>`;
+  $('result').innerHTML=`
+   <span class="badge">KẾT QUẢ MÃ ĐỀ ${cur}</span>
+   <h2 style="margin:6px 0 0">Điểm trắc nghiệm: <span style="color:var(--pri);font-size:1.8rem">${score.toFixed(2)} / 7</span></h2>
+   <div style="color:var(--muted);font-size:.9rem">Phần tự luận (3 điểm) làm trên giấy. Kéo xuống để xem lời giải từng câu.</div>
+   <h3 style="margin-top:18px">📊 Chẩn đoán từng chương</h3>
+   <div class="grid">${Object.keys(CH).map(c=>{const s=cs[c],w=s.w>0;return `
+    <div class="dc ${w?'weak':'strong'}"><div>
+     <div style="display:flex;justify-content:space-between"><b>${CH[c].short}</b><span class="badge ${w?'b-bad':'b-ok'}">${s.t===0?'Không có câu':w?`Sai ${s.w}/${s.t} câu`:`Đúng hết (${s.t}/${s.t})`}</span></div>
+     <div style="font-size:.92rem;margin-top:6px">${CH[c].name}</div></div>
+     ${w?`<button class="btn btn-p sm" style="width:100%" onclick="openPractice('${c}')">🎯 Luyện củng cố</button>`:`<button class="btn btn-o sm" style="width:100%" onclick="openEssay('${c}')">✍️ Xem tự luận</button>`}
+    </div>`}).join('')}</div>${banner}`;
+  $('result').classList.remove('hidden');
 }
 
-/* ============================================================================
-   7. CHẾ ĐỘ 2: CỦNG CỐ TRẮC NGHIỆM THEO CHƯƠNG
-   ============================================================================ */
-function renderPracticeChapters() {
-  const container = document.getElementById('practice-chapter-list');
-  container.innerHTML = Object.keys(CHAPTERS).map(cid => {
-    const wrongCount = userState.lastWrongChapters[cid] || 0;
-    return `
-      <div class="chap-card" style="${wrongCount > 0 ? 'border-color:var(--danger);' : ''}">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span class="badge">${CHAPTERS[cid].short}</span>
-          ${wrongCount > 0 ? `<span class="badge badge-danger">Cần củng cố (vừa sai ${wrongCount} câu)</span>` : `<span class="badge badge-success">Sẵn sàng</span>`}
-        </div>
-        <h3 style="font-size:1.05rem; margin-bottom:8px;">${CHAPTERS[cid].name}</h3>
-        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:14px;">Bộ ${PRACTICE_BANK[cid].length} câu trắc nghiệm củng cố có giải thích chi tiết từng bước.</p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" onclick="openPracticeForChapter('${cid}')">Luyện trắc nghiệm</button>
-          <button class="btn btn-outline btn-sm" onclick="openEssayForChapter('${cid}')">Sang Tự luận</button>
-        </div>
-      </div>
-    `;
-  }).join('');
+/* ===== 9. CỦNG CỐ ===== */
+function renderChapList(){
+  $('chap-list').innerHTML=Object.keys(CH).map(c=>{const w=st.wrong[c]||0;return `
+   <div class="dc" style="${w?'border-color:var(--bad)':''}">
+    <div><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span class="badge">${CH[c].short}</span>${w?`<span class="badge b-bad">Vừa sai ${w} câu</span>`:`<span class="badge b-ok">Sẵn sàng</span>`}</div>
+    <b>${CH[c].name}</b><p style="font-size:.88rem;color:var(--muted)">${PRAC[c].length} câu củng cố có giải thích.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-p sm" onclick="openPractice('${c}')">Luyện trắc nghiệm</button><button class="btn btn-o sm" onclick="openEssay('${c}')">Sang Tự luận</button></div></div>`}).join('');
+}
+function openPractice(c){
+  switchView('practice');const list=PRAC[c];list.forEach(shuffleOpts);
+  const ws=$('prac-ws');
+  ws.innerHTML=`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px"><div><span class="badge">CỦNG CỐ</span><h3 style="margin:6px 0 0">${CH[c].short}: ${CH[c].name}</h3></div><button class="btn btn-a sm" onclick="openEssay('${c}')">✍️ Sang Tự luận →</button></div>`+
+  list.map((it,n)=>`<div class="q"><div class="qt"><span><b>Câu ${n+1}.</b> ${it.q}</span></div>
+   <div class="opts">${it.view.opts.map((o,k)=>`<label class="opt" id="pl-${c}-${n}-${k}" onclick="checkPrac('${c}',${n},${k})"><span><b>${L[k]}.</b> ${o}</span></label>`).join('')}</div>
+   <div class="exp hidden" id="pe-${c}-${n}"></div></div>`).join('');
+  ws.classList.remove('hidden');ws.scrollIntoView({behavior:'smooth'});typeset();
+}
+function checkPrac(c,n,k){
+  const it=PRAC[c][n];
+  for(let i=0;i<4;i++){const l=$(`pl-${c}-${n}-${i}`);l.classList.remove('ca','wa');if(i===it.view.ans)l.classList.add('ca');else if(i===k)l.classList.add('wa')}
+  const e=$(`pe-${c}-${n}`);e.innerHTML=`<b>${k===it.view.ans?'✅ Chính xác!':'❌ Chưa đúng.'}</b> ${it.exp}`;e.classList.remove('hidden');typeset();
 }
 
-function openPracticeForChapter(cid) {
-  switchView('practice');
-  const ws = document.getElementById('practice-workspace');
-  const list = PRACTICE_BANK[cid];
-  ws.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-      <div>
-        <span class="badge">CỦNG CỐ CHUYÊN ĐỀ</span>
-        <h3 style="margin:6px 0 0;">${CHAPTERS[cid].short}: ${CHAPTERS[cid].name}</h3>
-      </div>
-      <button class="btn btn-accent btn-sm" onclick="openEssayForChapter('${cid}')">✍️ Chuyển sang Tự luận ${CHAPTERS[cid].short} →</button>
-    </div>
-    ${list.map((item, idx) => `
-      <div class="q-block" id="prac-${cid}-${idx}">
-        <div class="q-title"><span><strong>Câu ${idx + 1}.</strong> ${item.q}</span></div>
-        <div class="options-grid">
-          ${item.opts.map((opt, oIdx) => `
-            <label class="opt-label" id="plbl-${cid}-${idx}-${oIdx}" onclick="checkPracticeAns('${cid}', ${idx}, ${oIdx})">
-              <span><strong>${['A','B','C','D'][oIdx]}.</strong> ${opt}</span>
-            </label>
-          `).join('')}
-        </div>
-        <div class="explain-box hidden" id="pexp-${cid}-${idx}"></div>
-      </div>
-    `).join('')}
-  `;
-  ws.classList.remove('hidden');
-  ws.scrollIntoView({ behavior: 'smooth' });
-  typesetMath();
+/* ===== 10. TỰ LUẬN ===== */
+function openEssay(c){switchView('essay');renderEssay(c)}
+function renderEssay(f){
+  $('essay-filter').innerHTML=[{id:'all',label:'Tất cả'},...Object.keys(CH).map(c=>({id:c,label:CH[c].short}))].map(x=>`<button class="pill ${f===x.id?'active':''}" onclick="renderEssay('${x.id}')">${x.label}</button>`).join('');
+  $('essay-list').innerHTML=ESSAY.filter(e=>f==='all'||e.chap===f).map(e=>`
+   <div class="card"><span class="badge b-acc">${CH[e.chap].short}: ${CH[e.chap].name}</span>
+   <div style="font-weight:600;margin:12px 0">${e.title}</div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-o sm" onclick="tg('h-${e.id}')">💡 Gợi ý từng bước</button><button class="btn btn-p sm" onclick="tg('s-${e.id}')">📖 Lời giải chi tiết</button></div>
+   <div class="hint hidden" id="h-${e.id}"><b>💡 Gợi ý:</b><ul style="margin:8px 0 0;padding-left:20px">${e.hint.map(h=>`<li>${h}</li>`).join('')}</ul></div>
+   <div class="exp hidden" id="s-${e.id}"><b>📖 Lời giải tham khảo:</b><div style="margin-top:8px">${e.sol}</div></div></div>`).join('');
+  typeset();
 }
+function tg(id){$(id).classList.toggle('hidden');typeset()}
 
-function checkPracticeAns(cid, qIdx, chosenIdx) {
-  const item = PRACTICE_BANK[cid][qIdx];
-  for (let i = 0; i < 4; i++) {
-    const lbl = document.getElementById(`plbl-${cid}-${qIdx}-${i}`);
-    lbl.classList.remove('correct-ans', 'wrong-ans');
-    if (i === item.ans) lbl.classList.add('correct-ans');
-    else if (i === chosenIdx) lbl.classList.add('wrong-ans');
-  }
-  const expEl = document.getElementById(`pexp-${cid}-${qIdx}`);
-  const ok = chosenIdx === item.ans;
-  expEl.innerHTML = `<strong>${ok ? '✅ Chính xác!' : '❌ Chưa đúng.'}</strong> ${item.exp}`;
-  expEl.classList.remove('hidden');
-  typesetMath();
-}
-
-/* ============================================================================
-   8. CHẾ ĐỘ 3: TỰ LUẬN CÓ HƯỚNG DẪN TỪNG BƯỚC
-   ============================================================================ */
-function openEssayForChapter(cid) {
-  switchView('essay');
-  renderEssayView(cid);
-}
-
-function renderEssayView(filterChap) {
-  const filterBar = document.getElementById('essay-filter-bar');
-  const filters = [{ id: 'all', label: 'Tất cả 5 chương' }, ...Object.values(CHAPTERS).map(c => ({ id: c.id, label: c.short }))];
-  filterBar.innerHTML = filters.map(f => `
-    <button class="pill-btn ${filterChap === f.id ? 'active' : ''}" onclick="renderEssayView('${f.id}')">${f.label}</button>
-  `).join('');
-
-  const items = filterChap === 'all' ? ESSAY_BANK : ESSAY_BANK.filter(e => e.chap === filterChap);
-  const container = document.getElementById('essay-list');
-  container.innerHTML = items.map(item => `
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span class="badge badge-accent">${CHAPTERS[item.chap].short}: ${CHAPTERS[item.chap].name}</span>
-      </div>
-      <div style="font-size:1.02rem; font-weight:600; margin-bottom:14px;">${item.title}</div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-outline btn-sm" onclick="toggleEssayBox('hint-${item.id}')">💡 Xem gợi ý từng bước</button>
-        <button class="btn btn-primary btn-sm" onclick="toggleEssayBox('sol-${item.id}')">📖 Xem lời giải chi tiết</button>
-      </div>
-      <div class="guide-toggle hidden" id="hint-${item.id}">
-        <strong>💡 Gợi ý phương pháp giải:</strong>
-        <ul style="margin:8px 0 0; padding-left:20px;">
-          ${item.hint.map(h => `<li>${h}</li>`).join('')}
-        </ul>
-      </div>
-      <div class="explain-box hidden" id="sol-${item.id}" style="margin-top:12px;">
-        <strong>📖 Lời giải chi tiết tham khảo:</strong>
-        <div style="margin-top:8px;">${item.solution}</div>
-      </div>
-    </div>
-  `).join('');
-  typesetMath();
-}
-
-function toggleEssayBox(id) {
-  document.getElementById(id).classList.toggle('hidden');
-  typesetMath();
-}
-
-// Khởi chạy mặc định: Vào web là mở ngay giao diện Thi thử theo Mã đề
-updateCompletedBadge();
-renderExam('101');
+/* ===== KHỞI CHẠY ===== */
+initSelect();renderExam(cur);
 </script>
 </body>
 </html>
