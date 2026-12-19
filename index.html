@@ -359,7 +359,7 @@ function countBlank(){const ex=EXAMS[cur];let n=0;
  ex.part3.forEach(it=>{if(!$('i-'+it.id).value.trim())n++});return n}
 
 function renderExam(code){
- cur=code;submitted=false;const ex=EXAMS[code];ex.part1.forEach(shuffleOpts);
+ cur=code;submitted=false;const ex=EXAMS[code];ex.part1.forEach(it => shuffleOpts(it));
  $('cur-code').textContent='MÃ ĐỀ '+code;$('code-sel').value=code;
  $('result').classList.add('hidden');$('submit-area').classList.remove('hidden');
  const hi="onchange=\"this.closest('tr').style.background='var(--prisoft)'\"";
