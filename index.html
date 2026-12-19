@@ -43,8 +43,8 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--bd);paddi
 <header><div class="hin"><div class="brand">📐 Ôn tập Toán 10 — Học kì 1</div>
 <div class="nav">
 <button class="pill active" id="nav-exam" onclick="switchView('exam')">1. Thi thử theo Mã đề</button>
-<button class="pill" id="nav-practice" onclick="switchView('practice')">2. Củng cố trắc nghiệm</button>
-<button class="pill" id="nav-essay" onclick="switchView('essay')">3. Tự luận có hướng dẫn</button>
+<button class="pill hidden" id="nav-practice" onclick="switchView('practice')">2. Củng cố trắc nghiệm</button>
+<button class="pill hidden" id="nav-essay" onclick="switchView('essay')">3. Tự luận có hướng dẫn</button>
 <button class="pill" onclick="toggleDark()" title="Sáng/Tối">🌓</button></div></div></header>
 
 <div class="container">
@@ -331,8 +331,8 @@ function diagnose(score,cs){
  const weak=Object.keys(cs).filter(c=>cs[c].w>0),nxt=Object.keys(EXAMS).filter(c=>!st.done.includes(c));
  const nb=nxt.length?`<button class="btn btn-o" onclick="changeCode('${nxt[0]}')">📝 Làm tiếp Mã đề ${nxt[0]}</button>`:`<button class="btn btn-o" onclick="renderExam(cur)">🔄 Làm lại Mã đề ${cur}</button>`;
  const banner=weak.length===0
- ?`<div style="padding:16px;border-radius:12px;background:var(--oksoft);border:1.5px solid var(--ok);margin-top:16px"><h3 style="color:var(--ok)">🎉 Xuất sắc! Đúng toàn bộ Mã đề ${cur}!</h3><p>Hãy chuyển sang Tự luận để rèn cách trình bày.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-a" onclick="switchView('essay')">✍️ Sang Tự luận →</button>${nb}</div></div>`
- :`<div style="padding:16px;border-radius:12px;background:var(--warnsoft);border:1.5px solid var(--warn);margin-top:16px"><h3 style="color:var(--warn)">🧭 Lộ trình tiếp theo</h3><p>Bạn còn sai ở <b>${weak.length} chương</b> (tô đỏ bên dưới). Luyện củng cố chương đó hoặc sang Tự luận.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-p" onclick="openPractice('${weak[0]}')">🎯 Củng cố ${CH[weak[0]].short}</button><button class="btn btn-a" onclick="switchView('essay')">✍️ Sang Tự luận</button>${nb}</div></div>`;
+ ?`<div style="padding:16px;border-radius:12px;background:var(--oksoft);border:1.5px solid var(--ok);margin-top:16px"><h3 style="color:var(--ok)">🎉 Xuất sắc! Đúng toàn bộ Mã đề ${cur}!</h3><p>Hãy chuyển sang làm tiếp các mã đề khác để rèn kỹ năng.</p><div style="display:flex;gap:10px;flex-wrap:wrap">${nb}</div></div>`
+ :`<div style="padding:16px;border-radius:12px;background:var(--warnsoft);border:1.5px solid var(--warn);margin-top:16px"><h3 style="color:var(--warn)">🧭 Lộ trình tiếp theo</h3><p>Bạn còn sai ở <b>${weak.length} chương</b> (tô đỏ bên dưới). Xem lại lời giải chi tiết phía dưới hoặc thử sức với mã đề tiếp theo.</p><div style="display:flex;gap:10px;flex-wrap:wrap">${nb}</div></div>`;
  $('result').innerHTML=`<span class="badge">KẾT QUẢ MÃ ĐỀ ${cur}</span>
  <h2 style="margin:6px 0 0">Điểm trắc nghiệm: <span style="color:var(--pri);font-size:1.8rem">${score.toFixed(2)} / 7</span></h2>
  <div style="color:var(--muted);font-size:.9rem">Phần tự luận (3 điểm) làm trên giấy. Kéo xuống để xem lời giải từng câu.</div>
@@ -341,8 +341,7 @@ function diagnose(score,cs){
   const badgeTxt=s.max===0?'Không có câu':`${s.got.toFixed(2)}/${s.max.toFixed(2)}đ`;
   return `<div class="dc ${w?'weak':'strong'}"><div>
   <div style="display:flex;justify-content:space-between"><b>${CH[c].short}</b><span class="badge ${w?'b-bad':'b-ok'}">${badgeTxt}</span></div>
-  <div style="font-size:.92rem;margin-top:6px">${CH[c].name}</div></div>
-  ${w?`<button class="btn btn-p sm" style="width:100%" onclick="openPractice('${c}')">🎯 Luyện củng cố</button>`:`<button class="btn btn-o sm" style="width:100%" onclick="openEssay('${c}')">✍️ Xem tự luận</button>`}</div>`}).join('')}</div>${banner}`;
+  <div style="font-size:.92rem;margin-top:6px">${CH[c].name}</div></div></div>`}).join('')}</div>${banner}`;
  $('result').classList.remove('hidden')}
 
 /* ===== 9. CỦNG CỐ ===== */
