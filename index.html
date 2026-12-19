@@ -146,114 +146,80 @@ const sa=(id,chap,q,ans,exp)=>({id,chap,q,ans,exp});
 
 /* ===== 4. ĐỀ THI (thêm mã 103, 104 bằng cách dán thêm đối tượng cùng dạng) ===== */
 const EXAMS={
-'101':{code:'101',label:'Mã đề 101 (Cơ bản & Trọng tâm)',
+'101':{code:'101',label:'Đề theo ma trận',
  part1:[
-  mc('101-1','c1','Câu nào sau đây là mệnh đề chứa biến?',['$x+3=5$','$2+3=5$','Hà Nội là thủ đô của Việt Nam.','Hôm nay trời đẹp quá!'],0,'$x+3=5$ chưa xác định đúng sai khi chưa biết $x$.'),
-  mc('101-2','c1','Cho $A=\\{x\\in\\mathbb{N}\\mid x<5\\}$. Liệt kê các phần tử của $A$:',['$\\{0;1;2;3;4\\}$','$\\{1;2;3;4\\}$','$\\{0;1;2;3\\}$','$\\{1;2;3;4;5\\}$'],0,'$\\mathbb{N}$ chứa $0$ nên $A=\\{0;1;2;3;4\\}$.'),
+  mc('101-1','c1','Câu nào sau đây là một mệnh đề?',['$7$ là số nguyên tố.','$x+2>5$.','Hôm nay trời đẹp quá!','Bạn có đi học không?'],0,'"$7$ là số nguyên tố" là khẳng định có thể xác định đúng/sai.'),
+  mc('101-2','c1','Cho $A=\\{x\\in\\mathbb{N}\\mid x<5\\}$. Khẳng định nào sau đây đúng?',['$0\\in A$','$5\\in A$','$\\{1;5\\}\\subset A$','$-1\\in A$'],0,'$A=\\{0;1;2;3;4\\}$ nên $0\\in A$.'),
   mc('101-3','c1','Cho $A=[-3;4)$ và $B=(1;6]$. Tập $A\\cap B$ là:',['$(1;4)$','$[-3;6]$','$[1;4)$','$(1;4]$'],0,'Giao của hai tập là $(1;4)$.'),
-  mc('101-4','c2','Bất phương trình nào là bất phương trình bậc nhất hai ẩn?',['$2x^2+y>3$','$x+2y\\le5$','$xy-1<0$','$\\frac1x+y\\ge2$'],1,'Dạng $ax+by\\le c$ với $a,b$ không đồng thời bằng $0$.'),
-  mc('101-5','c2','Cặp số nào là nghiệm của bất phương trình $3x-y>4$?',['$(1;1)$','$(2;1)$','$(0;-2)$','$(1;-1)$'],1,'$(2;1)$: $6-1=5>4$ đúng.'),
-  mc('101-6','c4','Cho $\\vec a=(3;-1)$, $\\vec b=(-2;5)$. Tọa độ của $2\\vec a-\\vec b$ là:',['$(8;-7)$','$(4;3)$','$(4;-7)$','$(8;3)$'],0,'$2\\vec a=(6;-2)$ nên $2\\vec a-\\vec b=(8;-7)$.'),
-  mc('101-7','c4','Trong mặt phẳng $Oxy$, cho $A(2;-1)$ và $B(6;2)$. Độ dài $AB$ là:',['$5$','$7$','$\\sqrt7$','$25$'],0,'$\\overrightarrow{AB}=(4;3)\\Rightarrow AB=5$.'),
-  mc('101-8','c3','Cho góc $\\alpha$ tù. Khẳng định nào đúng?',['$\\sin\\alpha<0$','$\\cos\\alpha>0$','$\\tan\\alpha<0$','$\\cot\\alpha>0$'],2,'Góc tù: $\\sin>0$, còn $\\cos,\\tan,\\cot$ đều âm.'),
-  mc('101-9','c3','Trong tam giác $ABC$, định lí côsin viết đúng là:',['$a^2=b^2+c^2+2bc\\cos A$','$a^2=b^2+c^2-2bc\\cos A$','$a^2=b^2+c^2-bc\\cos A$','$a=b^2+c^2-2bc\\cos A$'],1,'$a^2=b^2+c^2-2bc\\cos A$.'),
-  mc('101-10','c4','Cho ba điểm $A,B,C$. Đẳng thức nào đúng?',['$\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$','$\\overrightarrow{AB}+\\overrightarrow{AC}=\\overrightarrow{BC}$','$\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{BC}$','$\\overrightarrow{BA}+\\overrightarrow{BC}=\\overrightarrow{AC}$'],0,'Quy tắc ba điểm.'),
-  mc('101-11','c5','Số quy tròn của $a=15{,}348$ với độ chính xác $d=0{,}02$ là:',['$15{,}3$','$15{,}35$','$15{,}4$','$15$'],0,'$d=0{,}02<0{,}1$ nên quy tròn đến hàng phần mười: $15{,}3$.'),
-  mc('101-12','c5','Số trung vị của mẫu số liệu $4;9;3;7;6$ là:',['$6$','$4$','$7$','$9$'],0,'Sắp xếp: $3;4;6;7;9$, số giữa là $6$.')
+  mc('101-4','c2','Cặp số nào là nghiệm của bất phương trình $3x-y>4$?',['$(1;1)$','$(2;1)$','$(0;-2)$','$(1;-1)$'],1,'$(2;1)$: $6-1=5>4$ đúng.'),
+  mc('101-5','c2','Điểm nào thuộc miền nghiệm của hệ $\\begin{cases}x+y\\le6\\\\x-y\\ge1\\\\y\\ge0\\end{cases}$?',['$(3;1)$','$(2;2)$','$(0;1)$','$(5;2)$'],0,'$(3;1)$: $4\\le6$, $2\\ge1$, $1\\ge0$ đều đúng. Các điểm còn lại vi phạm ít nhất một bất phương trình.'),
+  mc('101-6','c3','Giá trị của $\\sin150^\\circ$ bằng:',['$\\frac12$','$-\\frac12$','$\\frac{\\sqrt3}2$','$-\\frac{\\sqrt3}2$'],0,'Hai góc bù nhau có sin bằng nhau: $\\sin150^\\circ=\\sin30^\\circ=\\frac12$.'),
+  mc('101-7','c3','Tam giác $ABC$ có $AB=5$, $AC=8$, $\\widehat A=60^\\circ$. Độ dài $BC$ bằng:',['$7$','$\\sqrt{89}$','$\\sqrt{129}$','$49$'],0,'$BC^2=25+64-2\\cdot5\\cdot8\\cdot\\frac12=49\\Rightarrow BC=7$.'),
+  mc('101-8','c4','Cho hình bình hành $ABCD$. Vectơ nào sau đây bằng vectơ $\\overrightarrow{AB}$?',['$\\overrightarrow{DC}$','$\\overrightarrow{CD}$','$\\overrightarrow{BA}$','$\\overrightarrow{AD}$'],0,'$AB\\parallel DC$, $AB=DC$ và cùng hướng nên $\\overrightarrow{AB}=\\overrightarrow{DC}$.'),
+  mc('101-9','c4','Cho ba điểm phân biệt $A,B,C$. Đẳng thức nào đúng?',['$\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CB}$','$\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{BC}$','$\\overrightarrow{AB}+\\overrightarrow{AC}=\\overrightarrow{BC}$','$\\overrightarrow{BA}+\\overrightarrow{BC}=\\overrightarrow{AC}$'],0,'Quy tắc hiệu: $\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CB}$.'),
+  mc('101-10','c4','Cho $A(1;5)$ và $B(7;-1)$. Tọa độ trung điểm $M$ của $AB$ là:',['$(4;2)$','$(8;4)$','$(6;-6)$','$(3;1)$'],0,'$M=\\left(\\frac{1+7}2;\\frac{5-1}2\\right)=(4;2)$.'),
+  mc('101-11','c5','Số quy tròn của $a=15{,}348$ với độ chính xác $d=0{,}02$ là:',['$15{,}3$','$15{,}35$','$15{,}4$','$15$'],0,'$d=0{,}02$ nên quy tròn đến hàng phần mười: $15{,}3$.'),
+  mc('101-12','c5','Tứ phân vị thứ nhất $Q_1$ của mẫu số liệu $2;4;5;7;8;10;12$ là:',['$4$','$5$','$4{,}5$','$3$'],0,'Trung vị là $7$. Nửa dưới $2;4;5$ có trung vị $4$ nên $Q_1=4$.')
  ],
  part2:[
-  tf('101-t1','c1','Cho $A=(-\\infty;2]$ và $B=(0;5)$. Xét tính đúng sai:',[
-   ['a) $2\\in A$.',true,'Ngoặc vuông tại $2$.'],
-   ['b) $A\\cap B=[0;2]$.',false,'$0\\notin B$ nên $A\\cap B=(0;2]$.'],
-   ['c) $A\\cup B=(-\\infty;5)$.',true,'Hợp của hai tập là $(-\\infty;5)$.'],
-   ['d) Phần bù của $A$ trong $\\mathbb{R}$ là $[2;+\\infty)$.',false,'Phần bù là $(2;+\\infty)$ vì $2\\in A$.']]),
-  tf('101-t2','c4','Trong mặt phẳng $Oxy$, cho $A(2;1)$, $B(6;4)$, $C(-1;2)$. Xét tính đúng sai:',[
-   ['a) $\\overrightarrow{AB}=(4;3)$.',true,'$(6-2;4-1)=(4;3)$.'],
-   ['b) $AB=5$.',true,'$\\sqrt{4^2+3^2}=5$.'],
-   ['c) Tam giác $ABC$ vuông tại $A$.',false,'$\\overrightarrow{AC}=(-3;1)$, $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-12+3=-9\\ne0$.'],
-   ['d) Trọng tâm $G$ của tam giác $ABC$ là $G(3;3)$.',false,'$G=\\left(\\frac73;\\frac73\\right)$.']]),
-  tf('101-t3','c3','Cho tam giác $ABC$ có $AB=3$, $AC=4$, $\\widehat{BAC}=60^\\circ$. Xét tính đúng sai:',[
-   ['a) $\\cos\\widehat{BAC}=\\frac{\\sqrt3}{2}$.',false,'$\\cos60^\\circ=\\frac12$.'],
-   ['b) $BC=\\sqrt{13}$.',true,'$BC^2=9+16-12=13$.'],
-   ['c) Diện tích tam giác $ABC$ bằng $6$.',false,'$S=\\frac12\\cdot3\\cdot4\\cdot\\sin60^\\circ=3\\sqrt3$.'],
-   ['d) $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=6$.',true,'$3\\cdot4\\cdot\\cos60^\\circ=6$.']])
+  tf('101-13','c4','Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(1;2)$, $B(4;6)$, $C(-2;1)$. Xét tính đúng sai:',[
+   ['a) $\\overrightarrow{AB}=(3;4)$ và $|\\overrightarrow{AB}|=5$.',true,'$(4-1;6-2)=(3;4)$, $\\sqrt{9+16}=5$.'],
+   ['b) Trọng tâm $G$ của tam giác $ABC$ là $G(2;3)$.',false,'$G=\\left(\\frac{1+4-2}3;\\frac{2+6+1}3\\right)=(1;3)$.'],
+   ['c) $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=13$.',false,'$\\overrightarrow{AC}=(-3;-1)$ nên $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-9-4=-13$.'],
+   ['d) Điểm $M$ thỏa $\\overrightarrow{AM}=2\\overrightarrow{BC}$ có tọa độ $(-11;-8)$.',true,'$\\overrightarrow{BC}=(-6;-5)$ nên $\\overrightarrow{AM}=(-12;-10)\\Rightarrow M(-11;-8)$.']]),
+  tf('101-14','c5','Điểm kiểm tra của 8 học sinh: $3;5;6;6;7;8;9;16$. Xét tính đúng sai:',[
+   ['a) Khoảng biến thiên $R=13$.',true,'$16-3=13$.'],
+   ['b) Khoảng tứ phân vị $\\Delta_Q=4$.',false,'$Q_1=5{,}5$, $Q_3=8{,}5$ nên $\\Delta_Q=3$.'],
+   ['c) Phương sai $s^2=13{,}25$.',true,'$\\bar x=7{,}5$; $s^2=\\frac{106}{8}=13{,}25$.'],
+   ['d) Giá trị $16$ là giá trị bất thường của mẫu số liệu.',true,'$Q_3+1{,}5\\Delta_Q=13<16$.']]),
+  tf('101-15','c3','Để đo khoảng cách giữa hai điểm $A$, $B$ nằm hai bên một hồ nước, người ta chọn điểm $C$ và đo được $CA=60\\text{ m}$, $CB=80\\text{ m}$, $\\widehat{ACB}=60^\\circ$. Xét tính đúng sai:',[
+   ['a) $AB^2=CA^2+CB^2-2\\cdot CA\\cdot CB\\cdot\\cos C$.',true,'Đúng định lí côsin.'],
+   ['b) $AB=100\\text{ m}$.',false,'$AB^2=3600+6400-4800=5200$, $AB\\approx72{,}1\\text{ m}$.'],
+   ['c) Khoảng cách $AB$ xấp xỉ $72{,}1\\text{ m}$.',true,'$\\sqrt{5200}\\approx72{,}1$.'],
+   ['d) Diện tích tam giác $ABC$ lớn hơn $2100\\text{ m}^2$.',false,'$S=\\frac12\\cdot60\\cdot80\\cdot\\sin60^\\circ=1200\\sqrt3\\approx2078{,}5<2100$.']])
  ],
  part3:[
-  sa('101-s1','c2','Tìm giá trị lớn nhất của $F(x;y)=2x+3y$ trên miền nghiệm của hệ $\\begin{cases}x\\ge0\\\\y\\ge0\\\\x\\le4\\\\x+y\\le6\\end{cases}$.','18','Các đỉnh $(0;0),(4;0),(4;2),(0;6)$ cho $F=0,8,14,18$. Lớn nhất là $18$.'),
-  sa('101-s2','c5','Tính số trung bình cộng của mẫu số liệu $5;7;8;10;15$.','9','$\\bar x=\\frac{45}{5}=9$.')
+  sa('101-16','c4','Hai lực $\\vec F_1$, $\\vec F_2$ cùng tác động lên một vật, có độ lớn lần lượt $30\\text{ N}$ và $40\\text{ N}$, hai lực vuông góc với nhau. Tính độ lớn hợp lực (đơn vị N).','50','$|\\vec F|=\\sqrt{30^2+40^2}=50$.'),
+  sa('101-17','c5','Số bàn thắng của một đội bóng trong 20 trận: $0$ bàn (3 trận), $1$ bàn (5 trận), $2$ bàn (6 trận), $3$ bàn (4 trận), $4$ bàn (2 trận). Tính số bàn thắng trung bình mỗi trận.','1.85','$\\bar x=\\frac{0\\cdot3+1\\cdot5+2\\cdot6+3\\cdot4+4\\cdot2}{20}=\\frac{37}{20}=1{,}85$.')
  ]},
 
-'102':{code:'102',label:'Mã đề 102 (Hệ thức lượng & Vectơ)',
+'102':{code:'102',label:'Đề theo ma trận',
  part1:[
-  mc('102-1','c1','Phủ định của mệnh đề "$\\forall x\\in\\mathbb{R},\\ x^2+1>0$" là:',['$\\exists x\\in\\mathbb{R},\\ x^2+1\\le0$','$\\exists x\\in\\mathbb{R},\\ x^2+1<0$','$\\forall x\\in\\mathbb{R},\\ x^2+1\\le0$','$\\exists x\\in\\mathbb{R},\\ x^2+1>0$'],0,'Đổi $\\forall$ thành $\\exists$, $>$ thành $\\le$.'),
-  mc('102-2','c1','Tập hợp $X=\\{a;b;c;d\\}$ có bao nhiêu tập con?',['$16$','$8$','$15$','$12$'],0,'$2^4=16$.'),
-  mc('102-3','c1','Cho $A=\\{1;2;3;4;5\\}$ và $B=\\{4;5;6;7\\}$. Tập $A\\setminus B$ là:',['$\\{1;2;3\\}$','$\\{4;5\\}$','$\\{6;7\\}$','$\\{1;2;3;6;7\\}$'],0,'Các phần tử thuộc $A$ mà không thuộc $B$.'),
-  mc('102-4','c2','Điểm $O(0;0)$ thuộc miền nghiệm của bất phương trình nào?',['$x+3y-2>0$','$2x-y+1<0$','$3x+2y-4<0$','$x-y\\ge1$'],2,'$-4<0$ đúng.'),
-  mc('102-5','c2','Miền nghiệm của $x-2y<0$ KHÔNG chứa điểm nào sau đây?',['$(0;1)$','$(1;1)$','$(2;0)$','$(-1;1)$'],2,'$(2;0)$: $2<0$ sai.'),
-  mc('102-6','c3','Tam giác $ABC$ có $\\widehat A=45^\\circ$ và $BC=6\\sqrt2$. Bán kính đường tròn ngoại tiếp $R$ bằng:',['$6$','$12$','$6\\sqrt2$','$3$'],0,'$2R=\\frac{6\\sqrt2}{\\sin45^\\circ}=12\\Rightarrow R=6$.'),
-  mc('102-7','c3','Tam giác $ABC$ có $a=13$, $b=14$, $c=15$. Giá trị $\\cos A$ bằng:',['$\\frac35$','$\\frac45$','$\\frac5{13}$','$\\frac9{13}$'],0,'$\\cos A=\\frac{196+225-169}{420}=\\frac35$.'),
-  mc('102-8','c4','Cho hình bình hành $ABCD$. Vectơ $\\overrightarrow{AB}+\\overrightarrow{AD}$ bằng:',['$\\overrightarrow{AC}$','$\\overrightarrow{BD}$','$\\overrightarrow{CA}$','$\\overrightarrow{DB}$'],0,'Quy tắc hình bình hành.'),
-  mc('102-9','c4','Cho $I$ là trung điểm của $AB$. Đẳng thức nào đúng?',['$\\overrightarrow{IA}+\\overrightarrow{IB}=\\overrightarrow0$','$\\overrightarrow{IA}=\\overrightarrow{IB}$','$\\overrightarrow{AI}+\\overrightarrow{BI}=\\overrightarrow{AB}$','$\\overrightarrow{AB}=2\\overrightarrow{IA}$'],0,'$\\overrightarrow{IA}$ và $\\overrightarrow{IB}$ đối nhau.'),
-  mc('102-10','c4','Cho $\\vec u=(5;-2)$, $\\vec v=(-1;6)$. Tọa độ của $\\vec u+\\vec v$ là:',['$(4;4)$','$(6;-8)$','$(4;-4)$','$(5;-12)$'],0,'$(5-1;-2+6)=(4;4)$.'),
-  mc('102-11','c5','Khoảng biến thiên của mẫu số liệu $8;14;19;22;31$ là:',['$23$','$22$','$31$','$11$'],0,'$31-8=23$.'),
+  mc('102-1','c1','Mệnh đề nào sau đây đúng?',['$15$ chia hết cho $3$.','$9$ là số nguyên tố.','$\\sqrt2$ là số hữu tỉ.','$2+3=6$.'],0,'$15=3\\cdot5$ nên chia hết cho $3$.'),
+  mc('102-2','c1','Cho $A=\\{1;3;5;7\\}$. Khẳng định nào sau đây đúng?',['$\\{3;5\\}\\subset A$','$2\\in A$','$\\{1;2\\}\\subset A$','$7\\notin A$'],0,'Mọi phần tử của $\\{3;5\\}$ đều thuộc $A$.'),
+  mc('102-3','c1','Cho $A=(-\\infty;3]$ và $B=(-1;5)$. Tập $A\\cup B$ là:',['$(-\\infty;5)$','$(-1;3]$','$(-\\infty;5]$','$(-\\infty;-1]$'],0,'Hợp của hai tập là $(-\\infty;5)$.'),
+  mc('102-4','c2','Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?',['$2x-3y\\le5$','$x^2+y>1$','$xy<4$','$\\frac1x+y\\ge0$'],0,'Dạng $ax+by\\le c$ với $a,b$ không đồng thời bằng $0$.'),
+  mc('102-5','c2','Điểm nào thuộc miền nghiệm của hệ $\\begin{cases}x\\ge0\\\\y\\ge0\\\\2x+y\\le8\\end{cases}$?',['$(3;2)$','$(4;1)$','$(-1;3)$','$(2;5)$'],0,'$(3;2)$: $x,y\\ge0$ và $2\\cdot3+2=8\\le8$ đúng.'),
+  mc('102-6','c3','Cho $\\sin\\alpha=\\frac13$. Giá trị $\\sin(180^\\circ-\\alpha)$ bằng:',['$\\frac13$','$-\\frac13$','$\\frac{2\\sqrt2}3$','$-\\frac{2\\sqrt2}3$'],0,'Hai góc bù nhau có sin bằng nhau.'),
+  mc('102-7','c3','Tam giác $ABC$ có $\\widehat A=45^\\circ$ và $BC=6\\sqrt2$. Bán kính đường tròn ngoại tiếp $R$ bằng:',['$6$','$12$','$6\\sqrt2$','$3$'],0,'$2R=\\frac{6\\sqrt2}{\\sin45^\\circ}=12\\Rightarrow R=6$.'),
+  mc('102-8','c4','Cho tam giác $ABC$, $M$, $N$ lần lượt là trung điểm của $AB$, $AC$. Vectơ nào cùng hướng với $\\overrightarrow{BC}$?',['$\\overrightarrow{MN}$','$\\overrightarrow{NM}$','$\\overrightarrow{AM}$','$\\overrightarrow{CB}$'],0,'$MN\\parallel BC$ và $\\overrightarrow{MN}=\\frac12\\overrightarrow{BC}$.'),
+  mc('102-9','c4','Cho hình bình hành $ABCD$. Vectơ $\\overrightarrow{AB}+\\overrightarrow{AD}$ bằng:',['$\\overrightarrow{AC}$','$\\overrightarrow{BD}$','$\\overrightarrow{CA}$','$\\overrightarrow{DB}$'],0,'Quy tắc hình bình hành.'),
+  mc('102-10','c4','Cho $\\vec u=(5;-2)$ và $\\vec v=(-1;6)$. Tọa độ của $\\vec u+\\vec v$ là:',['$(4;4)$','$(6;-8)$','$(4;-4)$','$(5;-12)$'],0,'$(5-1;-2+6)=(4;4)$.'),
+  mc('102-11','c5','Số quy tròn của $a=4{,}2561$ với độ chính xác $d=0{,}003$ là:',['$4{,}26$','$4{,}256$','$4{,}3$','$4{,}25$'],0,'$d=0{,}003$ nên quy tròn đến hàng phần trăm: $4{,}26$.'),
   mc('102-12','c5','Mốt của mẫu số liệu $4;7;5;7;8;7;9$ là:',['$7$','$5$','$8$','$9$'],0,'$7$ xuất hiện $3$ lần, nhiều nhất.')
  ],
  part2:[
-  tf('102-t1','c4','Trong mặt phẳng $Oxy$, cho $A(1;2)$, $B(4;6)$, $C(5;-1)$. Xét tính đúng sai:',[
-   ['a) $\\overrightarrow{AB}=(3;4)$.',true,'$(4-1;6-2)=(3;4)$.'],
-   ['b) $AB=7$.',false,'$AB=\\sqrt{9+16}=5$.'],
-   ['c) $\\overrightarrow{AC}=(4;-3)$.',true,'$(5-1;-1-2)=(4;-3)$.'],
-   ['d) Tam giác $ABC$ vuông tại $A$.',true,'$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=12-12=0$.']]),
-  tf('102-t2','c2','Cho hệ $\\begin{cases}x+y\\le5\\\\x\\ge1\\\\y\\ge0\\end{cases}$. Xét tính đúng sai:',[
-   ['a) Điểm $M(2;2)$ thuộc miền nghiệm.',true,'Thỏa cả ba bất phương trình.'],
-   ['b) Điểm $N(0;3)$ thuộc miền nghiệm.',false,'Vi phạm $x\\ge1$.'],
-   ['c) Miền nghiệm là một tam giác.',true,'Đỉnh $(1;0),(5;0),(1;4)$.'],
-   ['d) Giá trị nhỏ nhất của $x+y$ trên miền nghiệm bằng $0$.',false,'$x\\ge1,y\\ge0$ nên $x+y\\ge1$.']]),
-  tf('102-t3','c1','Lớp 10A có 40 học sinh: 25 em thích Toán, 20 em thích Văn, 10 em thích cả hai môn. Xét tính đúng sai:',[
-   ['a) Số em chỉ thích Toán là 15.',true,'$25-10=15$.'],
-   ['b) Số em chỉ thích Văn là 15.',false,'$20-10=10$.'],
-   ['c) Số em thích ít nhất một môn là 45.',false,'$25+20-10=35$.'],
-   ['d) Có 5 em không thích môn nào.',true,'$40-35=5$.']])
+  tf('102-13','c4','Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(0;1)$, $B(4;5)$, $C(2;0)$. Xét tính đúng sai:',[
+   ['a) $\\overrightarrow{AB}=(4;4)$.',true,'$(4-0;5-1)=(4;4)$.'],
+   ['b) Trọng tâm $G$ của tam giác $ABC$ là $G(2;2)$.',true,'$G=\\left(\\frac{0+4+2}3;\\frac{1+5+0}3\\right)=(2;2)$.'],
+   ['c) $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-4$.',false,'$\\overrightarrow{AC}=(2;-1)$ nên $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=8-4=4$.'],
+   ['d) Điểm $M$ thỏa $\\overrightarrow{MB}=\\overrightarrow{AC}$ có tọa độ $(2;6)$.',true,'$M=B-\\overrightarrow{AC}=(4-2;5+1)=(2;6)$.']]),
+  tf('102-14','c5','Chiều cao (cm) của 7 học sinh: $150;152;155;158;160;163;182$. Xét tính đúng sai:',[
+   ['a) Khoảng biến thiên $R=32$.',true,'$182-150=32$.'],
+   ['b) Khoảng tứ phân vị $\\Delta_Q=13$.',false,'$Q_1=152$, $Q_3=163$ nên $\\Delta_Q=11$.'],
+   ['c) Phương sai $s^2=98$.',true,'$\\bar x=160$; $s^2=\\frac{686}7=98$.'],
+   ['d) Mẫu số liệu không có giá trị bất thường.',false,'$Q_3+1{,}5\\Delta_Q=179{,}5<182$ nên $182$ là giá trị bất thường.']]),
+  tf('102-15','c3','Để đo chiều cao tháp $CD$, người ta chọn hai điểm $A$, $B$ thẳng hàng với chân tháp $C$ ($B$ nằm giữa $A$ và $C$), $AB=24\\text{ m}$, góc nhìn đỉnh $D$ tại $A$ là $30^\\circ$ và tại $B$ là $60^\\circ$. Xét tính đúng sai:',[
+   ['a) Trong tam giác $ABD$: $BD^2=AB^2+AD^2-2\\cdot AB\\cdot AD\\cdot\\cos A$.',true,'$BD$ đối diện góc $A$, đúng định lí côsin.'],
+   ['b) $\\widehat{ADB}=60^\\circ$.',false,'$\\widehat{ABD}=120^\\circ$ nên $\\widehat{ADB}=180^\\circ-30^\\circ-120^\\circ=30^\\circ$.'],
+   ['c) $BD=24\\text{ m}$.',true,'Tam giác $ABD$ cân tại $B$ (góc $A=$ góc $D=30^\\circ$).'],
+   ['d) Chiều cao tháp $CD=24\\text{ m}$.',false,'$CD=BD\\sin60^\\circ=12\\sqrt3\\approx20{,}8\\text{ m}$.']])
  ],
  part3:[
-  sa('102-s1','c3','Cho tam giác $ABC$ có $b=3$, $c=5$ và $\\widehat A=120^\\circ$. Tính độ dài cạnh $a$.','7','$a^2=9+25-2\\cdot3\\cdot5\\cdot\\cos120^\\circ=34+15=49\\Rightarrow a=7$.'),
-  sa('102-s2','c5','Tính phương sai của mẫu số liệu $4;7;7;9;13$.','8.8','$\\bar x=8$; $s^2=\\frac{16+1+1+1+25}{5}=8{,}8$.')
+  sa('102-16','c4','Hai lực $\\vec F_1$, $\\vec F_2$ có độ lớn lần lượt $6\\text{ N}$ và $10\\text{ N}$, hợp với nhau một góc $60^\\circ$ và cùng tác động lên một vật. Tính độ lớn hợp lực (đơn vị N).','14','$|\\vec F|^2=36+100+2\\cdot6\\cdot10\\cdot\\cos60^\\circ=196\\Rightarrow|\\vec F|=14$.'),
+  sa('102-17','c5','Điểm bắn của một vận động viên trong 20 lần: $7$ điểm (4 lần), $8$ điểm (6 lần), $9$ điểm (7 lần), $10$ điểm (3 lần). Tính trung vị của mẫu số liệu.','8.5','Giá trị thứ $10$ là $8$, thứ $11$ là $9$ nên trung vị là $\\frac{8+9}2=8{,}5$.')
  ]}
 };
-
-/* ===== 5. CỦNG CỐ THEO CHƯƠNG ===== */
-const PRAC={
- c1:[mc('','c1','Phủ định của "$\\exists x\\in\\mathbb{R},\\ x^2-3x+2=0$" là:',['$\\forall x\\in\\mathbb{R},\\ x^2-3x+2\\ne0$','$\\exists x\\in\\mathbb{R},\\ x^2-3x+2\\ne0$','$\\forall x\\in\\mathbb{R},\\ x^2-3x+2>0$','$\\forall x\\in\\mathbb{R},\\ x^2-3x+2=0$'],0,'Đổi $\\exists\\to\\forall$ và $=\\to\\ne$.'),
-     mc('','c1','Cho $A=[0;4]$ và $B=(2;6)$. Tập $B\\setminus A$ là:',['$(4;6)$','$[4;6)$','$[0;2]$','$[0;2)$'],0,'Bỏ đoạn $[0;4]$ khỏi $(2;6)$ còn $(4;6)$.')],
- c2:[mc('','c2','Điểm nào thuộc miền nghiệm của $2x+3y-6<0$?',['$(1;1)$','$(2;2)$','$(3;0)$','$(0;2)$'],0,'$2+3-6=-1<0$.'),
-     mc('','c2','Giá trị nhỏ nhất của $F=2x+5y$ với $x\\ge1$, $y\\ge2$ là:',['$12$','$7$','$9$','$10$'],0,'$F\\ge2\\cdot1+5\\cdot2=12$.')],
- c3:[mc('','c3','Cho $\\sin\\alpha=\\frac35$ với $90^\\circ<\\alpha<180^\\circ$. Tính $\\cos\\alpha$:',['$-\\frac45$','$\\frac45$','$-\\frac34$','$\\frac34$'],0,'$\\cos^2\\alpha=\\frac{16}{25}$, góc tù nên $\\cos\\alpha=-\\frac45$.'),
-     mc('','c3','Tam giác $ABC$ có $a=7$, $b=5$, $c=8$. Số đo góc $A$ là:',['$60^\\circ$','$30^\\circ$','$120^\\circ$','$45^\\circ$'],0,'$\\cos A=\\frac{25+64-49}{80}=\\frac12$.'),
-     mc('','c3','Tam giác $ABC$ có $AB=4$, $AC=6$, $\\widehat A=120^\\circ$. Diện tích là:',['$6\\sqrt3$','$12\\sqrt3$','$12$','$6$'],0,'$S=\\frac12\\cdot4\\cdot6\\cdot\\sin120^\\circ=6\\sqrt3$.')],
- c4:[mc('','c4','Cho $A(3;-2)$, $B(-1;4)$. Độ dài $AB$ là:',['$2\\sqrt{13}$','$\\sqrt{26}$','$10$','$2\\sqrt5$'],0,'$\\overrightarrow{AB}=(-4;6)\\Rightarrow AB=\\sqrt{52}$.'),
-     mc('','c4','Cho $\\vec u=(2;5)$, $\\vec v=(-4;k)$. Hai vectơ cùng phương khi $k$ bằng:',['$-10$','$10$','$-\\frac85$','$\\frac85$'],0,'$\\frac{-4}{2}=\\frac k5\\Rightarrow k=-10$.')],
- c5:[mc('','c5','Phương sai của mẫu $2;4;6;8;10$ bằng:',['$8$','$2\\sqrt2$','$6$','$4$'],0,'$\\bar x=6$, $s^2=\\frac{40}{5}=8$.'),
-     mc('','c5','Đại lượng nào ít bị ảnh hưởng bởi giá trị ngoại lệ?',['Số trung vị','Số trung bình','Khoảng biến thiên','Phương sai'],0,'Trung vị chỉ phụ thuộc vị trí giữa.')]
-};
-
-/* ===== 6. TỰ LUẬN ===== */
-const ESSAY=[
- {id:'e1',chap:'c1',title:'Bài 1. Cho $A=[m-1;m+2]$ và $B=(-1;4]$. Tìm $m$ để $A\\subset B$.',
-  hint:['Cần $m-1>-1$ (vì $-1\\notin B$) và $m+2\\le4$.','Giải hệ hai bất phương trình rồi lấy giao nghiệm.'],
-  sol:'$$\\begin{cases}m-1>-1\\\\m+2\\le4\\end{cases}\\Leftrightarrow\\begin{cases}m>0\\\\m\\le2\\end{cases}$$Vậy <b>$0<m\\le2$</b>. <i>(Bẫy: lấy $m-1\\ge-1$ sẽ nhận nhầm $m=0$.)</i>'},
- {id:'e2',chap:'c2',title:'Bài 2. Hộ nông dân có $7\\text{ ha}$ trồng đậu và cà. Đậu: $20$ công, thu $3$ triệu/ha. Cà: $30$ công, thu $4$ triệu/ha. Tổng công không quá $180$. Trồng mỗi loại bao nhiêu ha để thu nhiều nhất?',
-  hint:['Gọi $x,y$ là diện tích đậu, cà. Lập hệ: $x+y\\le7$, $2x+3y\\le18$, $x,y\\ge0$.','Tìm các đỉnh miền nghiệm, tính $F=3x+4y$ tại từng đỉnh.'],
-  sol:'Các đỉnh: $O(0;0)$, $A(7;0)$, $B(3;4)$, $C(0;6)$. $F=0;\\,21;\\,25;\\,24$. Vậy trồng <b>$3\\text{ ha}$ đậu, $4\\text{ ha}$ cà</b>, thu tối đa $25$ triệu.'},
- {id:'e3',chap:'c3',title:'Bài 3. Tam giác $ABC$ có $AB=5$, $AC=8$, $\\widehat A=60^\\circ$. Tính $BC$, diện tích $S$ và bán kính đường tròn ngoại tiếp $R$.',
-  hint:['Dùng định lí côsin tính $BC$.','$S=\\frac12bc\\sin A$.','$R=\\frac{a}{2\\sin A}$.'],
-  sol:'$BC^2=25+64-2\\cdot5\\cdot8\\cos60^\\circ=49\\Rightarrow BC=7$.<br>$S=\\frac12\\cdot5\\cdot8\\cdot\\frac{\\sqrt3}2=10\\sqrt3$.<br>$R=\\frac7{2\\sin60^\\circ}=\\frac{7\\sqrt3}3$.'},
- {id:'e4',chap:'c4',title:'Bài 4. Cho tam giác $ABC$ đều cạnh $a$. $M$ là trung điểm $BC$, $N$ thỏa $\\overrightarrow{AN}=\\frac13\\overrightarrow{AB}$.<br>a) Biểu diễn $\\overrightarrow{AM}$, $\\overrightarrow{CN}$ theo $\\overrightarrow{AB}$, $\\overrightarrow{AC}$.<br>b) Tính $\\overrightarrow{AM}\\cdot\\overrightarrow{CN}$ theo $a$.',
-  hint:['$\\overrightarrow{AM}=\\frac12(\\overrightarrow{AB}+\\overrightarrow{AC})$; $\\overrightarrow{CN}=\\overrightarrow{AN}-\\overrightarrow{AC}$.','Dùng $\\overrightarrow{AB}^2=\\overrightarrow{AC}^2=a^2$ và $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\frac{a^2}2$.'],
-  sol:'a) $\\overrightarrow{AM}=\\frac12\\overrightarrow{AB}+\\frac12\\overrightarrow{AC}$; $\\overrightarrow{CN}=\\frac13\\overrightarrow{AB}-\\overrightarrow{AC}$.<br>b) $$\\overrightarrow{AM}\\cdot\\overrightarrow{CN}=\\frac12\\left(\\frac13a^2-\\frac23\\cdot\\frac{a^2}2-a^2\\right)=-\\frac{a^2}2.$$'},
- {id:'e5',chap:'c5',title:'Bài 5. Điểm Toán của 10 học sinh: $5;6;7;7;8;8;8;9;9;10$. Tìm số trung bình, trung vị, tứ phân vị và khoảng tứ phân vị.',
-  hint:['Dãy đã sắp xếp. $n=10$ chẵn nên trung vị là trung bình cộng hai số giữa.','Chia dãy thành hai nửa $5$ số để tìm $Q_1$, $Q_3$.'],
-  sol:'$\\bar x=\\frac{77}{10}=7{,}7$; $Q_2=\\frac{8+8}2=8$; $Q_1=7$ (nửa trái $5;6;7;7;8$); $Q_3=9$ (nửa phải $8;8;9;9;10$); $\\Delta_Q=9-7=2$.'}
-];
 
 /* ===== 7. TIỆN ÍCH ===== */
 const L=['A','B','C','D'];
