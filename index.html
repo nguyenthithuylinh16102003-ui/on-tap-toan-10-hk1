@@ -101,12 +101,82 @@ const mc=(id,chap,q,opts,ans,exp)=>({id,chap,q,opts,ans,exp});
 const tf=(id,chap,stem,items)=>({id,chap,stem,items:items.map(([text,ans,exp])=>({text,ans,exp}))});
 const sa=(id,chap,q,ans,exp)=>({id,chap,q,ans,exp});
 
-/* ===== 4. ĐỀ THI =====
- DÁN CÁC KHỐI ĐỀ VÀO ĐÚNG CHỖ BÊN DƯỚI:
- (1) Khối "'101':{...},'102':{...}" lấy từ tin nhắn "viết lại cả hai đề" (bỏ dòng "const EXAMS={" và dấu "};" cuối);
- (2) Khối "'103'...,'104'...,'105'..." lấy từ tin nhắn "3 đề nữa" (dòng đầu là dấu phẩy, giữ nguyên).
- Ví dụ kết quả: const EXAMS={ '101':{...}, '102':{...}, '103':{...}, '104':{...}, '105':{...} }; */
+/* ===== 4. NGÂN HÀNG ĐỀ THI (5 MÃ ĐỀ) ===== */
 const EXAMS={
+
+'101':{code:'101',label:'Đề theo ma trận',
+ part1:[
+  mc('101-1','c1','Câu nào sau đây là một mệnh đề?',['$7$ là số nguyên tố.','$x+2>5$.','Hôm nay trời đẹp quá!','Bạn có đi học không?'],0,'"$7$ là số nguyên tố" là khẳng định có thể xác định đúng/sai.'),
+  mc('101-2','c1','Cho $A=\\{x\\in\\mathbb{N}\\mid x<5\\}$. Khẳng định nào sau đây đúng?',['$0\\in A$','$5\\in A$','$\\{1;5\\}\\subset A$','$-1\\in A$'],0,'$A=\\{0;1;2;3;4\\}$ nên $0\\in A$.'),
+  mc('101-3','c1','Cho $A=[-3;4)$ và $B=(1;6]$. Tập $A\\cap B$ là:',['$(1;4)$','$[-3;6]$','$[1;4)$','$(1;4]$'],0,'Giao của hai tập là $(1;4)$.'),\
+  mc('101-4','c2','Cặp số nào là nghiệm của bất phương trình $3x-y>4$?',['$(1;1)$','$(2;1)$','$(0;-2)$','$(1;-1)$'],1,'$(2;1)$: $6-1=5>4$ đúng.'),
+  mc('101-5','c2','Điểm nào thuộc miền nghiệm của hệ $\\begin{cases}x+y\\le6\\\\x-y\\ge1\\\\y\\ge0\\end{cases}$?',['$(3;1)$','$(2;2)$','$(0;1)$','$(5;2)$'],0,'$(3;1)$: $4\\le6$, $2\\ge1$, $1\\ge0$ đều đúng. Các điểm còn lại vi phạm ít nhất một bất phương trình.'),
+  mc('101-6','c3','Giá trị của $\\sin150^\\circ$ bằng:',['$\\frac12$','$-\\frac12$','$\\frac{\\sqrt3}2$','$-\\frac{\\sqrt3}2$'],0,'Hai góc bù nhau có sin bằng nhau: $\\sin150^\\circ=\\sin30^\\circ=\\frac12$.'),
+  mc('101-7','c3','Tam giác $ABC$ có $AB=5$, $AC=8$, $\\widehat A=60^\\circ$. Độ dài $BC$ bằng:',['$7$','$\\sqrt{89}$','$\\sqrt{129}$','$49$'],0,'$BC^2=25+64-2\\cdot5\\cdot8\\cdot\\frac12=49\\Rightarrow BC=7$.'),
+  mc('101-8','c4','Cho hình bình hành $ABCD$. Vectơ nào sau đây bằng vectơ $\\overrightarrow{AB}$?',['$\\overrightarrow{DC}$','$\\overrightarrow{CD}$','$\\overrightarrow{BA}$','$\\overrightarrow{AD}$'],0,'$AB\\parallel DC$, $AB=DC$ và cùng hướng nên $\\overrightarrow{AB}=\\overrightarrow{DC}$.'),
+  mc('101-9','c4','Cho ba điểm phân biệt $A,B,C$. Đẳng thức nào đúng?',['$\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CB}$','$\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{BC}$','$\\overrightarrow{AB}+\\overrightarrow{AC}=\\overrightarrow{BC}$','$\\overrightarrow{BA}+\\overrightarrow{BC}=\\overrightarrow{AC}$'],0,'Quy tắc hiệu: $\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CB}$.'),
+  mc('101-10','c4','Cho $A(1;5)$ và $B(7;-1)$. Tọa độ trung điểm $M$ của $AB$ là:',['$(4;2)$','$(8;4)$','$(6;-6)$','$(3;1)$'],0,'$M=\\left(\\frac{1+7}2;\\frac{5-1}2\\right)=(4;2)$.'),
+  mc('101-11','c5','Số quy tròn của $a=15{,}348$ với độ chính xác $d=0{,}02$ là:',['$15{,}3$','$15{,}35$','$15{,}4$','$15$'],0,'$d=0{,}02$ nên quy tròn đến hàng phần mười: $15{,}3$.'),
+  mc('101-12','c5','Tứ phân vị thứ nhất $Q_1$ của mẫu số liệu $2;4;5;7;8;10;12$ là:',['$4$','$5$','$4{,}5$','$3$'],0,'Trung vị là $7$. Nửa dưới $2;4;5$ có trung vị $4$ nên $Q_1=4$.')
+ ],
+ part2:[
+  tf('101-13','c4','Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(1;2)$, $B(4;6)$, $C(-2;1)$. Xét tính đúng sai:',[
+   ['a) $\\overrightarrow{AB}=(3;4)$ và $|\\overrightarrow{AB}|=5$.',true,'$(4-1;6-2)=(3;4)$, $\\sqrt{9+16}=5$.'],
+   ['b) Trọng tâm $G$ của tam giác $ABC$ là $G(2;3)$.',false,'$G=\\left(\\frac{1+4-2}3;\\frac{2+6+1}3\\right)=(1;3)$.'],
+   ['c) $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=13$.',false,'$\\overrightarrow{AC}=(-3;-1)$ nên $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-9-4=-13$.'],
+   ['d) Điểm $M$ thỏa $\\overrightarrow{AM}=2\\overrightarrow{BC}$ có tọa độ $(-11;-8)$.',true,'$\\overrightarrow{BC}=(-6;-5)$ nên $\\overrightarrow{AM}=(-12;-10)\\Rightarrow M(-11;-8)$.']]),
+  tf('101-14','c5','Điểm kiểm tra của 8 học sinh: $3;5;6;6;7;8;9;16$. Xét tính đúng sai:',[
+   ['a) Khoảng biến thiên $R=13$.',true,'$16-3=13$.'],
+   ['b) Khoảng tứ phân vị $\\Delta_Q=4$.',false,'$Q_1=5{,}5$, $Q_3=8{,}5$ nên $\\Delta_Q=3$.'],
+   ['c) Phương sai $s^2=13{,}25$.',true,'$\\bar x=7{,}5$; $s^2=\\frac{106}{8}=13{,}25$.'],
+   ['d) Giá trị $16$ là giá trị bất thường của mẫu số liệu.',true,'$Q_3+1{,}5\\Delta_Q=13<16$.']]),
+  tf('101-15','c3','Để đo khoảng cách giữa hai điểm $A$, $B$ nằm hai bên một hồ nước, người ta chọn điểm $C$ và đo được $CA=60\\text{ m}$, $CB=80\\text{ m}$, $\\widehat{ACB}=60^\\circ$. Xét tính đúng sai:',[
+   ['a) $AB^2=CA^2+CB^2-2\\cdot CA\\cdot CB\\cdot\\cos C$.',true,'Đúng định lí côsin.'],
+   ['b) $AB=100\\text{ m}$.',false,'$AB^2=3600+6400-4800=5200$, $AB\\approx72{,}1\\text{ m}$.'],
+   ['c) Khoảng cách $AB$ xấp xỉ $72{,}1\\text{ m}$.',true,'$\\sqrt{5200}\\approx72{,}1$.'],
+   ['d) Diện tích tam giác $ABC$ lớn hơn $2100\\text{ m}^2$.',false,'$S=\\frac12\\cdot60\\cdot80\\cdot\\sin60^\\circ=1200\\sqrt3\\approx2078{,}5<2100$.']])
+ ],
+ part3:[
+  sa('101-16','c4','Hai lực $\\vec F_1$, $\\vec F_2$ cùng tác động lên một vật, có độ lớn lần lượt $30\\text{ N}$ và $40\\text{ N}$, hai lực vuông góc với nhau. Tính độ lớn hợp lực (đơn vị N).','50','$|\\vec F|=\\sqrt{30^2+40^2}=50$.'),
+  sa('101-17','c5','Số bàn thắng của một đội bóng trong 20 trận: $0$ bàn (3 trận), $1$ bàn (5 trận), $2$ bàn (6 trận), $3$ bàn (4 trận), $4$ bàn (2 trận). Tính số bàn thắng trung bình mỗi trận.','1.85','$\\bar x=\\frac{0\\cdot3+1\\cdot5+2\\cdot6+3\\cdot4+4\\cdot2}{20}=\\frac{37}{20}=1{,}85$.')
+ ]},
+
+'102':{code:'102',label:'Đề theo ma trận',
+ part1:[
+  mc('102-1','c1','Mệnh đề nào sau đây đúng?',['$15$ chia hết cho $3$.','$9$ là số nguyên tố.','$\\sqrt2$ là số hữu tỉ.','$2+3=6$.'],0,'$15=3\\cdot5$ nên chia hết cho $3$.'),
+  mc('102-2','c1','Cho $A=\\{1;3;5;7\\}$. Khẳng định nào sau đây đúng?',['$\\{3;5\\}\\subset A$','$2\\in A$','$\\{1;2\\}\\subset A$','$7\\notin A$'],0,'Mọi phần tử của $\\{3;5\\}$ đều thuộc $A$.'),
+  mc('102-3','c1','Cho $A=(-\\infty;3]$ và $B=(-1;5)$. Tập $A\\cup B$ là:',['$(-\\infty;5)$','$(-1;3]$','$(-\\infty;5]$','$(-\\infty;-1]$'],0,'Hợp của hai tập là $(-\\infty;5)$.'),
+  mc('102-4','c2','Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?',['$2x-3y\\le5$','$x^2+y>1$','$xy<4$','$\\frac1x+y\\ge0$'],0,'Dạng $ax+by\\le c$ với $a,b$ không đồng thời bằng $0$.'),
+  mc('102-5','c2','Điểm nào thuộc miền nghiệm của hệ $\\begin{cases}x\\ge0\\\\y\\ge0\\\\2x+y\\le8\\end{cases}$?',['$(3;2)$','$(4;1)$','$(-1;3)$','$(2;5)$'],0,'$(3;2)$: $x,y\\ge0$ và $2\\cdot3+2=8\\le8$ đúng.'),
+  mc('102-6','c3','Cho $\\sin\\alpha=\\frac13$. Giá trị $\\sin(180^\\circ-\\alpha)$ bằng:',['$\\frac13$','$-\\frac13$','$\\frac{2\\sqrt2}3$','$-\\frac{2\\sqrt2}3$'],0,'Hai góc bù nhau có sin bằng nhau.'),
+  mc('102-7','c3','Tam giác $ABC$ có $\\widehat A=45^\\circ$ và $BC=6\\sqrt2$. Bán kính đường tròn ngoại tiếp $R$ bằng:',['$6$','$12$','$6\\sqrt2$','$3$'],0,'$2R=\\frac{6\\sqrt2}{\\sin45^\\circ}=12\\Rightarrow R=6$.'),
+  mc('102-8','c4','Cho tam giác $ABC$, $M$, $N$ lần lượt là trung điểm của $AB$, $AC$. Vectơ nào cùng hướng với $\\overrightarrow{BC}$?',['$\\overrightarrow{MN}$','$\\overrightarrow{NM}$','$\\overrightarrow{AM}$','$\\overrightarrow{CB}$'],0,'$MN\\parallel BC$ và $\\overrightarrow{MN}=\\frac12\\overrightarrow{BC}$.'),
+  mc('102-9','c4','Cho hình bình hành $ABCD$. Vectơ $\\overrightarrow{AB}+\\overrightarrow{AD}$ bằng:',['$\\overrightarrow{AC}$','$\\overrightarrow{BD}$','$\\overrightarrow{CA}$','$\\overrightarrow{DB}$'],0,'Quy tắc hình bình hành.'),
+  mc('102-10','c4','Cho $\\vec u=(5;-2)$ và $\\vec v=(-1;6)$. Tọa độ của $\\vec u+\\vec v$ là:',['$(4;4)$','$(6;-8)$','$(4;-4)$','$(5;-12)$'],0,'$(5-1;-2+6)=(4;4)$.'),
+  mc('102-11','c5','Số quy tròn của $a=4{,}2561$ với độ chính xác $d=0{,}003$ là:',['$4{,}26$','$4{,}256$','$4{,}3$','$4{,}25$'],0,'$d=0{,}003$ nên quy tròn đến hàng phần trăm: $4{,}26$.'),
+  mc('102-12','c5','Mốt của mẫu số liệu $4;7;5;7;8;7;9$ là:',['$7$','$5$','$8$','$9$'],0,'$7$ xuất hiện $3$ lần, nhiều nhất.')
+ ],
+ part2:[
+  tf('102-13','c4','Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(0;1)$, $B(4;5)$, $C(2;0)$. Xét tính đúng sai:',[
+   ['a) $\\overrightarrow{AB}=(4;4)$.',true,'$(4-0;5-1)=(4;4)$.'],
+   ['b) Trọng tâm $G$ của tam giác $ABC$ là $G(2;2)$.',true,'$G=\\left(\\frac{0+4+2}3;\\frac{1+5+0}3\\right)=(2;2)$.'],
+   ['c) $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-4$.',false,'$\\overrightarrow{AC}=(2;-1)$ nên $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=8-4=4$.'],
+   ['d) Điểm $M$ thỏa $\\overrightarrow{MB}=\\overrightarrow{AC}$ có tọa độ $(2;6)$.',true,'$M=B-\\overrightarrow{AC}=(4-2;5+1)=(2;6)$.']]),
+  tf('102-14','c5','Chiều cao (cm) của 7 học sinh: $150;152;155;158;160;163;182$. Xét tính đúng sai:',[
+   ['a) Khoảng biến thiên $R=32$.',true,'$182-150=32$.'],
+   ['b) Khoảng tứ phân vị $\\Delta_Q=13$.',false,'$Q_1=152$, $Q_3=163$ nên $\\Delta_Q=11$.'],
+   ['c) Phương sai $s^2=98$.',true,'$\\bar x=160$; $s^2=\\frac{686}7=98$.'],
+   ['d) Mẫu số liệu không có giá trị bất thường.',false,'$Q_3+1{,}5\\Delta_Q=179{,}5<182$ nên $182$ là giá trị bất thường.']]),
+  tf('102-15','c3','Để đo chiều cao tháp $CD$, người ta chọn hai điểm $A$, $B$ thẳng hàng với chân tháp $C$ ($B$ nằm giữa $A$ và $C$), $AB=24\\text{ m}$, góc nhìn đỉnh $D$ tại $A$ là $30^\\circ$ và tại $B$ là $60^\\circ$. Xét tính đúng sai:',[
+   ['a) Trong tam giác $ABD$: $BD^2=AB^2+AD^2-2\\cdot AB\\cdot AD\\cdot\\cos A$.',true,'$BD$ đối diện góc $A$, đúng định lí côsin.'],
+   ['b) $\\widehat{ADB}=60^\\circ$.',false,'$\\widehat{ABD}=120^\\circ$ nên $\\widehat{ADB}=180^\\circ-30^\\circ-120^\\circ=30^\\circ$.'],
+   ['c) $BD=24\\text{ m}$.',true,'Tam giác $ABD$ cân tại $B$ (góc $A=$ góc $D=30^\\circ$).'],
+   ['d) Chiều cao tháp $CD=24\\text{ m}$.',false,'$CD=BD\\sin60^\\circ=12\\sqrt3\\approx20{,}8\\text{ m}$.']])
+ ],
+ part3:[
+  sa('102-16','c4','Hai lực $\\vec F_1$, $\\vec F_2$ có độ lớn lần lượt $6\\text{ N}$ và $10\\text{ N}$, hợp với nhau một góc $60^\\circ$ và cùng tác động lên một vật. Tính độ lớn hợp lực (đơn vị N).','14','$|\\vec F|^2=36+100+2\\cdot6\\cdot10\\cdot\\cos60^\\circ=196\\Rightarrow|\\vec F|=14$.'),
+  sa('102-17','c5','Điểm bắn của một vận động viên trong 20 lần: $7$ điểm (4 lần), $8$ điểm (6 lần), $9$ điểm (7 lần), $10$ điểm (3 lần). Tính trung vị của mẫu số liệu.','8.5','Giá trị thứ $10$ là $8$, thứ $11$ là $9$ nên trung vị là $\\frac{8+9}2=8{,}5$.')
+ ]},
 
 '103':{code:'103',label:'Đề theo ma trận',
  part1:[
@@ -217,8 +287,15 @@ const EXAMS={
  part3:[
   sa('105-16','c4','Hai lực $\\vec F_1$, $\\vec F_2$ có độ lớn lần lượt $7\\text{ N}$ và $8\\text{ N}$, hợp với nhau góc $60^\\circ$. Tính độ lớn hợp lực (đơn vị N).','13','$|\\vec F|^2=49+64+2\\cdot7\\cdot8\\cdot\\frac12=169\\Rightarrow|\\vec F|=13$.'),
   sa('105-17','c5','Số sản phẩm lỗi của 20 lô hàng: $0$ (3 lô), $1$ (5 lô), $2$ (7 lô), $3$ (3 lô), $4$ (2 lô). Tìm trung vị của mẫu số liệu.','2','Giá trị thứ $10$ và thứ $11$ đều bằng $2$ nên trung vị là $2$.')
- ]}DÁN 101 + 102 VÀ 103 + 104 + 105 VÀO ĐÂY <<< */
+ ]}
 };
+
+/* Kiểm tra cấu trúc đề khi khởi chạy */
+Object.keys(EXAMS).forEach(c=>{const e=EXAMS[c];
+ if(e.part1.length!==12)console.warn('Mã đề',c,'P1 phải có 12 câu, hiện có',e.part1.length);
+ if(e.part2.length!==3)console.warn('Mã đề',c,'P2 phải có 3 câu, hiện có',e.part2.length);
+ if(e.part3.length!==2)console.warn('Mã đề',c,'P3 phải có 2 câu, hiện có',e.part3.length);
+});
 
 /* ===== 5. CỦNG CỐ THEO CHƯƠNG ===== */
 const PRAC={
@@ -229,7 +306,7 @@ const PRAC={
  c3:[mc('','c3','Cho $\\sin\\alpha=\\frac35$ với $90^\\circ<\\alpha<180^\\circ$. Tính $\\cos\\alpha$:',['$-\\frac45$','$\\frac45$','$-\\frac34$','$\\frac34$'],0,'$\\cos^2\\alpha=\\frac{16}{25}$, góc tù nên $\\cos\\alpha=-\\frac45$.'),
      mc('','c3','Tam giác $ABC$ có $a=7$, $b=5$, $c=8$. Số đo góc $A$ là:',['$60^\\circ$','$30^\\circ$','$120^\\circ$','$45^\\circ$'],0,'$\\cos A=\\frac{25+64-49}{80}=\\frac12$.'),
      mc('','c3','Tam giác $ABC$ có $AB=4$, $AC=6$, $\\widehat A=120^\\circ$. Diện tích là:',['$6\\sqrt3$','$12\\sqrt3$','$12$','$6$'],0,'$S=\\frac12\\cdot4\\cdot6\\cdot\\sin120^\\circ=6\\sqrt3$.')],
- c4:[mc('','c4','Cho $A(3;-2)$, $B(-1;4)$. Độ dài $AB$ là:',['$2\\sqrt{13}$','$\\sqrt{26}$','$10$','$2\\sqrt5$'],0,'$\\overrightarrow{AB}=(-4;6)\\Rightarrow AB=\\sqrt{52}$.'),
+ c4:[mc('','c4','Cho $A(3;-2)$, $B(-1;4)$. Độ dài $AB$ là:',['$2\\sqrt{13}$','$\\sqrt{26}$','$10$','$2\\sqrt5$'],0,'$\\overrightarrow{AB}=(-4;6)\\Rightarrow AB=\\sqrt{52}$.'),\
      mc('','c4','Cho $\\vec u=(2;5)$, $\\vec v=(-4;k)$. Hai vectơ cùng phương khi $k$ bằng:',['$-10$','$10$','$-\\frac85$','$\\frac85$'],0,'$\\frac{-4}{2}=\\frac k5\\Rightarrow k=-10$.')],
  c5:[mc('','c5','Phương sai của mẫu $2;4;6;8;10$ bằng:',['$8$','$2\\sqrt2$','$6$','$4$'],0,'$\\bar x=6$, $s^2=\\frac{40}{5}=8$.'),
      mc('','c5','Đại lượng nào ít bị ảnh hưởng bởi giá trị ngoại lệ?',['Số trung vị','Số trung bình','Khoảng biến thiên','Phương sai'],0,'Trung vị chỉ phụ thuộc vị trí giữa.')]};
@@ -255,9 +332,15 @@ const ESSAY=[
 /* ===== 7. TIỆN ÍCH ===== */
 const L=['A','B','C','D'],$=id=>document.getElementById(id);
 function typeset(){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(()=>{})}
-function shuffleOpts(it){const idx=it.opts.map((_,i)=>i);
+/* Cache shuffle theo phiên — chỉ random 1 lần/trang để tránh đáp án nhảy khi mở lại */
+const _shufCache={};
+function shuffleOpts(it,key){
+ const k=key||it.id;
+ if(_shufCache[k]){it.view=_shufCache[k];return}
+ const idx=it.opts.map((_,i)=>i);
  for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
- it.view={opts:idx.map(i=>it.opts[i]),ans:idx.indexOf(it.ans)}}
+ it.view={opts:idx.map(i=>it.opts[i]),ans:idx.indexOf(it.ans)};
+ _shufCache[k]=it.view}
 function switchView(v){
  ['exam','practice','essay'].forEach(x=>{$('view-'+x).classList.toggle('hidden',x!==v);$('nav-'+x).classList.toggle('active',x===v)});
  if(v==='practice')renderChapList();if(v==='essay')renderEssay('all');typeset();scrollTo({top:0,behavior:'smooth'})}
@@ -265,7 +348,7 @@ function switchView(v){
 /* ===== 8. THI THỬ ===== */
 let cur=Object.keys(EXAMS)[0],submitted=false,timerId=null,secs=2700;
 function initSelect(){$('code-sel').innerHTML=Object.values(EXAMS).map(e=>`<option value="${e.code}">Mã đề ${e.code} — ${e.label}</option>`).join('')}
-function resetExam(){if(submitted||confirm('Làm lại? Bài đang điền sẽ mất.'))renderExam(cur)}
+function resetExam(){if(confirm('Làm lại mã đề? Toàn bộ bài làm hiện tại sẽ mất.'))renderExam(cur)}
 function changeCode(c){if(!submitted&&!confirm('Đổi mã đề? Bài đang làm sẽ mất.')){$('code-sel').value=cur;return}cur=c;renderExam(c)}
 function startTimer(){clearInterval(timerId);secs=2700;tick();
  timerId=setInterval(()=>{if(submitted){clearInterval(timerId);return}secs--;if(secs<=0){secs=0;tick();clearInterval(timerId);submitExam();return}tick()},1000)}
@@ -293,25 +376,25 @@ function submitExam(){
  if(submitted)return;
  if(secs>0){const b=countBlank();if(b&&!confirm(`Còn ${b} ô chưa làm. Vẫn nộp bài?`))return}
  submitted=true;clearInterval(timerId);$('submit-area').classList.add('hidden');
- const ex=EXAMS[cur];let score=0;const cs={};Object.keys(CH).forEach(c=>cs[c]={t:0,w:0});
+ const ex=EXAMS[cur];let score=0;const cs={};Object.keys(CH).forEach(c=>cs[c]={t:0,w:0,max:0,got:0});
  const show=(id,h)=>{const e=$('e-'+id);e.innerHTML=h;e.classList.remove('hidden')};
  const mark=(id,ok)=>$('b-'+id).classList.add(ok?'right':'wrong');
- ex.part1.forEach(it=>{cs[it.chap].t++;
+ ex.part1.forEach(it=>{cs[it.chap].t++;cs[it.chap].max+=0.25;
   const c=document.querySelector(`input[name="${it.id}"]:checked`),u=c?+c.value:-1,ok=u===it.view.ans;
-  if(ok)score+=0.25;else{cs[it.chap].w++;if(u>=0)$(`l-${it.id}-${u}`).classList.add('wa')}
+  if(ok){score+=0.25;cs[it.chap].got+=0.25}else{cs[it.chap].w++;if(u>=0)$(`l-${it.id}-${u}`).classList.add('wa')}
   $(`l-${it.id}-${it.view.ans}`).classList.add('ca');mark(it.id,ok);
   show(it.id,`<b>${ok?'✅ Chính xác!':'❌ Chưa đúng.'}</b> Đáp án: <b>${L[it.view.ans]}</b>. ${it.exp}`)});
  const MAP=[0,0.1,0.25,0.5,1.0];
- ex.part2.forEach(it=>{cs[it.chap].t++;let r=0,lines=[];
+ ex.part2.forEach(it=>{cs[it.chap].t++;cs[it.chap].max+=1.0;let r=0,lines=[];
   it.items.forEach((s,k)=>{const c=document.querySelector(`input[name="${it.id}-${k}"]:checked`),ok=c&&(c.value==='true')===s.ans;
    if(ok)r++;$(`r-${it.id}-${k}`).style.background=ok?'var(--oksoft)':'var(--badsoft)';
    lines.push(`• <b>${s.text.slice(0,2)}</b> ${s.ans?'Đúng':'Sai'} — ${s.exp}`)});
-  score+=MAP[r];if(r<4)cs[it.chap].w++;mark(it.id,r===4);
+  score+=MAP[r];cs[it.chap].got+=MAP[r];if(r<4)cs[it.chap].w++;mark(it.id,r===4);
   show(it.id,`<b>Đúng ${r}/4 ý (+${MAP[r]}đ):</b><br>${lines.join('<br>')}`)});
  const num=s=>parseFloat(String(s||'').trim().replace(',','.').replace(/\s+/g,''));
- ex.part3.forEach(it=>{cs[it.chap].t++;
+ ex.part3.forEach(it=>{cs[it.chap].t++;cs[it.chap].max+=0.5;
   const u=num($('i-'+it.id).value),ok=!isNaN(u)&&Math.abs(u-num(it.ans))<1e-9;
-  if(ok)score+=0.5;else cs[it.chap].w++;mark(it.id,ok);
+  if(ok){score+=0.5;cs[it.chap].got+=0.5}else cs[it.chap].w++;mark(it.id,ok);
   show(it.id,`<b>${ok?'✅ Chính xác (+0,5đ)!':'❌ Chưa đúng.'}</b> Đáp số: <b>${it.ans}</b>. ${it.exp}`)});
  document.querySelectorAll('#exam-form input').forEach(i=>i.disabled=true);
  if(!st.done.includes(cur))st.done.push(cur);
@@ -328,8 +411,10 @@ function diagnose(score,cs){
  <h2 style="margin:6px 0 0">Điểm trắc nghiệm: <span style="color:var(--pri);font-size:1.8rem">${score.toFixed(2)} / 7</span></h2>
  <div style="color:var(--muted);font-size:.9rem">Phần tự luận (3 điểm) làm trên giấy. Kéo xuống để xem lời giải từng câu.</div>
  <h3 style="margin-top:18px">📊 Chẩn đoán từng chương</h3>
- <div class="grid">${Object.keys(CH).map(c=>{const s=cs[c],w=s.w>0;return `<div class="dc ${w?'weak':'strong'}"><div>
-  <div style="display:flex;justify-content:space-between"><b>${CH[c].short}</b><span class="badge ${w?'b-bad':'b-ok'}">${s.t===0?'Không có câu':w?`Sai ${s.w}/${s.t} câu`:`Đúng hết (${s.t}/${s.t})`}</span></div>
+ <div class="grid">${Object.keys(CH).map(c=>{const s=cs[c],w=s.w>0;
+  const badgeTxt=s.max===0?'Không có câu':`${s.got.toFixed(2)}/${s.max.toFixed(2)}đ`;
+  return `<div class="dc ${w?'weak':'strong'}"><div>
+  <div style="display:flex;justify-content:space-between"><b>${CH[c].short}</b><span class="badge ${w?'b-bad':'b-ok'}">${badgeTxt}</span></div>
   <div style="font-size:.92rem;margin-top:6px">${CH[c].name}</div></div>
   ${w?`<button class="btn btn-p sm" style="width:100%" onclick="openPractice('${c}')">🎯 Luyện củng cố</button>`:`<button class="btn btn-o sm" style="width:100%" onclick="openEssay('${c}')">✍️ Xem tự luận</button>`}</div>`}).join('')}</div>${banner}`;
  $('result').classList.remove('hidden')}
@@ -341,7 +426,7 @@ function renderChapList(){
   <b>${CH[c].name}</b><p style="font-size:.88rem;color:var(--muted)">${PRAC[c].length} câu củng cố có giải thích.</p></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-p sm" onclick="openPractice('${c}')">Luyện trắc nghiệm</button><button class="btn btn-o sm" onclick="openEssay('${c}')">Sang Tự luận</button></div></div>`}).join('')}
 function openPractice(c){
- switchView('practice');const list=PRAC[c];list.forEach(it=>{shuffleOpts(it);it.done=false});const ws=$('prac-ws');
+ switchView('practice');const list=PRAC[c];list.forEach((it,n)=>{shuffleOpts(it,'prac-'+c+'-'+n);it.done=false});const ws=$('prac-ws');
  ws.innerHTML=`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px"><div><span class="badge">CỦNG CỐ</span><h3 style="margin:6px 0 0">${CH[c].short}: ${CH[c].name}</h3></div><button class="btn btn-a sm" onclick="openEssay('${c}')">✍️ Sang Tự luận →</button></div>`+
  list.map((it,n)=>`<div class="q"><div class="qt"><span><b>Câu ${n+1}.</b> ${it.q}</span></div><div class="opts">${it.view.opts.map((o,k)=>`<label class="opt" id="pl-${c}-${n}-${k}" onclick="checkPrac('${c}',${n},${k})"><span><b>${L[k]}.</b> ${o}</span></label>`).join('')}</div><div class="exp hidden" id="pe-${c}-${n}"></div></div>`).join('');
  ws.classList.remove('hidden');ws.scrollIntoView({behavior:'smooth'});typeset()}
