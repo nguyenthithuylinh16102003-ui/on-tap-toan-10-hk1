@@ -37,6 +37,7 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--bd);paddi
 .dc{border:1.5px solid var(--bd);border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .dc.weak{border-color:var(--bad);background:var(--badsoft)}.dc.strong{border-color:var(--ok);background:var(--oksoft)}
 .hint{margin-top:12px;padding:14px;border-radius:10px;background:var(--accsoft);border:1px solid var(--acc)}
+.tbl-wrap{overflow-x:auto}
 </style></head>
 <body>
 <header><div class="hin"><div class="brand">📐 Ôn tập Toán 10 — Học kì 1</div>
@@ -78,7 +79,7 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--bd);paddi
 
 <script>
 /* ===== 1. LƯU TRỮ ===== */
-const KEY='toan10_hk1_coded_v2',mem={};
+const KEY='toan10_hk1_coded_v3',mem={};
 const sget=k=>{try{return localStorage.getItem(k)}catch(e){return mem[k]||null}};
 const sset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){mem[k]=v}};
 let st={done:[],wrong:{}};
@@ -334,7 +335,7 @@ const L=['A','B','C','D'],$=id=>document.getElementById(id);
 function typeset(){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(()=>{})}
 const _shufCache={};
 function shuffleOpts(it,key){
- const k=key||it.id;
+ const k=(typeof key==='string'&&key)?key:it.id;
  if(_shufCache[k]){it.view=_shufCache[k];return}
  const idx=it.opts.map((_,i)=>i);
  for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
@@ -359,14 +360,14 @@ function countBlank(){const ex=EXAMS[cur];let n=0;
  ex.part3.forEach(it=>{if(!$('i-'+it.id).value.trim())n++});return n}
 
 function renderExam(code){
- cur=code;submitted=false;const ex=EXAMS[code];ex.part1.forEach(it => shuffleOpts(it));
+ cur=code;submitted=false;const ex=EXAMS[code];ex.part1.forEach(it=>shuffleOpts(it));
  $('cur-code').textContent='MÃ ĐỀ '+code;$('code-sel').value=code;
  $('result').classList.add('hidden');$('submit-area').classList.remove('hidden');
  const hi="onchange=\"this.closest('tr').style.background='var(--prisoft)'\"";
  $('p1').innerHTML=ex.part1.map((it,n)=>`<div class="q" id="b-${it.id}"><div class="qt"><span><b>Câu ${n+1}.</b> ${it.q}</span><span class="ctag">${CH[it.chap].short}</span></div>
   <div class="opts">${it.view.opts.map((o,k)=>`<label class="opt" id="l-${it.id}-${k}"><input type="radio" name="${it.id}" value="${k}" onchange="hl('${it.id}',${k})"><span><b>${L[k]}.</b> ${o}</span></label>`).join('')}</div><div class="exp hidden" id="e-${it.id}"></div></div>`).join('');
  $('p2').innerHTML=ex.part2.map((it,n)=>`<div class="q" id="b-${it.id}"><div class="qt"><span><b>Câu ${n+1}.</b> ${it.stem}</span><span class="ctag">${CH[it.chap].short}</span></div>
-  <table><thead><tr><th>Mệnh đề</th><th class="c">Đúng</th><th class="c">Sai</th></tr></thead><tbody>${it.items.map((s,k)=>`<tr id="r-${it.id}-${k}"><td>${s.text}</td><td class="c"><input type="radio" name="${it.id}-${k}" value="true" ${hi}></td><td class="c"><input type="radio" name="${it.id}-${k}" value="false" ${hi}></td></tr>`).join('')}</tbody></table><div class="exp hidden" id="e-${it.id}"></div></div>`).join('');
+  <div class="tbl-wrap"><table><thead><tr><th>Mệnh đề</th><th class="c">Đúng</th><th class="c">Sai</th></tr></thead><tbody>${it.items.map((s,k)=>`<tr id="r-${it.id}-${k}"><td>${s.text}</td><td class="c"><input type="radio" name="${it.id}-${k}" value="true" ${hi}></td><td class="c"><input type="radio" name="${it.id}-${k}" value="false" ${hi}></td></tr>`).join('')}</tbody></table></div><div class="exp hidden" id="e-${it.id}"></div></div>`).join('');
  $('p3').innerHTML=ex.part3.map((it,n)=>`<div class="q" id="b-${it.id}"><div class="qt"><span><b>Câu ${n+1}.</b> ${it.q}</span><span class="ctag">${CH[it.chap].short}</span></div>
   <div style="display:flex;align-items:center;gap:10px"><b>Đáp số:</b><input class="sa" id="i-${it.id}" placeholder="Nhập kết quả..."></div><div class="exp hidden" id="e-${it.id}"></div></div>`).join('');
  badge();startTimer();typeset();scrollTo({top:0,behavior:'smooth'})}
