@@ -43,8 +43,9 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--bd);paddi
 <header><div class="hin"><div class="brand">📐 Ôn tập Toán 10 — Học kì 1</div>
 <div class="nav">
 <button class="pill active" id="nav-exam" onclick="switchView('exam')">1. Thi thử theo Mã đề</button>
-<button class="pill hidden" id="nav-practice" onclick="switchView('practice')">2. Củng cố trắc nghiệm</button>
-<button class="pill hidden" id="nav-essay" onclick="switchView('essay')">3. Tự luận có hướng dẫn</button>
+<button class="pill" id="nav-sa" onclick="switchView('sa')">2. Luyện Trả lời ngắn (28 câu)</button>
+<button class="pill hidden" id="nav-practice" onclick="switchView('practice')">3. Củng cố trắc nghiệm</button>
+<button class="pill hidden" id="nav-essay" onclick="switchView('essay')">4. Tự luận có hướng dẫn</button>
 <button class="pill" onclick="toggleDark()" title="Sáng/Tối">🌓</button></div></div></header>
 
 <div class="container">
@@ -64,6 +65,22 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--bd);paddi
   <div style="text-align:center;margin-top:24px" id="submit-area"><button type="submit" class="btn btn-p" style="font-size:1.05rem;padding:14px 36px">✅ Nộp bài & Xem chẩn đoán kiến thức</button></div>
  </form>
 </section>
+
+<section id="view-sa" class="hidden">
+ <div class="bar">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>✍️ CHUYÊN ĐỀ TRẢ LỜI NGẮN (CÂU 16 &amp; CÂU 17)</b></div>
+  <div style="display:flex;align-items:center;gap:10px"><span class="badge" id="sa-score-badge">28 câu luyện tập</span><button class="btn btn-o sm" onclick="resetSA()">🔄 Làm lại phần này</button></div>
+ </div>
+ <div class="card" style="padding:16px 20px">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+   <div style="display:flex;gap:8px;flex-wrap:wrap" id="sa-filter"></div>
+   <button class="btn btn-p sm" onclick="submitSA()">✅ Chấm tất cả câu đang hiện</button>
+  </div>
+  <p style="color:var(--muted);font-size:.88rem;margin:10px 0 0">Nhập kết quả bằng số (dùng dấu chấm hoặc phẩy cho số thập phân). Bạn có thể bấm <b>Kiểm tra</b> từng câu hoặc chấm toàn bộ.</p>
+ </div>
+ <div id="sa-list"></div>
+</section>
+
 <section id="view-practice" class="hidden">
  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
   <div><h2>🎯 Luyện trắc nghiệm củng cố theo chương</h2><p style="color:var(--muted);margin:0">Chọn chương bạn vừa làm sai để luyện thêm.</p></div>
@@ -224,6 +241,41 @@ Object.keys(EXAMS).forEach(c=>{const e=EXAMS[c];
  if(e.part3.length!==2)console.warn('Mã đề',c,'P3 phải có 2 câu, hiện có',e.part3.length);
 });
 
+/* ===== 4B. NGÂN HÀNG 28 CÂU TRẢ LỜI NGẮN (CÂU 16 & CÂU 17) ===== */
+const SA_BANK=[
+ // Phần A: Câu 16 — Hợp lực & Vận tốc (14 câu)
+ {id:'sa16-1',grp:'c16',tag:'Dạng 16.1 • Hai lực vuông góc',q:'Ba lực $\\vec{F}_1, \\vec{F}_2, \\vec{F}_3$ cùng tác động vào một vật tại điểm $O$ và giữ cho vật đứng yên ($\\vec{F}_1 + \\vec{F}_2 + \\vec{F}_3 = \\vec{0}$). Biết $|\\vec{F}_1| = 12\\text{ N}$, $|\\vec{F}_2| = 16\\text{ N}$ và hai lực $\\vec{F}_1, \\vec{F}_2$ vuông góc với nhau. Tính cường độ của lực $\\vec{F}_3$ (đơn vị: Newton).',ans:'20',exp:'Vì vật cân bằng và $\\vec{F}_1 \\perp \\vec{F}_2$ nên $|\\vec{F}_3| = |\\vec{F}_1 + \\vec{F}_2| = \\sqrt{12^2 + 16^2} = 20\\text{ N}$.'},
+ {id:'sa16-2',grp:'c16',tag:'Dạng 16.1 • Hai lực vuông góc',q:'Một chất điểm $O$ chịu tác dụng của ba lực $\\vec{F}_1, \\vec{F}_2, \\vec{F}_3$ ở trạng thái cân bằng. Biết $|\\vec{F}_1| = 60\\text{ N}$, $|\\vec{F}_2| = 60\\sqrt{3}\\text{ N}$ và hai lực $\\vec{F}_1, \\vec{F}_2$ vuông góc với nhau. Tính cường độ của lực $\\vec{F}_3$ (đơn vị: Newton).',ans:'120',exp:'Ta có $|\\vec{F}_3| = |\\vec{F}_1 + \\vec{F}_2| = \\sqrt{60^2 + (60\\sqrt{3})^2} = \\sqrt{3600 + 10800} = 120\\text{ N}$.'},
+ {id:'sa16-3',grp:'c16',tag:'Dạng 16.2 • Hai lực hợp góc α',q:'Một chất điểm $A$ chịu tác dụng của ba lực $\\vec{F}_1, \\vec{F}_2, \\vec{F}_3$ và ở trạng thái cân bằng. Biết độ lớn của lực $\\vec{F}_1$ và $\\vec{F}_2$ đều bằng $40\\text{ N}$ và góc tạo bởi hai lực $\\vec{F}_1, \\vec{F}_2$ là $60^\\circ$. Tính độ lớn của lực $\\vec{F}_3$ (làm tròn đến hàng phần mười, đơn vị: Newton).',ans:'69.3',exp:'$|\\vec{F}_3| = |\\vec{F}_1 + \\vec{F}_2| = \\sqrt{40^2 + 40^2 + 2\\cdot 40\\cdot 40\\cdot \\cos 60^\\circ} = 40\\sqrt{3} \\approx 69{,}3\\text{ N}$.'},
+ {id:'sa16-4',grp:'c16',tag:'Dạng 16.2 • Hai lực hợp góc α',q:'Hai tàu kéo cùng kéo một chiếc sà lan bằng hai sợi dây cáp tạo với nhau một góc $60^\\circ$. Lực kéo của tàu thứ nhất là $6000\\text{ N}$, lực kéo của tàu thứ hai là $8000\\text{ N}$. Tính độ lớn hợp lực tác động lên chiếc sà lan (làm tròn đến hàng đơn vị, đơn vị: Newton).',ans:'12166',exp:'$|\\vec{F}| = \\sqrt{6000^2 + 8000^2 + 2\\cdot 6000\\cdot 8000\\cdot \\cos 60^\\circ} = \\sqrt{148\\,000\\,000} \\approx 12166\\text{ N}$.'},
+ {id:'sa16-5',grp:'c16',tag:'Dạng 16.2 • Hai lực hợp góc α',q:'Hai người cùng đẩy một thùng hàng trên sàn nhà bằng hai lực $\\vec{F}_1$ và $\\vec{F}_2$ tạo với nhau một góc $45^\\circ$. Biết $|\\vec{F}_1| = 80\\text{ N}$ và $|\\vec{F}_2| = 100\\text{ N}$. Tính độ lớn của hợp lực $\\vec{F}_1 + \\vec{F}_2$ (làm tròn đến hàng phần mười, đơn vị: Newton).',ans:'166.5',exp:'$|\\vec{F}| = \\sqrt{80^2 + 100^2 + 2\\cdot 80\\cdot 100\\cdot \\cos 45^\\circ} = \\sqrt{16400 + 8000\\sqrt{2}} \\approx 166{,}5\\text{ N}$.'},
+ {id:'sa16-6',grp:'c16',tag:'Dạng 16.2 • Hai lực hợp góc α',q:'Một chất điểm $O$ chịu tác dụng của hai lực $\\vec{F}_1, \\vec{F}_2$ hợp với nhau góc $120^\\circ$. Biết $|\\vec{F}_1| = 25\\text{ N}$ và $|\\vec{F}_2| = 40\\text{ N}$. Tính độ lớn hợp lực $\\vec{F} = \\vec{F}_1 + \\vec{F}_2$ (đơn vị: Newton).',ans:'35',exp:'$|\\vec{F}| = \\sqrt{25^2 + 40^2 + 2\\cdot 25\\cdot 40\\cdot \\cos 120^\\circ} = \\sqrt{625 + 1600 - 1000} = \\sqrt{1225} = 35\\text{ N}$.'},
+ {id:'sa16-7',grp:'c16',tag:'Dạng 16.3 • Tìm góc giữa 2 lực',q:'Hai lực $\\vec{F}_1$ và $\\vec{F}_2$ cùng tác dụng lên một chất điểm tại $O$, có cường độ lần lượt là $|\\vec{F}_1| = 30\\text{ N}$ và $|\\vec{F}_2| = 50\\text{ N}$. Biết độ lớn của hợp lực $\\vec{F} = \\vec{F}_1 + \\vec{F}_2$ bằng $70\\text{ N}$. Tính số đo góc (đơn vị: độ) giữa hai vectơ lực $\\vec{F}_1$ và $\\vec{F}_2$.',ans:'60',exp:'$70^2 = 30^2 + 50^2 + 2\\cdot 30\\cdot 50\\cos\\alpha \\Leftrightarrow 4900 = 3400 + 3000\\cos\\alpha \\Rightarrow \\cos\\alpha = \\frac{1}{2} \\Rightarrow \\alpha = 60^\\circ$.'},
+ {id:'sa16-8',grp:'c16',tag:'Dạng 16.3 • Tìm góc giữa 2 lực',q:'Một vật chịu tác dụng đồng thời của hai lực $\\vec{F}_1$ và $\\vec{F}_2$ có cùng độ lớn bằng $50\\text{ N}$. Biết hợp lực của hai lực này có độ lớn bằng $50\\sqrt{3}\\text{ N}$. Tính số đo góc (đơn vị: độ) tạo bởi hai vectơ lực $\\vec{F}_1$ và $\\vec{F}_2$.',ans:'60',exp:'$(50\\sqrt{3})^2 = 50^2 + 50^2 + 2\\cdot 50^2\\cos\\alpha \\Leftrightarrow 7500 = 5000 + 5000\\cos\\alpha \\Rightarrow \\cos\\alpha = \\frac{1}{2} \\Rightarrow \\alpha = 60^\\circ$.'},
+ {id:'sa16-9',grp:'c16',tag:'Dạng 16.3 • Tìm góc giữa 2 lực',q:'Hai lực $\\vec{F}_1$ và $\\vec{F}_2$ cùng tác dụng lên một chất điểm $O$ có độ lớn lần lượt là $20\\text{ N}$ và $40\\text{ N}$. Biết độ lớn hợp lực của chúng bằng $20\\sqrt{7}\\text{ N}$. Tính góc giữa hai lực $\\vec{F}_1$ và $\\vec{F}_2$ (đơn vị: độ).',ans:'60',exp:'$(20\\sqrt{7})^2 = 20^2 + 40^2 + 2\\cdot 20\\cdot 40\\cos\\alpha \\Leftrightarrow 2800 = 2000 + 1600\\cos\\alpha \\Rightarrow \\cos\\alpha = \\frac{1}{2} \\Rightarrow \\alpha = 60^\\circ$.'},
+ {id:'sa16-10',grp:'c16',tag:'Dạng 16.4 • Treo vật cân bằng',q:'Một chiếc đèn chùm nặng $60\\text{ N}$ được treo cân bằng vào trần nhà bằng hai sợi dây cáp đối xứng nhau, mỗi sợi dây tạo với phương thẳng đứng một góc $30^\\circ$. Tính độ lớn lực căng của mỗi sợi dây cáp (làm tròn đến hàng phần mười, đơn vị: Newton).',ans:'34.6',exp:'Cân bằng theo phương thẳng đứng: $2T\\cos 30^\\circ = P = 60 \\Rightarrow T = \\frac{30}{\\cos 30^\\circ} = 20\\sqrt{3} \\approx 34{,}6\\text{ N}$.'},
+ {id:'sa16-11',grp:'c16',tag:'Dạng 16.4 • Treo vật cân bằng',q:'Một vật có trọng lượng $P = 100\\text{ N}$ được treo cân bằng bởi hai sợi dây $OA$ và $OB$ tạo với thanh ngang một góc $30^\\circ$ (góc $\\widehat{AOB} = 120^\\circ$). Tính độ lớn lực căng trên mỗi sợi dây (đơn vị: Newton).',ans:'100',exp:'Hai dây đối xứng, hợp lực có độ lớn $T\\sqrt{2 + 2\\cos 120^\\circ} = T = P = 100\\text{ N}$.'},
+ {id:'sa16-12',grp:'c16',tag:'Dạng 16.5 • Phân tích lực',q:'Một vật nằm trên mặt phẳng ngang chịu tác dụng của lực kéo $\\vec{F}$ có độ lớn $200\\text{ N}$ hợp với phương ngang một góc $30^\\circ$. Tính độ lớn thành phần lực kéo theo phương ngang (làm tròn đến hàng phần mười, đơn vị: Newton).',ans:'173.2',exp:'Thành phần lực kéo theo phương ngang là $F_x = F\\cos 30^\\circ = 200\\cdot \\frac{\\sqrt{3}}{2} = 100\\sqrt{3} \\approx 173{,}2\\text{ N}$.'},
+ {id:'sa16-13',grp:'c16',tag:'Dạng 16.6 • Tổng hợp vận tốc',q:'Một chiếc thuyền máy chuyển động qua sông với vận tốc riêng $v_1 = 12\\text{ km/h}$ hướng vuông góc với bờ sông, trong khi dòng nước chảy dọc theo bờ với vận tốc $v_2 = 5\\text{ km/h}$. Tính độ lớn vận tốc tổng hợp của thuyền so với bờ sông (đơn vị: km/h).',ans:'13',exp:'Vì $\\vec{v}_1 \\perp \\vec{v}_2$ nên $v = \\sqrt{12^2 + 5^2} = 13\\text{ km/h}$.'},
+ {id:'sa16-14',grp:'c16',tag:'Dạng 16.6 • Tổng hợp vận tốc',q:'Một máy bay bay về hướng Bắc với vận tốc riêng $400\\text{ km/h}$, gặp gió thổi theo hướng Đông Bắc (hợp với hướng Bắc góc $45^\\circ$) với vận tốc $100\\text{ km/h}$. Tính tốc độ thực tế của máy bay (làm tròn đến hàng đơn vị, đơn vị: km/h).',ans:'476',exp:'$v = \\sqrt{400^2 + 100^2 + 2\\cdot 400\\cdot 100\\cdot \\cos 45^\\circ} = \\sqrt{170000 + 40000\\sqrt{2}} \\approx 476\\text{ km/h}$.'},
+
+ // Phần B: Câu 17 — Các số đặc trưng đo xu thế trung tâm (14 câu)
+ {id:'sa17-1',grp:'c17',tag:'Dạng 17.1 • Số trung bình cộng',q:'Lượng mưa trung bình tháng (đơn vị: mm) tại một địa phương từ tháng 5 đến tháng 10 lần lượt là: $120; 180; 240; 310; 290; 150$. Tính lượng mưa trung bình mỗi tháng trong giai đoạn này (đơn vị: mm).',ans:'215',exp:'$\\overline{x} = \\frac{120 + 180 + 240 + 310 + 290 + 150}{6} = \\frac{1290}{6} = 215\\text{ mm}$.'},
+ {id:'sa17-2',grp:'c17',tag:'Dạng 17.1 • Số trung bình cộng',q:'Điểm kiểm tra $8$ bài thực hành của một học sinh lần lượt là: $7,5;\\; 8,0;\\; 8,5;\\; 9,0;\\; 7,0;\\; 8,5;\\; 9,5;\\; 8,0$. Tính điểm trung bình cộng của $8$ bài kiểm tra đó.',ans:'8.25',exp:'$\\overline{x} = \\frac{7,5 + 8,0 + 8,5 + 9,0 + 7,0 + 8,5 + 9,5 + 8,0}{8} = \\frac{66}{8} = 8{,}25$.'},
+ {id:'sa17-3',grp:'c17',tag:'Dạng 17.2 • Trung bình bảng tần số',q:'Bảng tần số sau ghi lại số cuộc gọi điện thoại mỗi ngày của một nhân viên tổng đài trong $30$ ngày: $15$ cuộc ($3$ ngày), $16$ cuộc ($5$ ngày), $17$ cuộc ($10$ ngày), $18$ cuộc ($8$ ngày), $19$ cuộc ($4$ ngày). Tính số cuộc gọi trung bình mỗi ngày của nhân viên đó (làm tròn đến hàng phần trăm).',ans:'17.17',exp:'$\\overline{x} = \\frac{15\\cdot 3 + 16\\cdot 5 + 17\\cdot 10 + 18\\cdot 8 + 19\\cdot 4}{30} = \\frac{515}{30} \\approx 17{,}17$.'},
+ {id:'sa17-4',grp:'c17',tag:'Dạng 17.2 • Trung bình bảng tần số',q:'Bảng thống kê số ngày nghỉ học trong học kì I của $40$ học sinh lớp 10D: $0$ ngày ($22$ HS), $1$ ngày ($10$ HS), $2$ ngày ($5$ HS), $3$ ngày ($2$ HS), $4$ ngày ($1$ HS). Tính số ngày nghỉ trung bình của mỗi học sinh lớp 10D.',ans:'0.75',exp:'$\\overline{x} = \\frac{0\\cdot 22 + 1\\cdot 10 + 2\\cdot 5 + 3\\cdot 2 + 4\\cdot 1}{40} = \\frac{30}{40} = 0{,}75$.'},
+ {id:'sa17-5',grp:'c17',tag:'Dạng 17.3 • Tìm Trung vị',q:'Số điểm mà một vận động viên bóng rổ ghi được trong $10$ trận đấu gần nhất là: $18; 22; 15; 25; 20; 22; 28; 19; 24; 21$. Tìm trung vị của mẫu số liệu trên.',ans:'21.5',exp:'Sắp xếp: $15; 18; 19; 20; 21; 22; 22; 24; 25; 28$. Trung vị $M_e = \\frac{21 + 22}{2} = 21{,}5$.'},
+ {id:'sa17-6',grp:'c17',tag:'Dạng 17.3 • Tìm Trung vị',q:'Điểm kiểm tra môn Vật lí của $12$ học sinh lớp 10A được cho bởi dãy số liệu: $$6;\\quad 6,5;\\quad 7;\\quad 7;\\quad 7,5;\\quad 8;\\quad 8;\\quad 8,5;\\quad 9;\\quad 9;\\quad 9,5;\\quad 10.$$ Tính trung vị của mẫu số liệu trên.',ans:'8',exp:'Mẫu có $12$ số đã sắp xếp tăng dần; hai số chính giữa (thứ 6 và thứ 7) đều là $8$ nên $M_e = 8$.'},
+ {id:'sa17-7',grp:'c17',tag:'Dạng 17.3 • Tìm Trung vị',q:'Thời gian chạy $100\\text{ m}$ (đơn vị: giây) của $9$ vận động viên lần lượt là: $12,4;\\; 11,8;\\; 13,0;\\; 12,1;\\; 12,7;\\; 11,9;\\; 12,5;\\; 13,2;\\; 12,2$. Tìm trung vị của mẫu số liệu trên.',ans:'12.4',exp:'Sắp xếp: $11,8; 11,9; 12,1; 12,2; 12,4; 12,5; 12,7; 13,0; 13,2$. Số chính giữa (thứ 5) là $12{,}4$.'},
+ {id:'sa17-8',grp:'c17',tag:'Dạng 17.4 • Tìm Mốt',q:'Thống kê cỡ giày bán được của một cửa hàng thể thao trong một ngày: Cỡ 38 ($5$ đôi), Cỡ 39 ($12$ đôi), Cỡ 40 ($18$ đôi), Cỡ 41 ($9$ đôi), Cỡ 42 ($6$ đôi). Tìm mốt của mẫu số liệu trên.',ans:'40',exp:'Cỡ 40 có tần số lớn nhất ($18$ đôi) nên $M_o = 40$.'},
+ {id:'sa17-9',grp:'c17',tag:'Dạng 17.4 • Tìm Mốt',q:'Thống kê số lỗi chính tả trong bài kiểm tra văn của $12$ học sinh: $1; 0; 2; 3; 2; 1; 2; 4; 0; 2; 3; 1$. Tìm mốt của mẫu số liệu trên.',ans:'2',exp:'Giá trị $2$ xuất hiện nhiều nhất ($4$ lần) nên $M_o = 2$.'},
+ {id:'sa17-10',grp:'c17',tag:'Dạng 17.5 • Tứ phân vị & ΔQ',q:'Số sản phẩm bán được mỗi ngày của một cửa hàng trong $10$ ngày liên tiếp: $$14;\\quad 18;\\quad 12;\\quad 20;\\quad 16;\\quad 22;\\quad 15;\\quad 19;\\quad 25;\\quad 17.$$ Tính khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu trên.',ans:'5',exp:'Sắp xếp: $12; 14; 15; 16; 17; 18; 19; 20; 22; 25$. Nửa dưới có $Q_1 = 15$, nửa trên có $Q_3 = 20 \\Rightarrow \\Delta_Q = 20 - 15 = 5$.'},
+ {id:'sa17-11',grp:'c17',tag:'Dạng 17.5 • Tứ phân vị & ΔQ',q:'Chiều cao (đơn vị: cm) của $11$ học sinh tổ 2 được ghi lại như sau: $$155;\\quad 157;\\quad 158;\\quad 160;\\quad 162;\\quad 163;\\quad 165;\\quad 166;\\quad 168;\\quad 170;\\quad 172.$$ Tính khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu trên.',ans:'10',exp:'$Q_2 = 163$. Nửa dưới $155..162$ có $Q_1 = 158$; nửa trên $165..172$ có $Q_3 = 168 \\Rightarrow \\Delta_Q = 168 - 158 = 10$.'},
+ {id:'sa17-12',grp:'c17',tag:'Dạng 17.5 • Tứ phân vị & ΔQ',q:'Cho mẫu số liệu gồm $9$ giá trị: $14; 16; 18; 19; 21; 23; 25; 28; 30$. Tìm tứ phân vị thứ nhất $Q_1$ của mẫu số liệu trên.',ans:'17',exp:'$Q_2 = 21$. Nửa dưới gồm $14; 16; 18; 19$ nên $Q_1 = \\frac{16 + 18}{2} = 17$.'},
+ {id:'sa17-13',grp:'c17',tag:'Dạng 17.5 • Tứ phân vị & ΔQ',q:'Cho mẫu số liệu: $21; 25; 28; 30; 32; 35; 38; 41$. Tìm tứ phân vị thứ ba $Q_3$ của mẫu số liệu trên.',ans:'36.5',exp:'Nửa trên gồm $32; 35; 38; 41$ nên $Q_3 = \\frac{35 + 38}{2} = 36{,}5$.'},
+ {id:'sa17-14',grp:'c17',tag:'Dạng 17.5 • Tứ phân vị & ΔQ',q:'Kết quả đo thời gian hoàn thành một bài kiểm tra trực tuyến (đơn vị: phút) của $15$ học sinh được sắp xếp theo thứ tự tăng dần: $$18;\\quad 19;\\quad 20;\\quad 20;\\quad 21;\\quad 22;\\quad 23;\\quad 24;\\quad 25;\\quad 25;\\quad 26;\\quad 27;\\quad 28;\\quad 29;\\quad 30.$$ Tính khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu trên.',ans:'7',exp:'$Q_2 = 24$ (vị trí 8). Nửa dưới $7$ số đầu có $Q_1 = 20$; nửa trên $7$ số cuối có $Q_3 = 27 \\Rightarrow \\Delta_Q = 27 - 20 = 7$.'}
+];
+
 /* ===== 5. CỦNG CỐ THEO CHƯƠNG ===== */
 const PRAC={
  c1:[mc('','c1','Phủ định của "$\\exists x\\in\\mathbb{R},\\ x^2-3x+2=0$" là:',['$\\forall x\\in\\mathbb{R},\\ x^2-3x+2\\ne0$','$\\exists x\\in\\mathbb{R},\\ x^2-3x+2\\ne0$','$\\forall x\\in\\mathbb{R},\\ x^2-3x+2>0$','$\\forall x\\in\\mathbb{R},\\ x^2-3x+2=0$'],0,'Đổi $\\exists\\to\\forall$ và $=\\to\\ne$.'),
@@ -258,6 +310,7 @@ const ESSAY=[
 
 /* ===== 7. TIỆN ÍCH ===== */
 const L=['A','B','C','D'],$=id=>document.getElementById(id);
+const parseNum=s=>parseFloat(String(s||'').trim().replace(',','.').replace(/\s+/g,''));
 function typeset(){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(()=>{})}
 const _shufCache={};
 function shuffleOpts(it,key){
@@ -268,8 +321,8 @@ function shuffleOpts(it,key){
  it.view={opts:idx.map(i=>it.opts[i]),ans:idx.indexOf(it.ans)};
  _shufCache[k]=it.view}
 function switchView(v){
- ['exam','practice','essay'].forEach(x=>{$('view-'+x).classList.toggle('hidden',x!==v);$('nav-'+x).classList.toggle('active',x===v)});
- if(v==='practice')renderChapList();if(v==='essay')renderEssay('all');typeset();scrollTo({top:0,behavior:'smooth'})}
+ ['exam','sa','practice','essay'].forEach(x=>{$('view-'+x).classList.toggle('hidden',x!==v);$('nav-'+x).classList.toggle('active',x===v)});
+ if(v==='sa')renderSA();if(v==='practice')renderChapList();if(v==='essay')renderEssay('all');typeset();scrollTo({top:0,behavior:'smooth'})}
 
 /* ===== 8. THI THỬ ===== */
 let cur=Object.keys(EXAMS)[0],submitted=false,timerId=null,secs=2700;
@@ -317,11 +370,10 @@ function submitExam(){
    lines.push(`• <b>${s.text.slice(0,2)}</b> ${s.ans?'Đúng':'Sai'} — ${s.exp}`)});
   score+=MAP[r];cs[it.chap].got+=MAP[r];if(r<4)cs[it.chap].w++;mark(it.id,r===4);
   show(it.id,`<b>Đúng ${r}/4 ý (+${MAP[r]}đ):</b><br>${lines.join('<br>')}`)});
- const num=s=>parseFloat(String(s||'').trim().replace(',','.').replace(/\s+/g,''));
  ex.part3.forEach(it=>{cs[it.chap].t++;cs[it.chap].max+=0.5;
-  const u=num($('i-'+it.id).value),ok=!isNaN(u)&&Math.abs(u-num(it.ans))<1e-9;
+  const u=parseNum($('i-'+it.id).value),ok=!isNaN(u)&&Math.abs(u-parseNum(it.ans))<1e-9;
   if(ok){score+=0.5;cs[it.chap].got+=0.5}else cs[it.chap].w++;mark(it.id,ok);
-  show(it.id,`<b>${ok?'✅ Chính xác (+0,5đ)!':'❌ Chưa đúng.'}</b> Đáp số: <b>${it.ans}</b>. ${it.exp}`)});
+  show(it.id,`<b>${ok?'✅ Chính xác (+0,5đ)!':'❌ Chưa đúng.'}</b> Đáp số: <b>${it.ans.replace('.',',')}</b>. ${it.exp}`)});
  document.querySelectorAll('#exam-form input').forEach(i=>i.disabled=true);
  if(!st.done.includes(cur))st.done.push(cur);
  st.wrong={};Object.keys(cs).forEach(c=>{if(cs[c].w>0)st.wrong[c]=cs[c].w});
@@ -343,6 +395,55 @@ function diagnose(score,cs){
   <div style="display:flex;justify-content:space-between"><b>${CH[c].short}</b><span class="badge ${w?'b-bad':'b-ok'}">${badgeTxt}</span></div>
   <div style="font-size:.92rem;margin-top:6px">${CH[c].name}</div></div></div>`}).join('')}</div>${banner}`;
  $('result').classList.remove('hidden')}
+
+/* ===== 8B. LUYỆN TRẢ LỜI NGẮN (28 CÂU) ===== */
+let saFilter='all',saState={};
+function renderSA(f){
+ if(f)saFilter=f;
+ const tabs=[{id:'all',label:'Tất cả (28 câu)'},{id:'c16',label:'Phần A: Câu 16 — Hợp lực (14 câu)'},{id:'c17',label:'Phần B: Câu 17 — Thống kê (14 câu)'}];
+ $('sa-filter').innerHTML=tabs.map(t=>`<button class="pill ${saFilter===t.id?'active':''}" onclick="renderSA('${t.id}')">${t.label}</button>`).join('');
+ const list=SA_BANK.filter(x=>saFilter==='all'||x.grp===saFilter);
+ $('sa-list').innerHTML=list.map((it,idx)=>{
+  const s=saState[it.id]||{val:'',checked:false,ok:false};
+  const cls=s.checked?(s.ok?'right':'wrong'):'';
+  const dispAns=it.ans.replace('.',',');
+  return `<div class="card q ${cls}" id="sab-${it.id}">
+   <div class="qt"><span><b>Câu ${idx+1}.</b> ${it.q}</span><span class="ctag">${it.tag}</span></div>
+   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <b>Đáp số:</b>
+    <input class="sa" id="sai-${it.id}" value="${s.val.replace(/"/g,'&quot;')}" oninput="saState['${it.id}']={...(saState['${it.id}']||{}),val:this.value}" onkeydown="if(event.key==='Enter'){event.preventDefault();checkOneSA('${it.id}')}" placeholder="Nhập kết quả..." ${s.checked?'disabled':''}>
+    ${s.checked?`<button class="btn btn-o sm" onclick="redoOneSA('${it.id}')">Làm lại câu này</button>`:`<button class="btn btn-p sm" onclick="checkOneSA('${it.id}')">Kiểm tra</button>`}
+   </div>
+   <div class="exp ${s.checked?'':'hidden'}" id="sae-${it.id}"><b>${s.ok?'✅ Chính xác!':'❌ Chưa đúng.'}</b> Đáp số: <b>${dispAns}</b>. ${it.exp}</div>
+  </div>`;
+ }).join('');
+ updateSABadge();typeset()}
+
+function checkOneSA(id,silent){
+ const it=SA_BANK.find(x=>x.id===id);if(!it)return;
+ const inp=$('sai-'+id);const raw=inp?inp.value:(saState[id]?.val||'');
+ const u=parseNum(raw),ok=!isNaN(u)&&Math.abs(u-parseNum(it.ans))<1e-9;
+ saState[id]={val:raw,checked:true,ok};
+ if(!silent)renderSA();
+}
+function redoOneSA(id){
+ saState[id]={val:'',checked:false,ok:false};
+ renderSA();
+}
+function submitSA(){
+ const list=SA_BANK.filter(x=>saFilter==='all'||x.grp===saFilter);
+ list.forEach(it=>checkOneSA(it.id,true));
+ renderSA();
+}
+function resetSA(){
+ if(!confirm('Xóa toàn bộ bài làm ở phần Trả lời ngắn để làm lại từ đầu?'))return;
+ saState={};renderSA();
+}
+function updateSABadge(){
+ const checked=Object.values(saState).filter(x=>x.checked);
+ const right=checked.filter(x=>x.ok).length;
+ $('sa-score-badge').textContent=checked.length?`Đã chấm: ${right}/${checked.length} câu đúng`:'28 câu luyện tập';
+}
 
 /* ===== 9. CỦNG CỐ ===== */
 function renderChapList(){
