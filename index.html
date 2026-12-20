@@ -102,7 +102,7 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--bd);paddi
 <!-- TAB 3: CỦNG CỐ TRẮC NGHIỆM -->
 <section id="view-practice" class="hidden">
  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-  <div><h2>🎯 Luyện trắc nghiệm củng cố theo chương</h2><p style="color:var(--muted);margin:0">Chọn chương bạn vừa làm sai để luyện thêm.</p></div>
+  <div><h2>🎯 Luyện trắc nghiệm củng cố theo chương (150 câu chuẩn Ma trận)</h2><p style="color:var(--muted);margin:0">Chọn chương bạn vừa làm sai để luyện tập (gồm cả Trắc nghiệm 4 lựa chọn Câu 1–12 và Đúng/Sai Câu 13–15).</p></div>
   <button class="btn btn-a" onclick="switchView('essay')">✍️ Đã vững — Sang Tự luận →</button></div>
   <div class="grid" id="chap-list"></div></div>
  <div id="prac-ws" class="card hidden"></div>
@@ -403,19 +403,311 @@ const SA_BANK=[
  {id:'sa17-14',grp:'c17',tag:'Dạng 17.5 • Tứ phân vị & ΔQ',q:'Kết quả đo thời gian hoàn thành một bài kiểm tra trực tuyến (đơn vị: phút) của $15$ học sinh được sắp xếp theo thứ tự tăng dần: $$18;\\quad 19;\\quad 20;\\quad 20;\\quad 21;\\quad 22;\\quad 23;\\quad 24;\\quad 25;\\quad 25;\\quad 26;\\quad 27;\\quad 28;\\quad 29;\\quad 30.$$ Tính khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu trên.',ans:'7',exp:'$Q_2 = 24$ (vị trí 8). Nửa dưới $7$ số đầu có $Q_1 = 20$; nửa trên $7$ số cuối có $Q_3 = 27 \\Rightarrow \\Delta_Q = 27 - 20 = 7$.'}
 ];
 
-/* ===== 5. CỦNG CỐ THEO CHƯƠNG ===== */
+/* ===== 5. CỦNG CỐ THEO CHƯƠNG (150 CÂU: 120 TRẮC NGHIỆM + 30 ĐÚNG/SAI) ===== */
+const pmc=(id,chap,tag,q,opts,ans,exp)=>({id,type:'mc',chap,tag,q,opts,ans,exp});
+const ptf=(id,chap,tag,stem,items)=>({id,type:'tf',chap,tag,stem,items:items.map(([text,ans,exp])=>({text,ans,exp}))});
+
 const PRAC={
- c1:[mc('','c1','Phủ định của "$\\exists x\\in\\mathbb{R},\\ x^2-3x+2=0$" là:',['$\\forall x\\in\\mathbb{R},\\ x^2-3x+2\\ne0$','$\\exists x\\in\\mathbb{R},\\ x^2-3x+2\\ne0$','$\\forall x\\in\\mathbb{R},\\ x^2-3x+2>0$','$\\forall x\\in\\mathbb{R},\\ x^2-3x+2=0$'],0,'Đổi $\\exists\\to\\forall$ và $=\\to\\ne$.'),
-     mc('','c1','Cho $A=[0;4]$ và $B=(2;6)$. Tập $B\\setminus A$ là:',['$(4;6)$','$[4;6)$','$[0;2]$','$[0;2)$'],0,'Bỏ đoạn $[0;4]$ khỏi $(2;6)$ còn $(4;6)$.')],
- c2:[mc('','c2','Điểm nào thuộc miền nghiệm của $2x+3y-6<0$?',['$(1;1)$','$(2;2)$','$(3;0)$','$(0;2)$'],0,'$2+3-6=-1<0$.'),
-     mc('','c2','Giá trị nhỏ nhất của $F=2x+5y$ với $x\\ge1$, $y\\ge2$ là:',['$12$','$7$','$9$','$10$'],0,'$F\\ge2\\cdot1+5\\cdot2=12$.')],
- c3:[mc('','c3','Cho $\\sin\\alpha=\\frac35$ với $90^\\circ<\\alpha<180^\\circ$. Tính $\\cos\\alpha$:',['$-\\frac45$','$\\frac45$','$-\\frac34$','$\\frac34$'],0,'$\\cos^2\\alpha=\\frac{16}{25}$, góc tù nên $\\cos\\alpha=-\\frac45$.'),
-     mc('','c3','Tam giác $ABC$ có $a=7$, $b=5$, $c=8$. Số đo góc $A$ là:',['$60^\\circ$','$30^\\circ$','$120^\\circ$','$45^\\circ$'],0,'$\\cos A=\\frac{25+64-49}{80}=\\frac12$.'),
-     mc('','c3','Tam giác $ABC$ có $AB=4$, $AC=6$, $\\widehat A=120^\\circ$. Diện tích là:',['$6\\sqrt3$','$12\\sqrt3$','$12$','$6$'],0,'$S=\\frac12\\cdot4\\cdot6\\cdot\\sin120^\\circ=6\\sqrt3$.')],
- c4:[mc('','c4','Cho $A(3;-2)$, $B(-1;4)$. Độ dài $AB$ là:',['$2\\sqrt{13}$','$\\sqrt{26}$','$10$','$2\\sqrt5$'],0,'$\\overrightarrow{AB}=(-4;6)\\Rightarrow AB=\\sqrt{52}$.'),
-     mc('','c4','Cho $\\vec u=(2;5)$, $\\vec v=(-4;k)$. Hai vectơ cùng phương khi $k$ bằng:',['$-10$','$10$','$-\\frac85$','$\\frac85$'],0,'$\\frac{-4}{2}=\\frac k5\\Rightarrow k=-10$.')],
- c5:[mc('','c5','Phương sai của mẫu $2;4;6;8;10$ bằng:',['$8$','$2\\sqrt2$','$6$','$4$'],0,'$\\bar x=6$, $s^2=\\frac{40}{5}=8$.'),
-     mc('','c5','Đại lượng nào ít bị ảnh hưởng bởi giá trị ngoại lệ?',['Số trung vị','Số trung bình','Khoảng biến thiên','Phương sai'],0,'Trung vị chỉ phụ thuộc vị trí giữa.')]};
+ c1:[
+  // Câu 1 (NB). Mệnh đề, tính đúng/sai
+  pmc('p1-1','c1','Câu 1 (NB) • Mệnh đề','Câu nào là mệnh đề?',['Hôm nay trời đẹp quá!','$2 + 3 = 6$','$x + 1 > 2$','Bạn đi đâu đấy?'],1,'Mệnh đề sai nhưng vẫn là mệnh đề.'),
+  pmc('p1-2','c1','Câu 1 (NB) • Mệnh đề','Mệnh đề đúng là:',['$17$ là hợp số','$\\pi < 3$','$\\sqrt{2}$ là số vô tỉ','$5$ chia hết cho $2$'],2,'$\\sqrt{2}$ là số vô tỉ.'),
+  pmc('p1-3','c1','Câu 1 (NB) • Mệnh đề','Mệnh đề sai là:',['$2$ là số nguyên tố chẵn','$9$ là số chính phương','$15$ chia hết cho $4$','$7$ là số lẻ'],2,'$15$ không chia hết cho $4$.'),
+  pmc('p1-4','c1','Câu 1 (NB) • Mệnh đề','Mệnh đề "$\\forall x \\in \\mathbb{R},\\; x^2 \\ge 0$" là:',['Đúng','Sai vì $x = 0$','Sai vì $x < 0$','Không phải mệnh đề'],0,'Bình phương của mọi số thực luôn lớn hơn hoặc bằng $0$.'),
+  pmc('p1-5','c1','Câu 1 (NB) • Mệnh đề','Mệnh đề "Mọi số tự nhiên đều chia hết cho $2$" là:',['Đúng','Sai','Không phải mệnh đề','Không xác định'],1,'Sai (ví dụ số $1$ hoặc $3$ không chia hết cho $2$).'),
+  pmc('p1-6','c1','Câu 1 (NB) • Mệnh đề','Mệnh đề "$\\exists x \\in \\mathbb{R},\\; x^2 - 4 = 0$" là:',['Đúng','Sai','Không xác định','Không phải mệnh đề'],0,'Đúng (tồn tại $x = 2$ hoặc $x = -2$).'),
+  pmc('p1-7','c1','Câu 1 (NB) • Mệnh đề','Câu nào KHÔNG là mệnh đề?',['Hà Nội là thủ đô của Việt Nam','$3 > 5$','Hôm nay là thứ mấy?','$2$ là số nguyên tố'],2,'Câu nghi vấn không phải là mệnh đề.'),
+  pmc('p1-8','c1','Câu 1 (NB) • Mệnh đề','Mệnh đề "Nếu $2 > 3$ thì $1 > 5$" là:',['Đúng','Sai','Không phải mệnh đề','Không xác định'],0,'Vế trước sai nên mệnh đề kéo theo đúng.'),
+  pmc('p1-9','c1','Câu 1 (NB) • Mệnh đề','Mệnh đề đúng:',['Tổng hai số lẻ luôn là số lẻ','Tổng hai số lẻ luôn là số chẵn','Tích hai số lẻ là số chẵn','Hiệu hai số lẻ là số lẻ'],1,'$(2k+1)+(2m+1)=2(k+m+1)$ là số chẵn.'),
+  pmc('p1-10','c1','Câu 1 (NB) • Mệnh đề','Mệnh đề tương đương đúng:',['$n$ chia hết cho $6 \\Leftrightarrow n$ chia hết cho $3$','$ABCD$ là hình vuông $\\Leftrightarrow ABCD$ là hình chữ nhật','Tam giác $ABC$ đều $\\Leftrightarrow ABC$ cân và có một góc bằng $60^\\circ$','$a > b \\Leftrightarrow a^2 > b^2$'],2,'Tam giác cân có một góc $60^\\circ$ thì cả ba góc đều bằng $60^\\circ$ nên là tam giác đều.'),
+  // Câu 2 (NB). Phần tử, ∈, ∉, ⊂
+  pmc('p2-1','c1','Câu 2 (NB) • Tập hợp','Cho $A = \\{x \\in \\mathbb{N} \\mid x < 4\\}$. Liệt kê phần tử của $A$:',['$\\{1; 2; 3\\}$','$\\{0; 1; 2; 3\\}$','$\\{0; 1; 2; 3; 4\\}$','$\\{1; 2; 3; 4\\}$'],1,'Tập số tự nhiên $\\mathbb{N}$ bắt đầu từ số $0$.'),
+  pmc('p2-2','c1','Câu 2 (NB) • Tập hợp','Cho $A = \\{1; 2; 3\\}$. Khẳng định đúng:',['$1 \\subset A$','$\\{1\\} \\in A$','$\\{1\\} \\subset A$','$4 \\in A$'],2,'Tập hợp con dùng kí hiệu $\\subset$, phần tử dùng $\\in$.'),
+  pmc('p2-3','c1','Câu 2 (NB) • Tập hợp','Số phần tử của $\\{x \\in \\mathbb{Z} \\mid |x| \\le 2\\}$ là:',['$3$','$4$','$5$','$6$'],2,'Gồm $5$ phần tử: $\\{-2; -1; 0; 1; 2\\}$.'),
+  pmc('p2-4','c1','Câu 2 (NB) • Tập hợp','Số tập con của $\\{a; b; c\\}$ là:',['$3$','$6$','$8$','$9$'],2,'Số tập con là $2^3 = 8$.'),
+  pmc('p2-5','c1','Câu 2 (NB) • Tập hợp','Cho $B = \\{x \\in \\mathbb{R} \\mid x^2 - 3x + 2 = 0\\}$. Khẳng định đúng:',['$0 \\in B$','$1 \\in B$','$3 \\in B$','$-1 \\in B$'],1,'$x^2 - 3x + 2 = 0 \\Leftrightarrow x = 1$ hoặc $x = 2$, nên $1 \\in B$.'),
+  pmc('p2-6','c1','Câu 2 (NB) • Tập hợp','Tập nào là tập rỗng?',['$\\{x \\in \\mathbb{R} \\mid x^2 + 1 = 0\\}$','$\\{x \\in \\mathbb{R} \\mid x^2 - 1 = 0\\}$','$\\{x \\in \\mathbb{N} \\mid x^2 = 4\\}$','$\\{x \\in \\mathbb{Z} \\mid x^2 = 0\\}$'],0,'Phương trình $x^2 + 1 = 0$ vô nghiệm trên $\\mathbb{R}$.'),
+  pmc('p2-7','c1','Câu 2 (NB) • Tập hợp','Cho $A = \\{0; 1; 2\\}$, $B = \\{0; 1; 2; 3; 4\\}$. Khẳng định đúng:',['$B \\subset A$','$A \\subset B$','$A = B$','$A \\in B$'],1,'Mọi phần tử của $A$ đều thuộc $B$ nên $A \\subset B$.'),
+  pmc('p2-8','c1','Câu 2 (NB) • Tập hợp','Số phần tử của $\\{x \\in \\mathbb{N}^* \\mid x \\le 5,\\; x \\text{ lẻ}\\}$ là:',['$2$','$3$','$4$','$5$'],1,'Tập gồm $3$ phần tử: $\\{1; 3; 5\\}$.'),
+  pmc('p2-9','c1','Câu 2 (NB) • Tập hợp','Khẳng định đúng:',['$\\mathbb{Z} \\subset \\mathbb{N}$','$\\mathbb{Q} \\subset \\mathbb{Z}$','$\\mathbb{N}^* \\subset \\mathbb{N}$','$\\mathbb{R} \\subset \\mathbb{Q}$'],2,'Quan hệ bao hàm chuẩn: $\\mathbb{N}^* \\subset \\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$.'),
+  pmc('p2-10','c1','Câu 2 (NB) • Tập hợp','Số tập con có đúng $2$ phần tử của $\\{1; 2; 3; 4\\}$ là:',['$4$','$6$','$8$','$12$'],1,'Gồm $6$ tập: $\\{1;2\\}, \\{1;3\\}, \\{1;4\\}, \\{2;3\\}, \\{2;4\\}, \\{3;4\\}$.'),
+  // Câu 3 (TH). Giao, hợp, hiệu trên R
+  pmc('p3-1','c1','Câu 3 (TH) • Phép toán tập hợp','Cho $A = [1; 5]$, $B = (3; 7)$. Tìm $A \\cap B$:',['$(3; 5)$','$(3; 5]$','$[1; 7)$','$[3; 5]$'],1,'Phần chung của $[1;5]$ và $(3;7)$ là $(3;5]$.'),
+  pmc('p3-2','c1','Câu 3 (TH) • Phép toán tập hợp','Cho $A = (-\\infty; 2)$, $B = [0; +\\infty)$. Tìm $A \\cap B$:',['$[0; 2)$','$(0; 2)$','$[0; 2]$','$\\mathbb{R}$'],0,'Giao của hai khoảng là $[0; 2)$.'),
+  pmc('p3-3','c1','Câu 3 (TH) • Phép toán tập hợp','Cho $A = [-2; 3)$, $B = (1; 4]$. Tìm $A \\cup B$:',['$[-2; 4]$','$(-2; 4)$','$[-2; 4)$','$(1; 3)$'],0,'Hợp của hai tập là $[-2; 4]$.'),
+  pmc('p3-4','c1','Câu 3 (TH) • Phép toán tập hợp','Cho $A = [-3; 2]$, $B = (0; 5)$. Tìm $A \\setminus B$:',['$[-3; 0)$','$[-3; 0]$','$(0; 2]$','$[2; 5)$'],1,'Vì $0 \\notin B$ nên $0$ vẫn thuộc $A \\setminus B$, kết quả là $[-3; 0]$.'),
+  pmc('p3-5','c1','Câu 3 (TH) • Phép toán tập hợp','Cho $A = (-\\infty; 3]$, $B = (1; +\\infty)$. Tìm $A \\cap B$:',['$(1; 3)$','$[1; 3]$','$(1; 3]$','$(3; +\\infty)$'],2,'Giao của hai tập là $(1; 3]$.'),
+  pmc('p3-6','c1','Câu 3 (TH) • Phép toán tập hợp','Cho $A = (-1; 4)$, $B = [2; 6]$. Tìm $A \\cup B$:',['$(-1; 6)$','$(-1; 6]$','$[2; 4)$','$[-1; 6]$'],1,'Hợp của hai tập là $(-1; 6]$.'),
+  pmc('p3-7','c1','Câu 3 (TH) • Phép toán tập hợp','Cho $A = [0; 4]$, $B = (1; 3)$. Tìm $A \\setminus B$:',['$[0; 1] \\cup [3; 4]$','$(0; 1) \\cup (3; 4)$','$[0; 1) \\cup (3; 4]$','$\\varnothing$'],0,'Vì $1, 3 \\notin B$ nên $1$ và $3$ vẫn giữ lại: $[0; 1] \\cup [3; 4]$.'),
+  pmc('p3-8','c1','Câu 3 (TH) • Phép toán tập hợp','Cho $A = (-\\infty; 2]$. Phần bù của $A$ trong $\\mathbb{R}$ là:',['$[2; +\\infty)$','$(2; +\\infty)$','$(-\\infty; 2)$','$(-2; +\\infty)$'],1,'$C_{\\mathbb{R}}A = \\mathbb{R} \\setminus (-\\infty; 2] = (2; +\\infty)$.'),
+  pmc('p3-9','c1','Câu 3 (TH) • Phép toán tập hợp','Cho $A = \\{x \\in \\mathbb{R} \\mid -2 \\le x < 3\\}$, $B = \\{x \\in \\mathbb{R} \\mid x > 0\\}$. Tìm $A \\cap B$:',['$[-2; 0)$','$(0; 3)$','$[0; 3)$','$(0; 3]$'],1,'$[-2; 3) \\cap (0; +\\infty) = (0; 3)$.'),
+  pmc('p3-10','c1','Câu 3 (TH) • Phép toán tập hợp','Số số nguyên thuộc $[-2; 3) \\cap (0; 5)$ là:',['$1$','$2$','$3$','$4$'],1,'Giao là $(0; 3)$, gồm $2$ số nguyên là $1$ và $2$.')
+ ],
+
+ c2:[
+  // Câu 4 (NB). BPT bậc nhất hai ẩn, kiểm tra nghiệm
+  pmc('p4-1','c2','Câu 4 (NB) • BPT bậc nhất 2 ẩn','BPT bậc nhất hai ẩn là:',['$x^2 + y > 1$','$2x - 3y \\le 5$','$\\frac{1}{x} + y < 2$','$x + y^2 \\ge 0$'],1,'Dạng $ax + by \\le c$ với $a, b$ không đồng thời bằng $0$.'),
+  pmc('p4-2','c2','Câu 4 (NB) • BPT bậc nhất 2 ẩn','Cặp nào là nghiệm của $2x + y < 3$?',['$(1; 1)$','$(0; 2)$','$(2; 0)$','$(2; 1)$'],1,'Thay $(0; 2)$: $2\\cdot 0 + 2 = 2 < 3$ (đúng).'),
+  pmc('p4-3','c2','Câu 4 (NB) • BPT bậc nhất 2 ẩn','Cặp $(-1; 3)$ là nghiệm của:',['$x + y < 1$','$x - y > 0$','$2x + y \\ge 1$','$3x - y > 0$'],2,'Thay $(-1; 3)$: $2(-1) + 3 = 1 \\ge 1$ (đúng).'),
+  pmc('p4-4','c2','Câu 4 (NB) • BPT bậc nhất 2 ẩn','Cặp $(0; 0)$ là nghiệm của:',['$x + y > 1$','$2x - y \\ge 1$','$x - 2y \\le 3$','$3x + y > 2$'],2,'Thay $(0; 0)$: $0 - 0 = 0 \\le 3$ (đúng).'),
+  pmc('p4-5','c2','Câu 4 (NB) • BPT bậc nhất 2 ẩn','Điểm $(1; -1)$ thuộc miền nghiệm của:',['$x + y > 0$','$x - y > 1$','$2x + y < 0$','$x + 3y > 1$'],1,'Thay $(1; -1)$: $1 - (-1) = 2 > 1$ (đúng).'),
+  pmc('p4-6','c2','Câu 4 (NB) • BPT bậc nhất 2 ẩn','Đường thẳng biên của BPT $2x - y \\le 3$ là:',['$2x - y = 3$','$2x + y = 3$','$x - 2y = 3$','$2x - y = 0$'],0,'Thay dấu bất đẳng thức bằng dấu $=$ được đường thẳng biên $2x - y = 3$.'),
+  pmc('p4-7','c2','Câu 4 (NB) • BPT bậc nhất 2 ẩn','Cặp $(2; -1)$ là nghiệm của:',['$3x + 2y - 4 > 0$','$3x + 2y - 4 \\ge 0$','$x - y < 1$','$x + y < 0$'],1,'Thay $(2; -1)$: $3\\cdot 2 + 2(-1) - 4 = 0 \\ge 0$ (đúng).'),
+  pmc('p4-8','c2','Câu 4 (NB) • BPT bậc nhất 2 ẩn','Giá trị $m$ để $(1; m)$ là nghiệm của $x + 2y \\le 5$:',['$m = 3$','$m = 2$','$m = 4$','$m = 5$'],1,'Thay $(1; m)$: $1 + 2m \\le 5 \\Leftrightarrow m \\le 2$, chọn $m = 2$.'),
+  pmc('p4-9','c2','Câu 4 (NB) • BPT bậc nhất 2 ẩn','Miền nghiệm của $x + y \\le 2$ chứa điểm:',['$(3; 1)$','$(1; 1)$','$(2; 2)$','$(0; 3)$'],1,'Thay $(1; 1)$: $1 + 1 = 2 \\le 2$ (đúng).'),
+  pmc('p4-10','c2','Câu 4 (NB) • BPT bậc nhất 2 ẩn','Cặp $(0; 0)$ KHÔNG là nghiệm của:',['$x + y \\le 1$','$x - y \\ge 0$','$x + y > 0$','$2x + y \\ge 0$'],2,'Thay $(0; 0)$ vào $x + y > 0$ được $0 > 0$ (sai).'),
+  // Câu 5 (TH). Miền nghiệm của hệ BPT
+  pmc('p5-1','c2','Câu 5 (TH) • Hệ BPT bậc nhất 2 ẩn','Hệ $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + y \\le 3 \\end{cases}$. Điểm thuộc miền nghiệm:',['$(2; 2)$','$(1; 1)$','$(-1; 2)$','$(3; 1)$'],1,'$(1; 1)$ thỏa $1 \\ge 0, 1 \\ge 0$ và $1 + 1 = 2 \\le 3$.'),
+  pmc('p5-2','c2','Câu 5 (TH) • Hệ BPT bậc nhất 2 ẩn','Hệ $\\begin{cases} x - y \\ge 0 \\\\ x + y \\le 4 \\end{cases}$. Điểm thuộc miền nghiệm:',['$(1; 2)$','$(3; 1)$','$(0; 3)$','$(4; 1)$'],1,'$(3; 1)$ thỏa $3 - 1 = 2 \\ge 0$ và $3 + 1 = 4 \\le 4$.'),
+  pmc('p5-3','c2','Câu 5 (TH) • Hệ BPT bậc nhất 2 ẩn','Hệ $\\begin{cases} x > 0 \\\\ y > 0 \\\\ 2x + y < 4 \\end{cases}$. Điểm thuộc miền nghiệm:',['$(1; 2)$','$(1; 1)$','$(2; 1)$','$(0; 1)$'],1,'$(1; 1)$ thỏa $1 > 0, 1 > 0$ và $2(1) + 1 = 3 < 4$.'),
+  pmc('p5-4','c2','Câu 5 (TH) • Hệ BPT bậc nhất 2 ẩn','Hệ $\\begin{cases} x + 2y \\ge 2 \\\\ x \\le 3 \\\\ y \\ge 0 \\end{cases}$. Điểm KHÔNG thuộc miền nghiệm:',['$(0; 1)$','$(2; 0)$','$(1; 0)$','$(3; 2)$'],2,'Điểm $(1; 0)$ có $1 + 2(0) = 1 < 2$ nên vi phạm BPT đầu tiên.'),
+  pmc('p5-5','c2','Câu 5 (TH) • Hệ BPT bậc nhất 2 ẩn','Hệ $\\begin{cases} x \\ge 1 \\\\ y \\ge 1 \\\\ x + y \\le 3 \\end{cases}$. Miền nghiệm là tam giác có đỉnh:',['$(1; 1), (2; 1), (1; 2)$','$(0; 0), (3; 0), (0; 3)$','$(1; 1), (3; 1), (1; 3)$','$(1; 1), (2; 2), (3; 0)$'],0,'Giao từng cặp đường thẳng $x=1, y=1, x+y=3$ cho 3 đỉnh $(1;1), (2;1), (1;2)$.'),
+  pmc('p5-6','c2','Câu 5 (TH) • Hệ BPT bậc nhất 2 ẩn','Hệ $\\begin{cases} x \\ge 0,\\; y \\ge 0 \\\\ x \\le 2,\\; y \\le 3 \\end{cases}$. Diện tích miền nghiệm:',['$5$','$6$','$10$','$12$'],1,'Miền nghiệm là hình chữ nhật kích thước $2 \\times 3$, diện tích bằng $6$.'),
+  pmc('p5-7','c2','Câu 5 (TH) • Hệ BPT bậc nhất 2 ẩn','Hệ $\\begin{cases} x \\ge 0,\\; y \\ge 0 \\\\ x + y \\le 2 \\end{cases}$. Diện tích miền nghiệm:',['$1$','$2$','$4$','$\\sqrt{2}$'],1,'Miền nghiệm là tam giác vuông cân có hai cạnh góc vuông bằng $2$: $S = \\frac{1}{2}\\cdot 2\\cdot 2 = 2$.'),
+  pmc('p5-8','c2','Câu 5 (TH) • Hệ BPT bậc nhất 2 ẩn','Cặp nào là nghiệm của hệ $\\begin{cases} x + y \\ge 1 \\\\ x - y \\le 1 \\end{cases}$?',['$(0; 0)$','$(1; 0)$','$(0; -1)$','$(3; 0)$'],1,'$(1; 0)$ thỏa $1 + 0 = 1 \\ge 1$ và $1 - 0 = 1 \\le 1$.'),
+  pmc('p5-9','c2','Câu 5 (TH) • Hệ BPT bậc nhất 2 ẩn','Điểm $O(0; 0)$ thuộc miền nghiệm của hệ:',['$x + y > 1,\\; x > 0$','$x + y \\le 2,\\; x - y \\ge 0$','$x - y > 0,\\; y \\ge 0$','$2x + y \\ge 1,\\; x \\le 0$'],1,'Thay $(0; 0)$ vào $x + y \\le 2$ ($0 \\le 2$) và $x - y \\ge 0$ ($0 \\ge 0$) đều đúng.'),
+  pmc('p5-10','c2','Câu 5 (TH) • Hệ BPT bậc nhất 2 ẩn','Hệ $\\begin{cases} y \\ge 0 \\\\ y \\le x \\\\ x \\le 2 \\end{cases}$. Điểm thuộc miền nghiệm:',['$(1; 2)$','$(2; 1)$','$(3; 1)$','$(1; -1)$'],1,'$(2; 1)$ thỏa $1 \\ge 0$, $1 \\le 2$ và $2 \\le 2$.')
+ ],
+
+ c3:[
+  // Câu 6 (NB). Giá trị lượng giác
+  pmc('p6-1','c3','Câu 6 (NB) • Giá trị lượng giác','$\\sin 30^\\circ = ?$',['$\\dfrac{\\sqrt{3}}{2}$','$\\dfrac{1}{2}$','$\\dfrac{\\sqrt{2}}{2}$','$1$'],1,'$\\sin 30^\\circ = \\dfrac{1}{2}$.'),
+  pmc('p6-2','c3','Câu 6 (NB) • Giá trị lượng giác','$\\cos 120^\\circ = ?$',['$\\dfrac{1}{2}$','$-\\dfrac{1}{2}$','$-\\dfrac{\\sqrt{3}}{2}$','$\\dfrac{\\sqrt{3}}{2}$'],1,'$\\cos 120^\\circ = -\\cos 60^\\circ = -\\dfrac{1}{2}$.'),
+  pmc('p6-3','c3','Câu 6 (NB) • Giá trị lượng giác','$\\tan 135^\\circ = ?$',['$1$','$-1$','$\\sqrt{3}$','$0$'],1,'$\\tan 135^\\circ = -\\tan 45^\\circ = -1$.'),
+  pmc('p6-4','c3','Câu 6 (NB) • Giá trị lượng giác','$\\sin 150^\\circ = ?$',['$-\\dfrac{1}{2}$','$\\dfrac{1}{2}$','$\\dfrac{\\sqrt{3}}{2}$','$-\\dfrac{\\sqrt{3}}{2}$'],1,'$\\sin 150^\\circ = \\sin 30^\\circ = \\dfrac{1}{2}$.'),
+  pmc('p6-5','c3','Câu 6 (NB) • Giá trị lượng giác','$\\cos 180^\\circ = ?$',['$1$','$0$','$-1$','không xác định'],2,'$\\cos 180^\\circ = -1$.'),
+  pmc('p6-6','c3','Câu 6 (NB) • Giá trị lượng giác','$\\sin(180^\\circ - \\alpha) = ?$',['$\\sin\\alpha$','$-\\sin\\alpha$','$\\cos\\alpha$','$-\\cos\\alpha$'],0,'Hai góc bù nhau có sin bằng nhau: $\\sin(180^\\circ - \\alpha) = \\sin\\alpha$.'),
+  pmc('p6-7','c3','Câu 6 (NB) • Giá trị lượng giác','$\\cos(180^\\circ - \\alpha) = ?$',['$\\cos\\alpha$','$-\\cos\\alpha$','$\\sin\\alpha$','$-\\sin\\alpha$'],1,'Hai góc bù nhau có cos đối nhau: $\\cos(180^\\circ - \\alpha) = -\\cos\\alpha$.'),
+  pmc('p6-8','c3','Câu 6 (NB) • Giá trị lượng giác','$\\cot 30^\\circ = ?$',['$\\dfrac{1}{\\sqrt{3}}$','$\\sqrt{3}$','$1$','$0$'],1,'$\\cot 30^\\circ = \\sqrt{3}$.'),
+  pmc('p6-9','c3','Câu 6 (NB) • Giá trị lượng giác','$\\sin^2\\alpha + \\cos^2\\alpha = ?$',['$0$','$1$','$2$','$\\tan\\alpha$'],1,'Hệ thức lượng giác cơ bản: $\\sin^2\\alpha + \\cos^2\\alpha = 1$.'),
+  pmc('p6-10','c3','Câu 6 (NB) • Giá trị lượng giác','$\\tan 120^\\circ = ?$',['$\\sqrt{3}$','$-\\sqrt{3}$','$-\\dfrac{1}{\\sqrt{3}}$','$\\dfrac{1}{\\sqrt{3}}$'],1,'$\\tan 120^\\circ = -\\tan 60^\\circ = -\\sqrt{3}$.'),
+  // Câu 7 (TH). Định lí Côsin, Sin
+  pmc('p7-1','c3','Câu 7 (TH) • Định lí Côsin, Sin','Tam giác $ABC$ có $AB = 3$, $AC = 4$, góc $A = 60^\\circ$. Tính $BC$:',['$\\sqrt{13}$','$\\sqrt{37}$','$5$','$7$'],0,'$BC^2 = 3^2 + 4^2 - 2\\cdot 3\\cdot 4\\cos 60^\\circ = 9 + 16 - 12 = 13 \\Rightarrow BC = \\sqrt{13}$.'),
+  pmc('p7-2','c3','Câu 7 (TH) • Định lí Côsin, Sin','Tam giác $ABC$ có $a = 7$, $b = 8$, $c = 5$. Tính góc $A$:',['$30^\\circ$','$45^\\circ$','$60^\\circ$','$90^\\circ$'],2,'$\\cos A = \\dfrac{8^2 + 5^2 - 7^2}{2\\cdot 8\\cdot 5} = \\dfrac{40}{80} = \\dfrac{1}{2} \\Rightarrow A = 60^\\circ$.'),
+  pmc('p7-3','c3','Câu 7 (TH) • Định lí Côsin, Sin','Tam giác $ABC$ có $a = 5$, góc $A = 30^\\circ$. Bán kính đường tròn ngoại tiếp $R = ?$',['$5$','$10$','$\\dfrac{5}{2}$','$5\\sqrt{3}$'],0,'$R = \\dfrac{a}{2\\sin A} = \\dfrac{5}{2\\sin 30^\\circ} = 5$.'),
+  pmc('p7-4','c3','Câu 7 (TH) • Định lí Côsin, Sin','Tam giác $ABC$ có $a = 2\\sqrt{3}$, $A = 60^\\circ$, $B = 45^\\circ$. Tính $b$:',['$2\\sqrt{2}$','$2\\sqrt{3}$','$4$','$\\sqrt{6}$'],0,'$b = \\dfrac{a\\sin B}{\\sin A} = \\dfrac{2\\sqrt{3}\\cdot \\frac{\\sqrt{2}}{2}}{\\frac{\\sqrt{3}}{2}} = 2\\sqrt{2}$.'),
+  pmc('p7-5','c3','Câu 7 (TH) • Định lí Côsin, Sin','Tam giác có ba cạnh $3, 4, 5$. Bán kính đường tròn ngoại tiếp:',['$2$','$2,5$','$3$','$5$'],1,'Tam giác vuông có cạnh huyền $5$ nên $R = \\dfrac{5}{2} = 2,5$.'),
+  pmc('p7-6','c3','Câu 7 (TH) • Định lí Côsin, Sin','Tam giác $ABC$ có $AB = 4$, $AC = 5$, $BC = 6$. Tính $\\cos A$:',['$\\dfrac{1}{8}$','$\\dfrac{1}{4}$','$\\dfrac{3}{8}$','$\\dfrac{1}{2}$'],0,'$\\cos A = \\dfrac{4^2 + 5^2 - 6^2}{2\\cdot 4\\cdot 5} = \\dfrac{5}{40} = \\dfrac{1}{8}$.'),
+  pmc('p7-7','c3','Câu 7 (TH) • Định lí Côsin, Sin','Tam giác $ABC$ có $AB = 3$, $AC = 5$, góc $A = 120^\\circ$. Tính $BC$:',['$7$','$19$','$\\sqrt{19}$','$8$'],0,'$BC^2 = 3^2 + 5^2 - 2\\cdot 3\\cdot 5\\cos 120^\\circ = 9 + 25 + 15 = 49 \\Rightarrow BC = 7$.'),
+  pmc('p7-8','c3','Câu 7 (TH) • Định lí Côsin, Sin','Tam giác $ABC$ có $a = \\sqrt{3}$, $b = 1$, $c = 2$. Tính góc $C$:',['$30^\\circ$','$60^\\circ$','$90^\\circ$','$120^\\circ$'],2,'Vì $a^2 + b^2 = 3 + 1 = 4 = c^2$ nên tam giác vuông tại $C$, suy ra $C = 90^\\circ$.'),
+  pmc('p7-9','c3','Câu 7 (TH) • Định lí Côsin, Sin','Tam giác $ABC$ có $b = 5$, $B = 30^\\circ$, $C = 45^\\circ$. Tính $c$:',['$5\\sqrt{2}$','$5$','$5\\sqrt{3}$','$10$'],0,'$c = \\dfrac{b\\sin C}{\\sin B} = \\dfrac{5\\cdot \\frac{\\sqrt{2}}{2}}{\\frac{1}{2}} = 5\\sqrt{2}$.'),
+  pmc('p7-10','c3','Câu 7 (TH) • Định lí Côsin, Sin','Tam giác $ABC$ có $AB = 2$, $AC = 3$, $BC = 4$. Tính $\\cos B$:',['$\\dfrac{11}{16}$','$\\dfrac{9}{16}$','$\\dfrac{7}{8}$','$\\dfrac{1}{2}$'],0,'$\\cos B = \\dfrac{2^2 + 4^2 - 3^2}{2\\cdot 2\\cdot 4} = \\dfrac{11}{16}$.'),
+  // Câu 15 (Đúng/Sai). Hệ thức lượng gắn thực tiễn
+  ptf('p15-1','c3','Câu 15 (Đ/S) • Thực tiễn Hệ thức lượng','<b>Bài 1.</b> Để đo khoảng cách giữa hai điểm $B, C$ hai bên bờ hồ, người ta chọn điểm $A$ với $AB = 500\\text{ m}$, $AC = 800\\text{ m}$, góc $\\widehat{BAC} = 60^\\circ$.',[
+   ['a) Công thức $BC^2 = AB^2 + AC^2 - 2\\cdot AB\\cdot AC\\cdot\\cos 60^\\circ$ là đúng.',true,'Định lí côsin trong $\\triangle ABC$.'],
+   ['b) $BC = 700\\text{ m}$.',true,'$BC^2 = 500^2 + 800^2 - 2\\cdot 500\\cdot 800\\cdot \\frac{1}{2} = 490\\,000 \\Rightarrow BC = 700\\text{ m}$.'],
+   ['c) Diện tích tam giác $ABC$ bằng $200\\,000\\sqrt{3}\\text{ m}^2$.',false,'Sai. Đúng là $S = \\frac{1}{2}\\cdot 500\\cdot 800\\cdot \\sin 60^\\circ = 100\\,000\\sqrt{3}\\text{ m}^2$.'],
+   ['d) Đi từ $B$ qua $A$ tới $C$ dài hơn đi thẳng $BC$ là $600\\text{ m}$.',true,'$500 + 800 - 700 = 600\\text{ m}$.']]),
+  ptf('p15-2','c3','Câu 15 (Đ/S) • Thực tiễn Hệ thức lượng','<b>Bài 2.</b> Tại $A$ và $B$ trên mặt đất ($A, B$ và chân tháp $H$ thẳng hàng, $AB = 20\\text{ m}$), góc nâng tới đỉnh tháp $T$ lần lượt là $30^\\circ$ và $45^\\circ$.',[
+   ['a) Góc $\\widehat{ATB} = 15^\\circ$.',true,'Góc ngoài tam giác $ATB$: $45^\\circ - 30^\\circ = 15^\\circ$.'],
+   ['b) $TB = \\dfrac{20\\cdot\\sin 30^\\circ}{\\sin 15^\\circ} \\approx 38,6\\text{ m}$.',true,'Áp dụng định lí Sin trong $\\triangle ATB$.'],
+   ['c) Chiều cao tháp $\\approx 27,3\\text{ m}$.',true,'$TH = TB\\cdot\\sin 45^\\circ \\approx 27,3\\text{ m}$.'],
+   ['d) Nếu góc nâng tại $A$ và $B$ lần lượt là $30^\\circ$ và $60^\\circ$ thì chiều cao tháp bằng $20\\sqrt{3}\\text{ m}$.',false,'Sai. Đúng là $10\\sqrt{3} \\approx 17,3\\text{ m}$.']]),
+  ptf('p15-3','c3','Câu 15 (Đ/S) • Thực tiễn Hệ thức lượng','<b>Bài 3.</b> Hai tàu rời cảng cùng lúc theo hai hướng lập góc $60^\\circ$, vận tốc $20\\text{ km/h}$ và $30\\text{ km/h}$. Sau $2$ giờ, hai tàu cách nhau $d$.',[
+   ['a) $d^2 = 40^2 + 60^2 - 2\\cdot 40\\cdot 60\\cdot\\cos 60^\\circ$.',true,'Sau 2 giờ hai tàu đi được $40\\text{ km}$ và $60\\text{ km}$.'],
+   ['b) $d = 20\\sqrt{7}\\text{ km}$.',true,'$d^2 = 1600 + 3600 - 2400 = 2800 \\Rightarrow d = 20\\sqrt{7}\\text{ km}$.'],
+   ['c) $d \\approx 70\\text{ km}$.',false,'Sai. $d = 20\\sqrt{7} \\approx 52,9\\text{ km}$.'],
+   ['d) Nếu hai hướng lập góc $120^\\circ$ thì $d = 20\\sqrt{19}\\text{ km}$.',true,'$d^2 = 1600 + 3600 + 2400 = 7600 \\Rightarrow d = 20\\sqrt{19}\\text{ km}$.']]),
+  ptf('p15-4','c3','Câu 15 (Đ/S) • Thực tiễn Hệ thức lượng','<b>Bài 4.</b> Mảnh đất hình tam giác có ba cạnh $13\\text{ m}$, $14\\text{ m}$, $15\\text{ m}$.',[
+   ['a) $\\cos$ của góc đối diện cạnh $13\\text{ m}$ bằng $\\dfrac{3}{5}$.',true,'$\\frac{14^2 + 15^2 - 13^2}{2\\cdot 14\\cdot 15} = \\frac{252}{420} = \\frac{3}{5}$.'],
+   ['b) Diện tích mảnh đất là $84\\text{ m}^2$.',true,'Công thức Heron với $p = 21$: $S = \\sqrt{21\\cdot 8\\cdot 7\\cdot 6} = 84\\text{ m}^2$.'],
+   ['c) Trồng cỏ giá $50\\,000\\text{ đồng/m}^2$ thì chi phí là $4\\,800\\,000\\text{ đồng}$.',false,'Sai. Đúng là $84 \\times 50\\,000 = 4\\,200\\,000\\text{ đồng}$.'],
+   ['d) Đường đi ngắn nhất từ đỉnh đối diện cạnh $13\\text{ m}$ tới cạnh đó dài $\\dfrac{168}{13}\\text{ m}$.',true,'Đường cao $h = \\frac{2S}{13} = \\frac{168}{13}\\text{ m}$.']]),
+  ptf('p15-5','c3','Câu 15 (Đ/S) • Thực tiễn Hệ thức lượng','<b>Bài 5.</b> Hai trạm $A, B$ cách nhau $6\\text{ km}$ cùng quan sát tàu $C$ với góc $\\widehat{CAB} = 45^\\circ$, $\\widehat{CBA} = 60^\\circ$.',[
+   ['a) Góc $\\widehat{ACB} = 75^\\circ$.',true,'$180^\\circ - (45^\\circ + 60^\\circ) = 75^\\circ$.'],
+   ['b) $AC \\approx 5,38\\text{ km}$.',true,'$AC = \\frac{6\\sin 60^\\circ}{\\sin 75^\\circ} \\approx 5,38\\text{ km}$.'],
+   ['c) $BC \\approx 6,2\\text{ km}$.',false,'Sai. $BC = \\frac{6\\sin 45^\\circ}{\\sin 75^\\circ} \\approx 4,39\\text{ km}$.'],
+   ['d) Từ $B$ đến $C$ gần hơn từ $A$ đến $C$.',true,'Vì $4,39 < 5,38$ (góc $A <$ góc $B$).']]),
+  ptf('p15-6','c3','Câu 15 (Đ/S) • Thực tiễn Hệ thức lượng','<b>Bài 6.</b> Khu đất tam giác $ABC$ có $AB = 6\\text{ m}$, $AC = 8\\text{ m}$, góc $A = 30^\\circ$.',[
+   ['a) Diện tích là $12\\text{ m}^2$.',true,'$S = \\frac{1}{2}\\cdot 6\\cdot 8\\cdot\\sin 30^\\circ = 12\\text{ m}^2$.'],
+   ['b) $BC^2 = 100 + 48\\sqrt{3}$.',false,'Sai. Đúng là $BC^2 = 6^2 + 8^2 - 2\\cdot 6\\cdot 8\\cos 30^\\circ = 100 - 48\\sqrt{3}$.'],
+   ['c) Trồng hoa $200\\,000\\text{ đồng/m}^2$ thì chi phí là $2\\,400\\,000\\text{ đồng}$.',true,'$12 \\times 200\\,000 = 2\\,400\\,000\\text{ đồng}$.'],
+   ['d) Giữ nguyên $AB, AC$, diện tích lớn nhất khi góc $A = 90^\\circ$, và bằng $24\\text{ m}^2$.',true,'$S = 24\\sin A \\le 24$, đạt khi $A = 90^\\circ$.']]),
+  ptf('p15-7','c3','Câu 15 (Đ/S) • Thực tiễn Hệ thức lượng','<b>Bài 7.</b> Tại $A$ và $B$ (cùng phía, thẳng hàng với chân tháp $H$, $AB = 24\\text{ m}$), góc nâng tới đỉnh $T$ là $30^\\circ$ và $60^\\circ$.',[
+   ['a) Góc $\\widehat{ATB} = 30^\\circ$.',true,'$60^\\circ - 30^\\circ = 30^\\circ$.'],
+   ['b) $TB = 12\\text{ m}$.',false,'Sai. $\\triangle ATB$ cân tại $B$ nên $TB = AB = 24\\text{ m}$.'],
+   ['c) Chiều cao tháp $12\\sqrt{3} \\approx 20,8\\text{ m}$.',true,'$TH = 24\\sin 60^\\circ = 12\\sqrt{3} \\approx 20,8\\text{ m}$.'],
+   ['d) Khoảng cách từ $B$ tới chân tháp là $12\\text{ m}$.',true,'$BH = 24\\cos 60^\\circ = 12\\text{ m}$.']]),
+  ptf('p15-8','c3','Câu 15 (Đ/S) • Thực tiễn Hệ thức lượng','<b>Bài 8.</b> Từ ngã ba $A$ có hai con đường tới $B$ ($300\\text{ m}$) và $C$ ($500\\text{ m}$), hai đường lập góc $120^\\circ$.',[
+   ['a) $BC^2 = AB^2 + AC^2 + 2\\cdot AB\\cdot AC\\cdot\\cos 120^\\circ$.',false,'Sai. Trong định lí côsin phải là dấu "$-$" trước $2\\cdot AB\\cdot AC\\cdot\\cos 120^\\circ$.'],
+   ['b) $BC = 700\\text{ m}$.',true,'$BC^2 = 300^2 + 500^2 - 2\\cdot 300\\cdot 500\\cos 120^\\circ = 490\\,000 \\Rightarrow BC = 700\\text{ m}$.'],
+   ['c) Diện tích tam giác $ABC$ là $37\\,500\\sqrt{3}\\text{ m}^2$.',true,'$S = \\frac{1}{2}\\cdot 300\\cdot 500\\cdot\\sin 120^\\circ = 37\\,500\\sqrt{3}\\text{ m}^2$.'],
+   ['d) Đi từ $B$ qua $A$ tới $C$ dài hơn đi thẳng $BC$ là $100\\text{ m}$.',true,'$300 + 500 - 700 = 100\\text{ m}$.']]),
+  ptf('p15-9','c3','Câu 15 (Đ/S) • Thực tiễn Hệ thức lượng','<b>Bài 9.</b> Mảnh đất tam giác cân $ABC$ có $AB = AC = 10\\text{ m}$, $BC = 12\\text{ m}$.',[
+   ['a) Đường cao hạ từ $A$ bằng $8\\text{ m}$.',true,'$h_a = \\sqrt{10^2 - 6^2} = 8\\text{ m}$.'],
+   ['b) Diện tích bằng $60\\text{ m}^2$.',false,'Sai. $S = \\frac{1}{2}\\cdot 12\\cdot 8 = 48\\text{ m}^2$.'],
+   ['c) Vòng xoay đi qua ba đỉnh $A, B, C$ có bán kính $6,25\\text{ m}$.',true,'$R = \\frac{10\\cdot 10\\cdot 12}{4\\cdot 48} = 6,25\\text{ m}$.'],
+   ['d) Hồ tròn nội tiếp lớn nhất trong mảnh đất có bán kính $3\\text{ m}$.',true,'$r = \\frac{S}{p} = \\frac{48}{16} = 3\\text{ m}$.']]),
+  ptf('p15-10','c3','Câu 15 (Đ/S) • Thực tiễn Hệ thức lượng','<b>Bài 10.</b> Tam giác $ABC$ có $AB = 4$, $AC = 6$, $BC = 8$.',[
+   ['a) $\\cos A = -\\dfrac{1}{4}$.',true,'$\\cos A = \\frac{4^2 + 6^2 - 8^2}{2\\cdot 4\\cdot 6} = -\\frac{12}{48} = -\\frac{1}{4}$.'],
+   ['b) Tam giác $ABC$ có ba góc nhọn.',false,'Sai. Vì $\\cos A < 0$ nên góc $A$ tù.'],
+   ['c) Góc $A \\approx 104,5^\\circ$.',true,'$\\arccos(-0,25) \\approx 104,5^\\circ$.'],
+   ['d) Trung tuyến từ $A$ có độ dài bằng $10$.',false,'Sai. $m_a^2 = \\frac{4^2 + 6^2}{2} - \\frac{8^2}{4} = 10 \\Rightarrow m_a = \\sqrt{10}$.']])
+ ],
+
+ c4:[
+  // Câu 8 (NB). Khái niệm vectơ
+  pmc('p8-1','c4','Câu 8 (NB) • Khái niệm vectơ','Khẳng định đúng:',['Vectơ-không có độ dài bằng $1$','Vectơ-không không cùng phương với vectơ nào','Vectơ-không cùng phương với mọi vectơ','Vectơ-không có hướng xác định'],2,'Quy ước vectơ-không cùng phương, cùng hướng với mọi vectơ.'),
+  pmc('p8-2','c4','Câu 8 (NB) • Khái niệm vectơ','Hình bình hành $ABCD$. Vectơ bằng $\\overrightarrow{AB}$ là:',['$\\overrightarrow{BA}$','$\\overrightarrow{DC}$','$\\overrightarrow{CD}$','$\\overrightarrow{AD}$'],1,'$AB \\parallel DC$, $AB = DC$ và cùng hướng nên $\\overrightarrow{AB} = \\overrightarrow{DC}$.'),
+  pmc('p8-3','c4','Câu 8 (NB) • Khái niệm vectơ','Tam giác $ABC$, $M$ và $N$ lần lượt là trung điểm $AB, AC$. Vectơ cùng hướng với $\\overrightarrow{MN}$:',['$\\overrightarrow{BC}$','$\\overrightarrow{CB}$','$\\overrightarrow{AB}$','$\\overrightarrow{NM}$'],0,'$MN$ là đường trung bình nên $\\overrightarrow{MN} = \\frac{1}{2}\\overrightarrow{BC}$, cùng hướng với $\\overrightarrow{BC}$.'),
+  pmc('p8-4','c4','Câu 8 (NB) • Khái niệm vectơ','Từ $3$ điểm phân biệt $A, B, C$ lập được bao nhiêu vectơ khác vectơ-không?',['$3$','$4$','$6$','$9$'],2,'Có $3\\cdot 2 = 6$ vectơ khác vectơ-không.'),
+  pmc('p8-5','c4','Câu 8 (NB) • Khái niệm vectơ','Từ $4$ điểm phân biệt lập được bao nhiêu vectơ khác vectơ-không?',['$6$','$8$','$12$','$16$'],2,'Có $4\\cdot 3 = 12$ vectơ khác vectơ-không.'),
+  pmc('p8-6','c4','Câu 8 (NB) • Khái niệm vectơ','Hai vectơ bằng nhau khi:',['cùng phương và cùng độ dài','cùng hướng và cùng độ dài','cùng điểm đầu','cùng điểm cuối'],1,'Định nghĩa hai vectơ bằng nhau: cùng hướng và cùng độ dài.'),
+  pmc('p8-7','c4','Câu 8 (NB) • Khái niệm vectơ','Hình vuông $ABCD$ tâm $O$. Khẳng định đúng:',['$\\overrightarrow{AO} = \\overrightarrow{OC}$','$\\overrightarrow{AB} = \\overrightarrow{CD}$','$\\overrightarrow{AB} = \\overrightarrow{AD}$','$\\overrightarrow{OA} = \\overrightarrow{OC}$'],0,'$O$ là trung điểm $AC$ nên $\\overrightarrow{AO} = \\overrightarrow{OC}$.'),
+  pmc('p8-8','c4','Câu 8 (NB) • Khái niệm vectơ','$A, B, C$ thẳng hàng, $B$ nằm giữa $A$ và $C$. Cặp cùng hướng:',['$\\overrightarrow{AB}$ và $\\overrightarrow{CB}$','$\\overrightarrow{BA}$ và $\\overrightarrow{BC}$','$\\overrightarrow{AC}$ và $\\overrightarrow{CB}$','$\\overrightarrow{AB}$ và $\\overrightarrow{BC}$'],3,'Khi $B$ nằm giữa $A$ và $C$ thì $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ cùng hướng.'),
+  pmc('p8-9','c4','Câu 8 (NB) • Khái niệm vectơ','Hình chữ nhật $ABCD$ có $AB = 3$, $AD = 4$. Độ dài vectơ $\\overrightarrow{AC}$:',['$5$','$7$','$12$','$25$'],0,'$|\\overrightarrow{AC}| = AC = \\sqrt{3^2 + 4^2} = 5$.'),
+  pmc('p8-10','c4','Câu 8 (NB) • Khái niệm vectơ','Hình bình hành $ABCD$. Vectơ cùng phương với $\\overrightarrow{AB}$:',['$\\overrightarrow{AD}$','$\\overrightarrow{BC}$','$\\overrightarrow{CD}$','$\\overrightarrow{AC}$'],2,'$CD \\parallel AB$ nên $\\overrightarrow{CD}$ cùng phương với $\\overrightarrow{AB}$.'),
+  // Câu 9 (NB). Tổng, hiệu hai vectơ
+  pmc('p9-1','c4','Câu 9 (NB) • Tổng, hiệu vectơ','$\\overrightarrow{AB} + \\overrightarrow{BC} = ?$',['$\\overrightarrow{AC}$','$\\overrightarrow{CA}$','$\\overrightarrow{AB}$','$\\overrightarrow{BC}$'],0,'Quy tắc ba điểm: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.'),
+  pmc('p9-2','c4','Câu 9 (NB) • Tổng, hiệu vectơ','$\\overrightarrow{AB} - \\overrightarrow{AC} = ?$',['$\\overrightarrow{BC}$','$\\overrightarrow{CB}$','$\\overrightarrow{AB} + \\overrightarrow{AC}$','$\\vec{0}$'],1,'Quy tắc hiệu: $\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}$.'),
+  pmc('p9-3','c4','Câu 9 (NB) • Tổng, hiệu vectơ','Hình bình hành $ABCD$: $\\overrightarrow{AB} + \\overrightarrow{AD} = ?$',['$\\overrightarrow{BD}$','$\\overrightarrow{DB}$','$\\overrightarrow{AC}$','$\\overrightarrow{CA}$'],2,'Quy tắc hình bình hành: $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.'),
+  pmc('p9-4','c4','Câu 9 (NB) • Tổng, hiệu vectơ','Hình bình hành $ABCD$: $\\overrightarrow{AB} - \\overrightarrow{AD} = ?$',['$\\overrightarrow{BD}$','$\\overrightarrow{DB}$','$\\overrightarrow{AC}$','$\\overrightarrow{CA}$'],1,'Quy tắc hiệu: $\\overrightarrow{AB} - \\overrightarrow{AD} = \\overrightarrow{DB}$.'),
+  pmc('p9-5','c4','Câu 9 (NB) • Tổng, hiệu vectơ','$I$ là trung điểm $AB$. $\\overrightarrow{IA} + \\overrightarrow{IB} = ?$',['$\\vec{0}$','$\\overrightarrow{AB}$','$2\\overrightarrow{AB}$','$\\overrightarrow{IA}$'],0,'Tính chất trung điểm: $\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$.'),
+  pmc('p9-6','c4','Câu 9 (NB) • Tổng, hiệu vectơ','$G$ là trọng tâm tam giác $ABC$. $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = ?$',['$\\vec{0}$','$\\overrightarrow{AB}$','$G$','$3\\overrightarrow{GA}$'],0,'Tính chất trọng tâm: $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$.'),
+  pmc('p9-7','c4','Câu 9 (NB) • Tổng, hiệu vectơ','Hình bình hành $ABCD$. Khẳng định đúng:',['$\\overrightarrow{AB} + \\overrightarrow{CD} = \\vec{0}$','$\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{BD}$','$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{CA}$','$\\overrightarrow{AB} - \\overrightarrow{AD} = \\overrightarrow{AC}$'],0,'$\\overrightarrow{AB}$ và $\\overrightarrow{CD}$ là hai vectơ đối nhau nên tổng bằng $\\vec{0}$.'),
+  pmc('p9-8','c4','Câu 9 (NB) • Tổng, hiệu vectơ','$\\overrightarrow{MN} + \\overrightarrow{NP} + \\overrightarrow{PQ} + \\overrightarrow{QM} = ?$',['$\\vec{0}$','$\\overrightarrow{MQ}$','$\\overrightarrow{QM}$','$\\overrightarrow{MP}$'],0,'Đường gấp khúc khép kín có tổng vectơ bằng $\\vec{0}$.'),
+  pmc('p9-9','c4','Câu 9 (NB) • Tổng, hiệu vectơ','$\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} = ?$',['$\\overrightarrow{AD}$','$\\overrightarrow{DA}$','$\\overrightarrow{AC}$','$\\overrightarrow{BD}$'],0,'Quy tắc ba điểm mở rộng: $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} = \\overrightarrow{AD}$.'),
+  pmc('p9-10','c4','Câu 9 (NB) • Tổng, hiệu vectơ','Hình bình hành $ABCD$ tâm $O$. $\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} + \\overrightarrow{OD} = ?$',['$\\vec{0}$','$\\overrightarrow{AC}$','$\\overrightarrow{BD}$','$2\\overrightarrow{AC}$'],0,'$O$ là trung điểm $AC$ và $BD$ nên tổng 4 vectơ bằng $\\vec{0}$.'),
+  // Câu 10 (NB). Tọa độ vectơ, trung điểm, trọng tâm
+  pmc('p10-1','c4','Câu 10 (NB) • Tọa độ vectơ','Cho $A(1; 2)$, $B(4; 6)$. Tọa độ $\\overrightarrow{AB}$:',['$(3; 4)$','$(5; 8)$','$(-3; -4)$','$(3; 8)$'],0,'$\\overrightarrow{AB} = (4 - 1; 6 - 2) = (3; 4)$.'),
+  pmc('p10-2','c4','Câu 10 (NB) • Tọa độ vectơ','Cho $\\vec{a} = (1; -2)$, $\\vec{b} = (3; 1)$. Tính $\\vec{a} + \\vec{b}$:',['$(4; -1)$','$(-2; -3)$','$(4; -3)$','$(2; -1)$'],0,'$\\vec{a} + \\vec{b} = (1 + 3; -2 + 1) = (4; -1)$.'),
+  pmc('p10-3','c4','Câu 10 (NB) • Tọa độ vectơ','Cho $\\vec{a} = (1; -2)$, $\\vec{b} = (3; 1)$. Tính $\\vec{a} - \\vec{b}$:',['$(4; -1)$','$(-2; -3)$','$(2; 3)$','$(-2; -1)$'],1,'$\\vec{a} - \\vec{b} = (1 - 3; -2 - 1) = (-2; -3)$.'),
+  pmc('p10-4','c4','Câu 10 (NB) • Tọa độ vectơ','Trung điểm $M$ của $A(2; -1)$, $B(4; 5)$:',['$(3; 2)$','$(6; 4)$','$(1; 3)$','$(2; 3)$'],0,'$M = \\left(\\frac{2+4}{2}; \\frac{-1+5}{2}\\right) = (3; 2)$.'),
+  pmc('p10-5','c4','Câu 10 (NB) • Tọa độ vectơ','Trọng tâm tam giác $A(1; 2)$, $B(3; -1)$, $C(5; 2)$:',['$(3; 1)$','$(9; 3)$','$(3; 3)$','$(1; 3)$'],0,'$G = \\left(\\frac{1+3+5}{3}; \\frac{2-1+2}{3}\\right) = (3; 1)$.'),
+  pmc('p10-6','c4','Câu 10 (NB) • Tọa độ vectơ','Cho $\\vec{a} = (3; -4)$. Độ dài $|\\vec{a}| = ?$',['$1$','$5$','$7$','$25$'],1,'$|\\vec{a}| = \\sqrt{3^2 + (-4)^2} = 5$.'),
+  pmc('p10-7','c4','Câu 10 (NB) • Tọa độ vectơ','Cho $A(-1; 3)$, $B(2; -2)$. Tọa độ $\\overrightarrow{AB}$:',['$(3; -5)$','$(1; 1)$','$(-3; 5)$','$(3; 5)$'],0,'$\\overrightarrow{AB} = (2 - (-1); -2 - 3) = (3; -5)$.'),
+  pmc('p10-8','c4','Câu 10 (NB) • Tọa độ vectơ','$M(1; 2)$ là trung điểm $AB$, $A(3; 4)$. Tọa độ $B$:',['$(-1; 0)$','$(2; 3)$','$(5; 6)$','$(-1; -2)$'],0,'$B = 2M - A = (2 - 3; 4 - 4) = (-1; 0)$.'),
+  pmc('p10-9','c4','Câu 10 (NB) • Tọa độ vectơ','Tam giác có $A(-1; 0)$, $B(2; 3)$, $C(2; 0)$. Trọng tâm $G$:',['$(1; 1)$','$(3; 3)$','$(1; 3)$','$(3; 1)$'],0,'$G = \\left(\\frac{-1+2+2}{3}; \\frac{0+3+0}{3}\\right) = (1; 1)$.'),
+  pmc('p10-10','c4','Câu 10 (NB) • Tọa độ vectơ','Cho $\\vec{a} = (2; m)$, $\\vec{b} = (n; -1)$, $\\vec{a} = \\vec{b}$. Khi đó:',['$m = -1,\\; n = 2$','$m = 1,\\; n = 2$','$m = -1,\\; n = -2$','$m = 2,\\; n = -1$'],0,'Hai vectơ bằng nhau khi hoành bằng hoành, tung bằng tung: $n = 2, m = -1$.'),
+  // Câu 13 (Đúng/Sai). Tam giác ABC trong Oxy
+  ptf('p13-1','c4','Câu 13 (Đ/S) • Tam giác trong Oxy','<b>Bài 1.</b> Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(1; 1)$, $B(4; 1)$, $C(1; 5)$.',[
+   ['a) $\\overrightarrow{BC} = (-3; 4)$ và $|\\overrightarrow{BC}| = 5$.',true,'$\\overrightarrow{BC} = (1-4; 5-1) = (-3; 4)$, độ dài $\\sqrt{9+16} = 5$.'],
+   ['b) Trọng tâm $G(2; 3)$.',false,'Sai. Đúng là $G\\left(2; \\frac{7}{3}\\right)$.'],
+   ['c) $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 12$.',false,'Sai. $\\overrightarrow{AB}=(3;0)$, $\\overrightarrow{AC}=(0;4) \\Rightarrow \\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 0$.'],
+   ['d) $M$ thỏa $\\overrightarrow{AM} = 2\\overrightarrow{AB} - \\overrightarrow{AC}$ thì $M(7; -3)$.',true,'$\\overrightarrow{AM} = (6; -4) \\Rightarrow M(1+6; 1-4) = (7; -3)$.']]),
+  ptf('p13-2','c4','Câu 13 (Đ/S) • Tam giác trong Oxy','<b>Bài 2.</b> Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(-1; 2)$, $B(2; 5)$, $C(3; -1)$.',[
+   ['a) $|\\overrightarrow{AC}| = 5$.',true,'$\\overrightarrow{AC} = (4; -3) \\Rightarrow |\\overrightarrow{AC}| = \\sqrt{16+9} = 5$.'],
+   ['b) Trọng tâm $G\\left(\\dfrac{4}{3}; 3\\right)$.',false,'Sai. Đúng là $G\\left(\\frac{4}{3}; 2\\right)$.'],
+   ['c) $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 3$.',true,'$\\overrightarrow{AB}=(3;3)$, $\\overrightarrow{AC}=(4;-3) \\Rightarrow 12 - 9 = 3$.'],
+   ['d) $M$ thỏa $\\overrightarrow{AM} = \\overrightarrow{AB} + \\overrightarrow{AC}$ thì $M(7; 0)$.',false,'Sai. $\\overrightarrow{AM} = (7; 0) \\Rightarrow M(-1+7; 2+0) = (6; 2)$.']]),
+  ptf('p13-3','c4','Câu 13 (Đ/S) • Tam giác trong Oxy','<b>Bài 3.</b> Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(0; 3)$, $B(-2; -1)$, $C(4; 1)$.',[
+   ['a) $\\overrightarrow{AB} = (-2; -4)$.',true,'$(-2 - 0; -1 - 3) = (-2; -4)$.'],
+   ['b) Trung điểm $BC$ là $(1; 0)$.',true,'$\\left(\\frac{-2+4}{2}; \\frac{-1+1}{2}\\right) = (1; 0)$.'],
+   ['c) Tam giác $ABC$ vuông tại $A$.',true,'$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = (-2)\\cdot 4 + (-4)\\cdot(-2) = 0$.'],
+   ['d) $M$ thỏa $2\\overrightarrow{MA} = \\overrightarrow{MB}$ thì $M(-2; -7)$.',false,'Sai. $2(0-x)=-2-x \\Rightarrow x=2$, $2(3-y)=-1-y \\Rightarrow y=7$, đúng là $M(2; 7)$.']]),
+  ptf('p13-4','c4','Câu 13 (Đ/S) • Tam giác trong Oxy','<b>Bài 4.</b> Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(2; 0)$, $B(0; 4)$, $C(-2; 0)$.',[
+   ['a) $|\\overrightarrow{AB}| = |\\overrightarrow{BC}|$.',true,'Cùng bằng $\\sqrt{20} = 2\\sqrt{5}$.'],
+   ['b) Trọng tâm $G(0; 2)$.',false,'Sai. Đúng là $G\\left(0; \\frac{4}{3}\\right)$.'],
+   ['c) $\\overrightarrow{BA}\\cdot\\overrightarrow{BC} = 12$.',true,'$\\overrightarrow{BA}=(2;-4)$, $\\overrightarrow{BC}=(-2;-4) \\Rightarrow -4 + 16 = 12$.'],
+   ['d) $M$ thỏa $\\overrightarrow{MA} + \\overrightarrow{MC} = \\overrightarrow{MB}$ thì $M(0; -4)$.',true,'$2\\overrightarrow{MO} = \\overrightarrow{MB}$ ($O$ là trung điểm $AC$) $\\Rightarrow M(0; -4)$.']]),
+  ptf('p13-5','c4','Câu 13 (Đ/S) • Tam giác trong Oxy','<b>Bài 5.</b> Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(1; -1)$, $B(5; 2)$, $C(-2; 3)$.',[
+   ['a) $|\\overrightarrow{AB}| = 5$.',true,'$\\overrightarrow{AB} = (4; 3) \\Rightarrow |\\overrightarrow{AB}| = 5$.'],
+   ['b) Trung điểm $BC$ là $(3; 5)$.',false,'Sai. Trung điểm $BC$ là $\\left(\\frac{3}{2}; \\frac{5}{2}\\right)$.'],
+   ['c) $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 0$.',true,'$\\overrightarrow{AC} = (-3; 4) \\Rightarrow 4(-3) + 3\\cdot 4 = 0$.'],
+   ['d) $M$ thỏa $\\overrightarrow{CM} = 2\\overrightarrow{AB}$ thì $M(6; 9)$.',true,'$M = C + 2\\overrightarrow{AB} = (-2+8; 3+6) = (6; 9)$.']]),
+  ptf('p13-6','c4','Câu 13 (Đ/S) • Tam giác trong Oxy','<b>Bài 6.</b> Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(0; 0)$, $B(6; 0)$, $C(0; 8)$.',[
+   ['a) $|\\overrightarrow{BC}| = 10$.',true,'$\\overrightarrow{BC} = (-6; 8) \\Rightarrow |\\overrightarrow{BC}| = 10$.'],
+   ['b) Trọng tâm $G\\left(2; \\dfrac{8}{3}\\right)$.',true,'$\\left(\\frac{0+6+0}{3}; \\frac{0+0+8}{3}\\right) = \\left(2; \\frac{8}{3}\\right)$.'],
+   ['c) $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 0$.',true,'$(6;0)\\cdot(0;8) = 0$.'],
+   ['d) $M$ thỏa $\\overrightarrow{AM} = \\dfrac{1}{2}(\\overrightarrow{AB} + \\overrightarrow{AC})$ thì $M(6; 8)$.',false,'Sai. $M$ là trung điểm $BC$ nên $M(3; 4)$.']]),
+  ptf('p13-7','c4','Câu 13 (Đ/S) • Tam giác trong Oxy','<b>Bài 7.</b> Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(-3; 1)$, $B(1; -1)$, $C(2; 4)$.',[
+   ['a) $\\overrightarrow{AB} = (4; -2)$.',true,'$(1 - (-3); -1 - 1) = (4; -2)$.'],
+   ['b) Trọng tâm $G\\left(0; \\dfrac{4}{3}\\right)$.',true,'$\\left(\\frac{-3+1+2}{3}; \\frac{1-1+4}{3}\\right) = \\left(0; \\frac{4}{3}\\right)$.'],
+   ['c) $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 14$.',true,'$\\overrightarrow{AC} = (5; 3) \\Rightarrow 4\\cdot 5 + (-2)\\cdot 3 = 14$.'],
+   ['d) $M$ thỏa $\\overrightarrow{MA} + 2\\overrightarrow{MB} = \\vec{0}$ thì $M(-1; -1)$.',false,'Sai. Đúng là $M\\left(-\\frac{1}{3}; -\\frac{1}{3}\\right)$.']]),
+  ptf('p13-8','c4','Câu 13 (Đ/S) • Tam giác trong Oxy','<b>Bài 8.</b> Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(2; 3)$, $B(-1; 1)$, $C(5; -2)$.',[
+   ['a) $|\\overrightarrow{BC}| = 3\\sqrt{5}$.',true,'$\\overrightarrow{BC} = (6; -3) \\Rightarrow \\sqrt{36 + 9} = 3\\sqrt{5}$.'],
+   ['b) Trung điểm $AB$ là $\\left(\\dfrac{1}{2}; 2\\right)$.',true,'$\\left(\\frac{2-1}{2}; \\frac{3+1}{2}\\right) = \\left(\\frac{1}{2}; 2\\right)$.'],
+   ['c) $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = -1$.',false,'Sai. $\\overrightarrow{AB}=(-3;-2)$, $\\overrightarrow{AC}=(3;-5) \\Rightarrow -9 + 10 = 1$.'],
+   ['d) $M$ thỏa $\\overrightarrow{AM} = 2\\overrightarrow{AB} + 3\\overrightarrow{AC}$ thì $M(5; -16)$.',true,'$\\overrightarrow{AM} = (3; -19) \\Rightarrow M(2+3; 3-19) = (5; -16)$.']]),
+  ptf('p13-9','c4','Câu 13 (Đ/S) • Tam giác trong Oxy','<b>Bài 9.</b> Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(1; 4)$, $B(-1; 0)$, $C(3; 0)$.',[
+   ['a) $\\overrightarrow{AB} = \\overrightarrow{AC}$.',false,'Sai. Hai vectơ có độ dài bằng nhau nhưng khác hướng nên không bằng nhau.'],
+   ['b) Trung điểm $BC$ là $(1; 0)$.',true,'$\\left(\\frac{-1+3}{2}; 0\\right) = (1; 0)$.'],
+   ['c) $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = -12$.',false,'Sai. $\\overrightarrow{AB}=(-2;-4)$, $\\overrightarrow{AC}=(2;-4) \\Rightarrow -4 + 16 = 12$.'],
+   ['d) $M$ thỏa $\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = \\vec{0}$ thì $M\\left(1; \\dfrac{4}{3}\\right)$.',true,'$M$ là trọng tâm $\\triangle ABC$: $M\\left(1; \\frac{4}{3}\\right)$.']]),
+  ptf('p13-10','c4','Câu 13 (Đ/S) • Tam giác trong Oxy','<b>Bài 10.</b> Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(-2; -1)$, $B(2; -1)$, $C(0; 3)$.',[
+   ['a) $|\\overrightarrow{AC}| = 2\\sqrt{5}$.',true,'$\\overrightarrow{AC} = (2; 4) \\Rightarrow \\sqrt{4 + 16} = 2\\sqrt{5}$.'],
+   ['b) Trọng tâm $G(0; 1)$.',false,'Sai. Đúng là $G\\left(0; \\frac{1}{3}\\right)$.'],
+   ['c) $\\overrightarrow{CA}\\cdot\\overrightarrow{CB} = 12$.',true,'$\\overrightarrow{CA}=(-2;-4)$, $\\overrightarrow{CB}=(2;-4) \\Rightarrow -4 + 16 = 12$.'],
+   ['d) $M$ thỏa $\\overrightarrow{AM} = \\overrightarrow{BC}$ thì $M(-4; 3)$.',true,'$\\overrightarrow{BC} = (-2; 4) \\Rightarrow M(-2-2; -1+4) = (-4; 3)$.']])
+ ],
+
+ c5:[
+  // Câu 11 (NB). Quy tròn số gần đúng
+  pmc('p11-1','c5','Câu 11 (NB) • Quy tròn số gần đúng','Cho $a = 1234,5678$, $d = 0,01$. Quy tròn $a$:',['$1234,57$','$1234,6$','$1235$','$1234,568$'],1,'$d = 0,01$ (hàng phần trăm) nên quy tròn đến hàng phần mười: $1234,6$.'),
+  pmc('p11-2','c5','Câu 11 (NB) • Quy tròn số gần đúng','Cho $a = 2\\,841\\,275$, $d = 300$. Quy tròn $a$:',['$2\\,841\\,300$','$2\\,841\\,000$','$2\\,842\\,000$','$2\\,840\\,000$'],1,'$d = 300$ (hàng trăm) nên quy tròn đến hàng nghìn: $2\\,841\\,000$.'),
+  pmc('p11-3','c5','Câu 11 (NB) • Quy tròn số gần đúng','Cho $a = 5,6789$, $d = 0,001$. Quy tròn $a$:',['$5,679$','$5,68$','$5,7$','$5,6$'],1,'$d = 0,001$ (hàng phần nghìn) nên quy tròn đến hàng phần trăm: $5,68$.'),
+  pmc('p11-4','c5','Câu 11 (NB) • Quy tròn số gần đúng','Cho $a = 17\\,658$, $d = 16$. Quy tròn $a$:',['$17\\,660$','$17\\,700$','$17\\,600$','$18\\,000$'],1,'$d = 16$ (hàng chục) nên quy tròn đến hàng trăm: $17\\,700$.'),
+  pmc('p11-5','c5','Câu 11 (NB) • Quy tròn số gần đúng','Cho $a = 3,14159$, $d = 0,0005$. Quy tròn $a$:',['$3,14$','$3,142$','$3,1416$','$3,1$'],1,'$d = 0,0005$ (hàng phần chục nghìn) nên quy tròn đến hàng phần nghìn: $3,142$.'),
+  pmc('p11-6','c5','Câu 11 (NB) • Quy tròn số gần đúng','Cho $a = 12,86$, $d = 0,1$. Quy tròn $a$:',['$12,9$','$13$','$12,86$','$12$'],1,'$d = 0,1$ (hàng phần mười) nên quy tròn đến hàng đơn vị: $13$.'),
+  pmc('p11-7','c5','Câu 11 (NB) • Quy tròn số gần đúng','Cho $a = 9\\,876\\,543$, $d = 5000$. Quy tròn $a$:',['$9\\,877\\,000$','$9\\,880\\,000$','$9\\,870\\,000$','$9\\,900\\,000$'],1,'$d = 5000$ (hàng nghìn) nên quy tròn đến hàng chục nghìn: $9\\,880\\,000$.'),
+  pmc('p11-8','c5','Câu 11 (NB) • Quy tròn số gần đúng','Cho $a = 1,41421$, $d = 0,01$. Quy tròn $a$:',['$1,41$','$1,4$','$1,5$','$1,414$'],1,'$d = 0,01$ (hàng phần trăm) nên quy tròn đến hàng phần mười: $1,4$.'),
+  pmc('p11-9','c5','Câu 11 (NB) • Quy tròn số gần đúng','Cho $a = 45,678$, $d = 0,02$. Quy tròn $a$:',['$45,68$','$45,7$','$45,6$','$46$'],1,'$d = 0,02$ (hàng phần trăm) nên quy tròn đến hàng phần mười: $45,7$.'),
+  pmc('p11-10','c5','Câu 11 (NB) • Quy tròn số gần đúng','Cho $a = 1\\,253\\,400$, $d = 2000$. Quy tròn $a$:',['$1\\,253\\,000$','$1\\,250\\,000$','$1\\,260\\,000$','$1\\,300\\,000$'],1,'$d = 2000$ (hàng nghìn) nên quy tròn đến hàng chục nghìn: $1\\,250\\,000$.'),
+  // Câu 12 (TH). Trung bình, trung vị, tứ phân vị, mốt
+  pmc('p12-1','c5','Câu 12 (TH) • Xu thế trung tâm','Mẫu $2; 4; 6; 8; 10$. Số trung bình:',['$5$','$6$','$7$','$8$'],1,'$\\bar{x} = \\frac{2+4+6+8+10}{5} = 6$.'),
+  pmc('p12-2','c5','Câu 12 (TH) • Xu thế trung tâm','Mẫu $3; 5; 5; 7; 9; 5; 8$. Mốt:',['$3$','$5$','$7$','$9$'],1,'Giá trị $5$ xuất hiện nhiều nhất ($3$ lần).'),
+  pmc('p12-3','c5','Câu 12 (TH) • Xu thế trung tâm','Mẫu $1; 3; 9; 4; 7; 6$. Trung vị:',['$4$','$5$','$6$','$5,5$'],1,'Sắp xếp: $1; 3; 4; 6; 7; 9$. Trung vị $= \\frac{4+6}{2} = 5$.'),
+  pmc('p12-4','c5','Câu 12 (TH) • Xu thế trung tâm','Mẫu $1; 2; 3; 4; 5; 6; 7; 8$. Tính $Q_1$:',['$2$','$2,5$','$3$','$4$'],1,'Nửa dưới gồm $1; 2; 3; 4 \\Rightarrow Q_1 = \\frac{2+3}{2} = 2,5$.'),
+  pmc('p12-5','c5','Câu 12 (TH) • Xu thế trung tâm','Mẫu $2; 4; 6; 8; 10; 12; 14$. Tính $Q_3$:',['$10$','$12$','$13$','$14$'],1,'Nửa trên gồm $10; 12; 14 \\Rightarrow Q_3 = 12$.'),
+  pmc('p12-6','c5','Câu 12 (TH) • Xu thế trung tâm','Điểm $5; 7; 8; 10$. Số trung bình:',['$7$','$7,5$','$8$','$8,5$'],1,'$\\bar{x} = \\frac{5+7+8+10}{4} = 7,5$.'),
+  pmc('p12-7','c5','Câu 12 (TH) • Xu thế trung tâm','Mẫu $12; 15; 11; 13; 18; 16; 14$. Trung vị:',['$13$','$14$','$15$','$16$'],1,'Sắp xếp: $11; 12; 13; 14; 15; 16; 18$. Trung vị là số chính giữa: $14$.'),
+  pmc('p12-8','c5','Câu 12 (TH) • Xu thế trung tâm','Mẫu $4; 6; 6; 6; 7; 8; 8$. Mốt:',['$4$','$6$','$7$','$8$'],1,'Giá trị $6$ xuất hiện nhiều nhất ($3$ lần).'),
+  pmc('p12-9','c5','Câu 12 (TH) • Xu thế trung tâm','Mẫu $5; 9; 12; 15$. Trung vị:',['$9$','$10,5$','$12$','$10$'],1,'Trung vị $= \\frac{9 + 12}{2} = 10,5$.'),
+  pmc('p12-10','c5','Câu 12 (TH) • Xu thế trung tâm','Mẫu $10; 12; 14; 16; 18; 20$. Số trung bình:',['$14$','$15$','$16$','$17$'],1,'$\\bar{x} = \\frac{10+20}{2} = 15$.'),
+  // Câu 14 (Đúng/Sai). Số đặc trưng đo độ phân tán
+  ptf('p14-1','c5','Câu 14 (Đ/S) • Độ phân tán','<b>Bài 1.</b> Cho mẫu số liệu: $2; 4; 5; 6; 7; 8; 10$. (Quy ước: giá trị bất thường là giá trị nhỏ hơn $Q_1 - 1,5\\Delta_Q$ hoặc lớn hơn $Q_3 + 1,5\\Delta_Q$).',[
+   ['a) $R = 8$.',true,'$10 - 2 = 8$.'],
+   ['b) $Q_1 = 4$, $Q_3 = 8$, $\\Delta_Q = 4$.',true,'$Q_1 = 4, Q_3 = 8 \\Rightarrow \\Delta_Q = 4$.'],
+   ['c) $s^2 = 7$.',false,'Sai. $\\bar{x} = 6$, đúng là $s^2 = 6$.'],
+   ['d) Mẫu có giá trị bất thường.',false,'Sai. Ngưỡng bất thường là $-2$ và $14$, mọi số đều nằm trong $[-2; 14]$.']]),
+  ptf('p14-2','c5','Câu 14 (Đ/S) • Độ phân tán','<b>Bài 2.</b> Cho mẫu số liệu: $5; 7; 8; 9; 11$.',[
+   ['a) $R = 6$.',true,'$11 - 5 = 6$.'],
+   ['b) $\\Delta_Q = 5$.',false,'Sai. $Q_1 = 6$, $Q_3 = 10$, đúng là $\\Delta_Q = 4$.'],
+   ['c) Độ lệch chuẩn $s = 2$.',true,'$\\bar{x} = 8$, $s^2 = 4 \\Rightarrow s = 2$.'],
+   ['d) Mẫu không có giá trị bất thường.',true,'Ngưỡng $[0; 16]$ chứa toàn bộ mẫu.']]),
+  ptf('p14-3','c5','Câu 14 (Đ/S) • Độ phân tán','<b>Bài 3.</b> Cho mẫu số liệu: $10; 12; 12; 13; 14; 15; 16; 40$.',[
+   ['a) $R = 30$.',true,'$40 - 10 = 30$.'],
+   ['b) $Q_1 = 12$ và $Q_3 = 15$.',false,'Sai. $Q_3 = \\frac{15 + 16}{2} = 15,5$.'],
+   ['c) Số trung bình là $16,5$.',true,'Tổng bằng $132$, chia $8$ được $16,5$.'],
+   ['d) Giá trị $40$ là giá trị bất thường.',true,'$\\Delta_Q = 3,5 \\Rightarrow Q_3 + 1,5\\Delta_Q = 20,75 < 40$.']]),
+  ptf('p14-4','c5','Câu 14 (Đ/S) • Độ phân tán','<b>Bài 4.</b> Cho mẫu số liệu: $3; 5; 7; 9; 11; 13$.',[
+   ['a) $R = 10$.',true,'$13 - 3 = 10$.'],
+   ['b) $Q_1 = 5$, $Q_3 = 11$, $\\Delta_Q = 6$.',true,'Nửa dưới $3;5;7 \\Rightarrow Q_1=5$; nửa trên $9;11;13 \\Rightarrow Q_3=11$.'],
+   ['c) $s^2 = 12$.',false,'Sai. Đúng là $s^2 = \\frac{70}{6} = \\frac{35}{3} \\approx 11,67$.'],
+   ['d) Mẫu không có giá trị bất thường.',true,'Ngưỡng $[-4; 20]$ chứa toàn bộ mẫu.']]),
+  ptf('p14-5','c5','Câu 14 (Đ/S) • Độ phân tán','<b>Bài 5.</b> Điểm hai tổ cùng trung bình $8$: Tổ A: $6; 7; 8; 9; 10$. Tổ B: $4; 6; 8; 10; 12$.',[
+   ['a) Khoảng biến thiên của tổ A là $4$.',true,'$10 - 6 = 4$.'],
+   ['b) Khoảng tứ phân vị của tổ A bằng $2$.',false,'Sai. $Q_1 = 6,5$; $Q_3 = 9,5$ nên $\\Delta_Q = 3$.'],
+   ['c) Phương sai tổ A bằng $2$.',true,'$s_A^2 = \\frac{4+1+0+1+4}{5} = 2$.'],
+   ['d) Điểm của tổ A đồng đều hơn tổ B.',true,'Vì $s_A^2 = 2 < s_B^2 = 8$.']]),
+  ptf('p14-6','c5','Câu 14 (Đ/S) • Độ phân tán','<b>Bài 6.</b> Cho mẫu số liệu: $20; 22; 24; 26; 28; 30; 32; 34$.',[
+   ['a) $R = 14$.',true,'$34 - 20 = 14$.'],
+   ['b) $\\Delta_Q = 7$.',false,'Sai. $Q_1 = 23$, $Q_3 = 31$, đúng là $\\Delta_Q = 8$.'],
+   ['c) $s^2 = 168$.',false,'Sai. $168$ là tổng bình phương độ lệch; đúng là $s^2 = \\frac{168}{8} = 21$.'],
+   ['d) Nếu thêm giá trị $60$ vào mẫu thì $60$ là giá trị bất thường.',true,'Mẫu mới: $Q_3 = 33, \\Delta_Q = 10$, ngưỡng trên $48 < 60$.']]),
+  ptf('p14-7','c5','Câu 14 (Đ/S) • Độ phân tán','<b>Bài 7.</b> Chiều cao (cm): $150; 155; 160; 165; 170$.',[
+   ['a) $R = 20$.',true,'$170 - 150 = 20$.'],
+   ['b) $Q_1 = 152,5$; $Q_3 = 167,5$.',true,'$Q_1 = \\frac{150+155}{2} = 152,5$; $Q_3 = \\frac{165+170}{2} = 167,5$.'],
+   ['c) $s^2 = 62,5$.',false,'Sai. Đúng là $s^2 = \\frac{250}{5} = 50$.'],
+   ['d) Mẫu không có giá trị bất thường.',true,'$\\Delta_Q = 15$, ngưỡng $[130; 190]$ chứa toàn bộ mẫu.']]),
+  ptf('p14-8','c5','Câu 14 (Đ/S) • Độ phân tán','<b>Bài 8.</b> Cho mẫu số liệu: $8; 9; 9; 10; 10; 10; 11; 11; 12$.',[
+   ['a) $R = 4$.',true,'$12 - 8 = 4$.'],
+   ['b) $\\Delta_Q = 2$.',true,'$Q_1 = 9$, $Q_3 = 11 \\Rightarrow \\Delta_Q = 2$.'],
+   ['c) $s^2 = \\dfrac{4}{3}$.',true,'$\\bar{x} = 10$, tổng bình phương độ lệch $= 12 \\Rightarrow s^2 = \\frac{12}{9} = \\frac{4}{3}$.'],
+   ['d) Các giá trị $8$ và $12$ là giá trị bất thường.',false,'Sai. Ngưỡng bất thường là $6$ và $14$, nên $8$ và $12$ bình thường.']]),
+  ptf('p14-9','c5','Câu 14 (Đ/S) • Độ phân tán','<b>Bài 9.</b> Đường kính (mm) sản phẩm hai máy cùng trung bình $100$: Máy A: $98; 99; 100; 101; 102$. Máy B: $95; 98; 100; 102; 105$.',[
+   ['a) Khoảng biến thiên của máy B là $10$.',true,'$105 - 95 = 10$.'],
+   ['b) Khoảng tứ phân vị của máy B là $5$.',false,'Sai. $Q_1 = 96,5$; $Q_3 = 103,5$ nên $\\Delta_Q = 7$.'],
+   ['c) Phương sai của máy A bằng $2$.',true,'$s_A^2 = \\frac{4+1+0+1+4}{5} = 2$.'],
+   ['d) Máy A hoạt động ổn định hơn máy B.',true,'Vì $s_A^2 = 2 < s_B^2 = 11,6$.']]),
+  ptf('p14-10','c5','Câu 14 (Đ/S) • Độ phân tán','<b>Bài 10.</b> Cho mẫu số liệu: $1; 10; 11; 12; 12; 13; 14$.',[
+   ['a) $R = 13$.',true,'$14 - 1 = 13$.'],
+   ['b) $\\Delta_Q = 4$.',false,'Sai. $Q_1 = 10$, $Q_3 = 13$, đúng là $\\Delta_Q = 3$.'],
+   ['c) Nếu bỏ giá trị $1$ thì khoảng biến thiên còn $4$.',true,'$14 - 10 = 4$.'],
+   ['d) Giá trị $1$ là giá trị bất thường.',true,'Ngưỡng dưới $Q_1 - 1,5\\Delta_Q = 5,5 > 1$.']])
+ ]
+};
 
 /* ===== 6. NGÂN HÀNG TỰ LUẬN CÓ HƯỚNG DẪN (23 BÀI: CÂU 18, 19, 20) ===== */
 const ESSAY_BANK={
@@ -623,21 +915,118 @@ function updateSABadge(){
  $('sa-score-badge').textContent=checked.length?`Đã chấm: ${right}/${checked.length} câu đúng`:'28 câu luyện tập';
 }
 
-/* ===== 9. CỦNG CỐ ===== */
+/* ===== 9. CỦNG CỐ TRẮC NGHIỆM (150 CÂU) ===== */
+let curPracChap=null,curPracTag='all';
 function renderChapList(){
- $('chap-list').innerHTML=Object.keys(CH).map(c=>{const w=st.wrong[c]||0;return `<div class="dc" style="${w?'border-color:var(--bad)':''}"><div>
+ $('chap-list').innerHTML=Object.keys(CH).map(c=>{
+  const w=st.wrong[c]||0;
+  const mcCnt=PRAC[c].filter(x=>x.type==='mc').length;
+  const tfCnt=PRAC[c].filter(x=>x.type==='tf').length;
+  const subTxt=tfCnt?`${mcCnt} câu TN + ${tfCnt} bài Đúng/Sai`:`${mcCnt} câu TN nhiều lựa chọn`;
+  return `<div class="dc" style="${w?'border-color:var(--bad)':''}"><div>
   <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span class="badge">${CH[c].short}</span>${w?`<span class="badge b-bad">Vừa sai ${w} câu</span>`:`<span class="badge b-ok">Sẵn sàng</span>`}</div>
-  <b>${CH[c].name}</b><p style="font-size:.88rem;color:var(--muted)">${PRAC[c].length} câu củng cố có giải thích.</p></div>
+  <b>${CH[c].name}</b><p style="font-size:.88rem;color:var(--muted)">${subTxt} chuẩn Ma trận.</p></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-p sm" onclick="openPractice('${c}')">Luyện trắc nghiệm</button><button class="btn btn-o sm" onclick="switchView('essay')">Sang Tự luận</button></div></div>`}).join('')}
-function openPractice(c){
- switchView('practice');const list=PRAC[c];list.forEach((it,n)=>{shuffleOpts(it,'prac-'+c+'-'+n);it.done=false});const ws=$('prac-ws');
- ws.innerHTML=`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px"><div><span class="badge">CỦNG CỐ</span><h3 style="margin:6px 0 0">${CH[c].short}: ${CH[c].name}</h3></div><button class="btn btn-a sm" onclick="switchView('essay')">✍️ Sang Tự luận →</button></div>`+
- list.map((it,n)=>`<div class="q"><div class="qt"><span><b>Câu ${n+1}.</b> ${it.q}</span></div><div class="opts">${it.view.opts.map((o,k)=>`<label class="opt" id="pl-${c}-${n}-${k}" onclick="checkPrac('${c}',${n},${k})"><span><b>${L[k]}.</b> ${o}</span></label>`).join('')}</div><div class="exp hidden" id="pe-${c}-${n}"></div></div>`).join('');
+
+function openPractice(c,tagFilter){
+ switchView('practice');
+ curPracChap=c;curPracTag=tagFilter||'all';
+ const fullList=PRAC[c];
+ fullList.forEach((it,n)=>{if(it.type==='mc')shuffleOpts(it,'prac-'+c+'-'+n)});
+ const tags=['all',...new Set(fullList.map(it=>it.tag))];
+ const list=curPracTag==='all'?fullList:fullList.filter(it=>it.tag===curPracTag);
+ const ws=$('prac-ws');
+ ws.innerHTML=`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+   <div><span class="badge">CỦNG CỐ • ${list.length} CÂU</span><h3 style="margin:6px 0 0">${CH[c].short}: ${CH[c].name}</h3></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn btn-o sm" onclick="redoPracChap('${c}')">🔄 Làm lại chương này</button>
+    <button class="btn btn-a sm" onclick="switchView('essay')">✍️ Sang Tự luận →</button>
+   </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">
+   ${tags.map(t=>`<button class="pill ${curPracTag===t?'active':''}" onclick="openPractice('${c}',${JSON.stringify(t).replace(/"/g,'&quot;')})">${t==='all'?'Tất cả ('+fullList.length+')':t}</button>`).join('')}
+  </div>`+
+  list.map((it,n)=>{
+   if(it.type==='mc'){
+    const done=typeof it.picked==='number';
+    return `<div class="q ${done?(it.picked===it.view.ans?'right':'wrong'):''}" id="pq-${it.id}">
+     <div class="qt"><span><b>Câu ${n+1}.</b> ${it.q}</span><span class="ctag">${it.tag}</span></div>
+     <div class="opts">${it.view.opts.map((o,k)=>{
+      let cls='opt';
+      if(done){if(k===it.view.ans)cls+=' ca';else if(k===it.picked)cls+=' wa'}
+      return `<label class="${cls}" id="pl-${it.id}-${k}" onclick="checkPracMC('${c}','${it.id}',${k})"><span><b>${L[k]}.</b> ${o}</span></label>`;
+     }).join('')}</div>
+     <div class="exp ${done?'':'hidden'}" id="pe-${it.id}">${done?`<b>${it.picked===it.view.ans?'✅ Chính xác!':'❌ Chưa đúng.'}</b> ${it.exp}`:''}</div>
+    </div>`;
+   }else{
+    it.tfPicked=it.tfPicked||{};
+    const answeredCount=Object.keys(it.tfPicked).length;
+    const allDone=answeredCount===it.items.length;
+    const rightCount=it.items.filter((s,k)=>it.tfPicked[k]===s.ans).length;
+    return `<div class="q ${allDone?(rightCount===it.items.length?'right':'wrong'):''}" id="pq-${it.id}">
+     <div class="qt"><span>${it.stem}</span><span class="ctag">${it.tag}</span></div>
+     <div class="tbl-wrap"><table><thead><tr><th>Mệnh đề</th><th class="c">Đúng</th><th class="c">Sai</th></tr></thead><tbody>
+      ${it.items.map((s,k)=>{
+       const has=typeof it.tfPicked[k]==='boolean';
+       const ok=has&&it.tfPicked[k]===s.ans;
+       const bg=has?(ok?'var(--oksoft)':'var(--badsoft)'):'';
+       return `<tr id="pr-${it.id}-${k}" style="background:${bg}">
+        <td>${s.text}</td>
+        <td class="c"><input type="radio" name="p-${it.id}-${k}" ${has&&it.tfPicked[k]===true?'checked':''} ${has?'disabled':''} onchange="checkPracTF('${c}','${it.id}',${k},true)"></td>
+        <td class="c"><input type="radio" name="p-${it.id}-${k}" ${has&&it.tfPicked[k]===false?'checked':''} ${has?'disabled':''} onchange="checkPracTF('${c}','${it.id}',${k},false)"></td>
+       </tr>`;
+      }).join('')}
+     </tbody></table></div>
+     <div class="exp ${answeredCount?'':'hidden'}" id="pe-${it.id}">${answeredCount?renderTFExp(it):''}</div>
+    </div>`;
+   }
+  }).join('');
  ws.classList.remove('hidden');ws.scrollIntoView({behavior:'smooth'});typeset()}
-function checkPrac(c,n,k){
- const it=PRAC[c][n];if(it.done)return;it.done=true;
- for(let i=0;i<it.view.opts.length;i++){const l=$(`pl-${c}-${n}-${i}`);l.classList.remove('ca','wa');if(i===it.view.ans)l.classList.add('ca');else if(i===k)l.classList.add('wa')}
- const e=$(`pe-${c}-${n}`);e.innerHTML=`<b>${k===it.view.ans?'✅ Chính xác!':'❌ Chưa đúng.'}</b> ${it.exp}`;e.classList.remove('hidden');typeset()}
+
+function renderTFExp(it){
+ const lines=[];
+ it.items.forEach((s,k)=>{
+  if(typeof it.tfPicked[k]==='boolean'){
+   const ok=it.tfPicked[k]===s.ans;
+   lines.push(`${ok?'✅':'❌'} <b>${s.text.slice(0,2)}</b> ${s.ans?'Đúng':'Sai'} — ${s.exp}`);
+  }
+ });
+ return lines.join('<br>');
+}
+
+function checkPracMC(c,id,k){
+ const it=PRAC[c].find(x=>x.id===id);
+ if(!it||typeof it.picked==='number')return;
+ it.picked=k;
+ for(let i=0;i<it.view.opts.length;i++){
+  const l=$(`pl-${id}-${i}`);
+  if(l){l.classList.remove('ca','wa');if(i===it.view.ans)l.classList.add('ca');else if(i===k)l.classList.add('wa')}
+ }
+ const box=$(`pq-${id}`);if(box)box.classList.add(k===it.view.ans?'right':'wrong');
+ const e=$(`pe-${id}`);if(e){e.innerHTML=`<b>${k===it.view.ans?'✅ Chính xác!':'❌ Chưa đúng.'}</b> ${it.exp}`;e.classList.remove('hidden')}
+ typeset();
+}
+
+function checkPracTF(c,id,k,val){
+ const it=PRAC[c].find(x=>x.id===id);if(!it)return;
+ it.tfPicked=it.tfPicked||{};
+ if(typeof it.tfPicked[k]==='boolean')return;
+ it.tfPicked[k]=val;
+ const s=it.items[k],ok=val===s.ans;
+ const row=$(`pr-${id}-${k}`);if(row)row.style.background=ok?'var(--oksoft)':'var(--badsoft)';
+ document.querySelectorAll(`input[name="p-${id}-${k}"]`).forEach(inp=>inp.disabled=true);
+ const e=$(`pe-${id}`);if(e){e.innerHTML=renderTFExp(it);e.classList.remove('hidden')}
+ if(Object.keys(it.tfPicked).length===it.items.length){
+  const rightCount=it.items.filter((x,idx)=>it.tfPicked[idx]===x.ans).length;
+  const box=$(`pq-${id}`);if(box)box.classList.add(rightCount===it.items.length?'right':'wrong');
+ }
+ typeset();
+}
+
+function redoPracChap(c){
+ PRAC[c].forEach(it=>{delete it.picked;delete it.tfPicked});
+ openPractice(c,curPracTag);
+}
 
 /* ===== 10. TỰ LUẬN CÓ HƯỚNG DẪN (23 BÀI) ===== */
 function renderEssayLists(){
